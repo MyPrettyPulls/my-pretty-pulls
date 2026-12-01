@@ -18,7 +18,7 @@
 - KAYOU products on the page: tiles (picture + name) for every card product and the merch line; tap one for details.
   Product photos live in products/<id>.webp (listed in PROD_IMGS); per-style photos are products/<id>-<n>.webp (STYLE_IMGS).
   Still drawn: Costco box, Laser Ticket, promo cards.
-- Winx Costume Party (WCP01, Nov 11 2026): real numbers and names in (CPCARDS), plus PR-001..003. Pictures still to add.
+- Winx Costume Party (WCP01, Nov 11 2026): real numbers and names in (CPCARDS), plus PR-001..003. Pictures (Dec 1): cut from the card chart image on KAYOU's online store product page (about 226 px wide; -l is 1.6x), FR keychain cards with the pink background removed; PR-001..003 straightened from the store's promo photo. Product window gallery: 4-pack box, 36-pack box, the 3 promos, online-store card frame gift (products/winx-mini-1-g1..g4).
 - To do: confirm Series 2 card numbers once collectors list them (marked "not confirmed" for now); add card pictures (none yet, cards show colour placeholders);
   KPDH on profiles shows in the card grid, but profile stats and the games are still Winx only.
 
