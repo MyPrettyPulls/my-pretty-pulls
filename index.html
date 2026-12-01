@@ -2170,7 +2170,7 @@ document.addEventListener("click",async e=>{
 // ================= Products guide: the standard for every collection page =================
 // Each franchise lists its KAYOU products. Card products link to their cards; merchandise has styles you can track.
 // Real product photos: put a file at products/<id>.webp and add the id to PROD_IMGS. Until then a drawn picture shows.
-const PROD_IMGS=new Set(["mlp-promos","mlp-stand-adventure","mlp-stand-fantasy","mlp-gel-pen","mlp-magic-badge","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
+const PROD_IMGS=new Set(["mlp-promos","moon-1","moon-2","moon-3","moon-4","rainbow-1","rainbow-2","fun-1","fun-2","fun-3","fun-4","star-1","tcg-starter","tcg-boosters","mlp-stand-adventure","mlp-stand-fantasy","mlp-gel-pen","mlp-magic-badge","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
  "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder"]);
 // Pictures of individual merch styles: products/<product id>-<style number>.webp
 const STYLE_IMGS=new Set([...["acrylic-holder","wear-mini","embroidered-holder","plush-holder"].flatMap(p=>[1,2,3,4,5,6,7].map(n=>`${p}-${n}`)),
@@ -2384,11 +2384,13 @@ const M_PRODUCTS=[
   gallery:[["mlp-promos","NYCC 2026 KAYOU exclusive edition of My Little Pony: Friendship Is Magic #1"]]},
  // Trading Card Game: tracking is coming soon
  {id:"tcg-starter",group:"tcg",kind:"box",cardsSoon:true,brand:"My Little Pony",name:"Starter Decks",series:"TCG",when:"May 2026",code:"MLP TCG",col:["#fff0c2","#e0782c"],
-  intro:"Friendships Begin: the My Little Pony Trading Card Game, made by KAYOU and Hasbro. Ready-to-play starter decks to learn the game. Tracking for the TCG cards is coming soon.",
+  intro:"Friendships Begin: the My Little Pony Trading Card Game, made by KAYOU and Hasbro. Ready-to-play starter decks to learn the game: one for each of the Mane 6, each with a bonus pack. Tracking for the TCG cards is coming soon.",
+  gallery:[["tcg-starter-twilight","Twilight Sparkle"],["tcg-starter-pinkie","Pinkie Pie"],["tcg-starter-applejack","Applejack"],["tcg-starter-fluttershy","Fluttershy"],["tcg-starter-rainbow","Rainbow Dash"],["tcg-starter-rarity","Rarity"],["tcg-bonus-pack","Bonus Pack (in every box, not sold on its own)"]],
   sections:[["Coming soon",["The TCG cards aren't tracked yet. They'll get their own section on this page","Want this sooner? Send a suggestion from the Contact page"]],
    ["Good to know",["A playable card game, separate from the collect-only Friendship Eternal cards","In US stores since May 1, 2026: GameStop, Target, Best Buy, Barnes & Noble and hobby shops"]]]},
  {id:"tcg-boosters",group:"tcg",kind:"box",cardsSoon:true,brand:"My Little Pony",name:"Boosters",series:"TCG",when:"2026",code:"MLP TCG",col:["#ffd6e0","#b0457a"],
-  intro:"Booster packs that add new cards to the starter decks: Series 1 Fantasy Wonderland, plus the seasonal Nightmare Night and Hearth's Warming Eve boosters. Tracking is coming soon.",
+  intro:"Booster packs that add new cards to the starter decks: Fantasy Wonderland (Series 1), Discord!!!, and the seasonal Nightmare Night and Hearth's Warming Eve boosters. Tracking is coming soon.",
+  gallery:[["tcg-fantasy-wonderland","Fantasy Wonderland"],["tcg-discord","Discord!!!"],["tcg-nightmare-night","Nightmare Night"],["tcg-hearths-warming","Hearth's Warming Eve"]],
   sections:[["Coming soon",["The TCG cards aren't tracked yet. They'll get their own section on this page"]]]},
  // ---- Merchandise (KAYOU's US My Little Pony merch, Oct 2026): "items" are the styles you can collect: [name, characters on it, secret?] ----
  {id:"mlp-stand-adventure",group:"merch",kind:"merch",abbr:"ASA",icon:"🌟",brand:"My Little Pony",name:"Acrylic Stand · Adventure Edition",series:"Series 1",when:"Oct 2026",code:"Merchandise",col:["#e3dcff","#6a5fd0"],url:KAYOU_SERIES+"series-8gse15td",
