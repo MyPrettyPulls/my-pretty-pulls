@@ -2937,13 +2937,14 @@ async function fetchCounts(uid){
 let GAME="winx";
 const GSLUG={winx:"winx",kpdh:"kpop-demon-hunters",mlp:"my-little-pony"}, GBYSLUG={winx:"winx","kpop-demon-hunters":"kpdh","my-little-pony":"mlp"};
 const GNAME={winx:"Winx Club",kpdh:"KPop Demon Hunters",mlp:"My Little Pony"};
-// Which versions each game has (My Little Pony Secret Pull is still being built)
-const GVERS={play:["winx","kpdh"],trivia:["winx","kpdh","mlp"]};
+// Which versions each game has
+const GVERS={play:["winx","kpdh","mlp"],trivia:["winx","kpdh","mlp"]};
 const TR_TITLE={winx:"Daily Trivia",kpdh:"KPop Demon Hunters Trivia",mlp:"My Little Pony Trivia"};
 const TR_SHARE={winx:"Winx",kpdh:"KPop Demon Hunters",mlp:"My Little Pony"};
 const gCards=()=>GAME==="kpdh"?KCARDS.filter(c=>imgKey(c)):GAME==="mlp"?MCARDS.filter(c=>imgKey(c)):CARDS;      // KPop puzzles only use cards with pictures
 const gGroups=()=>GAME==="kpdh"?K_GROUPS:GAME==="mlp"?M_GROUPS:GROUPS;
 const gEds=()=>GAME==="kpdh"?[["c1","Classic Edition · Series 1"],["e1","Energy Edition · Series 1"],["m1","Special Mini Edition"],["c2","Classic Edition · Series 2"],["e2","Energy Edition · Series 2"]]
+  :GAME==="mlp"?[...M_EDITIONS.map(e=>[e.id,e.name]),["promo","Promo card"]]
   :[["daily","Daily Edition"],["magic","Magic Edition"],["promo","Promo"]];
 // Winx keeps the original function names (they work before and after the KPop database update)
 const gRpc=(name,args={})=>GAME==="winx"?sb.rpc(name,args):sb.rpc(name+"_for",{...args,f:GAME});
@@ -2965,7 +2966,7 @@ function renderChoose(g){
   const art={winx:["wfd01-ur-001","wfd01-ssr-002"],kpdh:["kpdh01-ssr-001","kpdh01-ur-004"],mlp:["mlpme01-ur-001","mlpme01-ur-003"]};
   const tile=v=>`<a class="gchoice ${v}" href="/${g}/${GSLUG[v]}" data-nav="/${g}/${GSLUG[v]}">
       <span class="gart">${art[v].filter(k=>IMGS.has(k)).map(k=>`<img src="cards/${k}-s.webp" alt="" loading="lazy">`).join("")}</span>
-      <span class="gtxt"><b>${GNAME[v]}</b><span>${v==="kpdh"?(isSp?"World Tour cards":"Questions about the movie and the cards"):(isSp?"Fairy Diary cards":"Questions about the show and the cards")}</span>${status(v)}</span>
+      <span class="gtxt"><b>${GNAME[v]}</b><span>${v==="kpdh"?(isSp?"World Tour cards":"Questions about the movie and the cards"):(isSp?(v==="mlp"?"Friendship Eternal cards":"Fairy Diary cards"):"Questions about the show and the cards")}</span>${status(v)}</span>
       <span class="gplay">Play</span></a>`;
   el.innerHTML=`<section class="game">${GAME_TABS(isSp?"sp":"trivia",true)}<div class="game-head"><h1>${title}</h1><p class="hint" style="margin:0">${blurb} Pick a version. You can play ${GVERS[isSp?"play":"trivia"].length>2?"all of them":"both"} every day, and they all count toward your Sparkles.</p></div>
     <div class="gchoices${GVERS[isSp?"play":"trivia"].length>2?" three":""}">${GVERS[isSp?"play":"trivia"].map(tile).join("")}</div>
@@ -2973,8 +2974,9 @@ function renderChoose(g){
   </section>`;
 }
 // ---------- Guess the Secret Pull ----------
-const SP_GROUPS=Object.fromEntries([...GROUPS,...K_GROUPS.map(g=>({name:"k:"+g.name,chars:g.chars}))].map(g=>[g.name,g.chars]));
-const SP_HITLESS=new Set(["R","QR","SR","PR"]);
+const SP_GROUPS=Object.fromEntries([...GROUPS,...K_GROUPS.map(g=>({name:"k:"+g.name,chars:g.chars})),...M_GROUPS.map(g=>({name:"m:"+g.name,chars:g.chars}))].map(g=>[g.name,g.chars]));
+const SP_HITLESS=new Set(["R","QR","SR","PR"]), SP_HITLESS_M=new Set(["R","SPR","SR","N","NP","BASE","ST","PR"]);
+const SP_MLINE={moon:["me1","me2","me3","me4"],rainbow:["rb1","rb2"],fun:["fm1","fm2","fm3","fm4"],star:["st1"]}, SP_MLINE_N={moon:"Moon Edition",rainbow:"Rainbow Edition",fun:"Fun Moments Edition",star:"Star Edition"};
 function spCheck(c,q){
   const [k,v]=q.split(":");
   switch(k){
@@ -2982,10 +2984,11 @@ function spCheck(c,q){
     case "ser": return c.editions.some(e=>(v==="1"?["c1","e1","m1"]:["c2","e2"]).includes(e));
     case "line": return c.editions.some(e=>(v==="classic"?["c1","c2"]:["e1","e2"]).includes(e));
     case "rar": return c.rar===v;
-    case "hit": return !SP_HITLESS.has(c.rar);
+    case "mline": return c.editions.some(e=>(SP_MLINE[v]||[]).includes(e));
+    case "hit": return !(c.fr==="mlp"?SP_HITLESS_M:SP_HITLESS).has(c.rar);
     case "solo": return !!c.main&&c.appears.length===1;
     case "char": return c.appears.includes(v);
-    case "grp": return c.appears.some(a=>(SP_GROUPS[(c.fr==="kpdh"?"k:":"")+v]||[]).includes(a));
+    case "grp": return c.appears.some(a=>(SP_GROUPS[({kpdh:"k:",mlp:"m:"}[c.fr]||"")+v]||[]).includes(a));
     case "gt": return +c.n>+v;
   }
   return false;
@@ -2994,6 +2997,9 @@ function spLabel(q){
   const [k,v]=q.split(":");
   if(k==="ser")return `Is it from Series ${v}?`;
   if(k==="line")return `Is it in ${v==="classic"?"Classic":"Energy"} Edition boxes?`;
+  if(k==="mline")return `Is it in ${SP_MLINE_N[v]} boxes?`;
+  if(k==="ed"&&/^(me|rb|fm|st)\d$/.test(v)&&EDBY[v])return `Is it in ${EDBY[v].name}?`;
+  if(k==="grp"&&GAME==="mlp"){const g=M_GROUPS.find(x=>x.name===v);return `Is one of the ${g?(g.label||g.name):v} on it?`}
   return {ed:{daily:"Is it in Daily Edition boxes?",magic:"Is it in Magic Edition boxes?",promo:"Is it a promo card?",c1:"Is it in Classic Edition Series 1?",e1:"Is it in Energy Edition Series 1?",m1:"Is it in the Special Mini Edition?",c2:"Is it in Classic Edition Series 2?",e2:"Is it in Energy Edition Series 2?"}[v],
     rar:`Is it ${/^[AEIOU]/.test(RINFO[v]?.name||"")?"an":"a"} ${RINFO[v]?.name||v} (${RINFO[v]?.code||v})?`,hit:"Is it a hit card (rarer than SR)?",
     solo:"Is it a solo card?",char:`Is ${v} on it?`,grp:`Is one of the ${v} on it?`,gt:`Is its number above ${v}?`}[k];
@@ -3024,7 +3030,7 @@ function spCountdown(){
 }
 function spShareText(){
   const marks=sp.log.map(e=>e.q?"❔":e.a?"💖":"❌").join("");
-  return `Guess the Secret Pull${GAME==="kpdh"?" · KPop Demon Hunters":""} #${sp.number} ✨\n${marks}${sp.solved?"":"💔"} ${sp.solved?`${sp.used}/8 · +${sp.points} Sparkles`:"X/8"}\n${location.origin}/play/${GSLUG[GAME]}`;
+  return `Guess the Secret Pull${GAME==="winx"?"":" · "+GNAME[GAME]} #${sp.number} ✨\n${marks}${sp.solved?"":"💔"} ${sp.solved?`${sp.used}/8 · +${sp.points} Sparkles`:"X/8"}\n${location.origin}/play/${GSLUG[GAME]}`;
 }
 function drawPeek(){
   const cv=$("#peekCv"); if(!cv||!spPeek)return;
@@ -3137,7 +3143,7 @@ function renderPlay(){
   if(!sp){el.innerHTML=`<div class="empty-state">Loading today's card…</div>`;return}
   if(sp.error){el.innerHTML=`<div class="empty-state"><h1 style="font-size:2rem">Couldn't load today's card</h1><p>Check your connection and refresh the page.</p></div>`;return}
   const left=8-sp.used, cands=spCands();
-  const head=GAME_TABS("sp")+`<div class="game-head">${VERSION_TABS("play")}<div class="label">${new Date(sp.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · #${sp.number}</div><h1>Guess the Secret Pull${GAME==="kpdh"?`<span class="gsub">KPop Demon Hunters</span>`:""}</h1><p class="hint" style="margin:0">One hidden ${GAME==="kpdh"?"World Tour":"Fairy Diary"} card. Everyone gets the same one. 8 questions to find it.</p></div>`;
+  const head=GAME_TABS("sp")+`<div class="game-head">${VERSION_TABS("play")}<div class="label">${new Date(sp.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · #${sp.number}</div><h1>Guess the Secret Pull${GAME==="winx"?"":`<span class="gsub">${GNAME[GAME]}</span>`}</h1><p class="hint" style="margin:0">One hidden ${{kpdh:"World Tour",mlp:"Friendship Eternal"}[GAME]||"Fairy Diary"} card. Everyone gets the same one. 8 questions to find it.</p></div>`;
   const howto=`<details class="howto"${sp.used||sp.finished?"":" open"}><summary>How to play</summary><ul>
     <li>Tap a question to ask it. Each question uses one of your 8 tries.</li>
     <li>Every answer narrows down the binder below automatically.</li>
@@ -3155,7 +3161,7 @@ function renderPlay(){
         <div class="stat"><span class="label">Sparkles today</span><span class="v">✨ ${sp.points}</span></div>
         ${user?`<div class="stat"><span class="label">Day streak</span><span class="v">${sp.streak||0}</span></div><div class="stat"><span class="label">All-time Sparkles</span><span class="v">✨ ${sp.total||0}</span></div>`:""}
       </div>
-      <div class="qrow" style="justify-content:center"><button class="primary" data-spshare>Copy my result</button>${c?`<button class="ghost" data-open="${c.uid}">View card</button>`:""}<button class="ghost" data-nav="/play/${GSLUG[GAME==="kpdh"?"winx":"kpdh"]}">Play the ${GAME==="kpdh"?"Winx":"KPop"} card</button><button class="ghost" data-nav="/leaderboard">Leaderboard</button></div>
+      <div class="qrow" style="justify-content:center"><button class="primary" data-spshare>Copy my result</button>${c?`<button class="ghost" data-open="${c.uid}">View card</button>`:""}${GVERS.play.filter(v=>v!==GAME).map(v=>`<button class="ghost" data-nav="/play/${GSLUG[v]}">Play the ${{winx:"Winx",kpdh:"KPop",mlp:"My Little Pony"}[v]} card</button>`).join("")}<button class="ghost" data-nav="/leaderboard">Leaderboard</button></div>
       ${user?STORE_BTN:""}
       <p class="hint">Next Secret Pull in ${spCountdown()}.</p>
       ${user?"":`<div class="banner"><span>Sign in to save your Sparkles and start a daily streak.</span><button class="primary" id="openSignin">Sign in</button></div>`}
@@ -3165,7 +3171,7 @@ function renderPlay(){
   const opt=(arr,ph)=>`<option value="">${ph}</option>`+arr.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");
   const pool=gCards(), rars=RORDER.filter(r=>pool.some(c=>c.rar===r)).map(r=>[r,`${RINFO[r].code} · ${RINFO[r].name}`]);
   const chars=gGroups().flatMap(g=>g.chars).filter(n=>!K_TAGS.includes(n)).map(n=>[n,n]);
-  const maxN=Math.max(...pool.map(c=>+c.num.split("-").pop()||0)), nums=Array.from({length:maxN-1},(_,i)=>[String(i+1),String(i+1)]);
+  const maxN=Math.max(...pool.map(c=>parseInt(c.n)||0)), nums=Array.from({length:maxN-1},(_,i)=>[String(i+1),String(i+1)]);
   const known=q=>{const ans=cands.map(c=>spCheck(c,q));return ans.every(a=>a)||ans.every(a=>!a)};
   const qb=(q,t)=>`<button class="qbtn${known(q)?" known":""}" data-spq="${esc(q)}"${spBusy||(left<=0)?" disabled":""}>${t}</button>`;
   const sel=spSel&&BYUID[spSel];
@@ -3181,9 +3187,11 @@ function renderPlay(){
         ${GAME==="kpdh"?`<div class="qgroup"><span class="label">Which series?</span><div class="qrow">${qb("ser:1","Series 1?")}${qb("ser:2","Series 2?")}</div></div>
         <div class="qgroup"><span class="label">Which box?</span><div class="qrow">${qb("line:classic","Classic Edition?")}${qb("line:energy","Energy Edition?")}${qb("ed:m1","Special Mini Edition?")}</div>
           <div class="qrow"><select id="spEd" aria-label="Exact box">${opt(gEds(),"Or pick an exact box")}</select><button class="qbtn" data-spsel="spEd:ed"${spBusy||left<=0?" disabled":""}>Ask</button></div></div>`
+        :GAME==="mlp"?`<div class="qgroup"><span class="label">Which box?</span><div class="qrow">${qb("mline:moon","Moon Edition?")}${qb("mline:rainbow","Rainbow Edition?")}${qb("mline:fun","Fun Moments Edition?")}${qb("mline:star","Star Edition?")}${qb("ed:promo","Promo card?")}</div>
+          <div class="qrow"><select id="spEd" aria-label="Exact box">${opt(gEds().filter(([e])=>e!=="promo"),"Or pick an exact box")}</select><button class="qbtn" data-spsel="spEd:ed"${spBusy||left<=0?" disabled":""}>Ask</button></div></div>`
         :`<div class="qgroup"><span class="label">Which box?</span><div class="qrow">${gEds().map(([e,n])=>qb("ed:"+e,n+"?")).join("")}</div></div>`}
         <div class="qgroup"><span class="label">Rarity</span><div class="qrow">${qb("hit","Rarer than SR?")}<select id="spRar" aria-label="Rarity">${opt(rars,"Pick a rarity")}</select><button class="qbtn" data-spsel="spRar:rar"${spBusy||left<=0?" disabled":""}>Ask</button></div></div>
-        <div class="qgroup"><span class="label">Who's on it?</span><div class="qrow">${gGroups().map(g=>qb("grp:"+g.name,esc(g.name)+"?")).join("")}${qb("solo","Solo card?")}</div>
+        <div class="qgroup"><span class="label">Who's on it?</span><div class="qrow">${gGroups().map(g=>qb("grp:"+g.name,esc(GAME==="mlp"?(g.label||g.name):g.name)+"?")).join("")}${qb("solo","Solo card?")}</div>
           <div class="qrow"><select id="spChar" aria-label="Character">${opt(chars,"Pick a character")}</select><button class="qbtn" data-spsel="spChar:char"${spBusy||left<=0?" disabled":""}>Ask</button></div></div>
         <div class="qgroup"><span class="label">Card number</span><div class="qrow"><span>Is the number above</span><select id="spNum" aria-label="Number">${opt(nums,"…")}</select><button class="qbtn" data-spsel="spNum:gt"${spBusy||left<=0?" disabled":""}>Ask</button></div></div>
         ${sp.log.length?`<div class="qgroup"><span class="label">Your questions</span><ol class="qlog">${sp.log.map(e=>e.q?`<li><span>${esc(spLabel(e.q))}</span><span class="${e.a?"yes":"no"}">${e.a?"Yes":"No"}</span></li>`:`<li><span>Guessed ${esc(label(BYUID[e.g]||{name:"a card"}))} <span class="num">${BYUID[e.g]?.num||""}</span></span><span class="no">Not it</span></li>`).join("")}</ol></div>`:""}
@@ -3191,7 +3199,7 @@ function renderPlay(){
     </div>
     <section class="panel">
       <div class="cands-h"><h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0">Possible cards</h2><span class="hint">${cands.length} of ${pool.length} left · tap one to guess</span></div>
-      <div class="cands">${cands.map(c=>{const k=imgKey(c);return `<button class="cand" data-spc="${c.uid}" aria-pressed="${spSel===c.uid}" aria-label="${esc(label(c))} ${c.num}">${k?`<img src="cards/${k}-s.webp" alt="" loading="lazy">`:esc(label(c))}<span class="cn">${shortNum(c)}</span></button>`}).join("")}</div>
+      <div class="cands">${cands.map(c=>{const k=imgKey(c);return `<button class="cand" data-spc="${c.uid}" aria-pressed="${spSel===c.uid}" aria-label="${esc(label(c))} ${c.num}">${k?`<img src="cards/${k}-s.webp" alt="" loading="lazy">`:esc(label(c))}<span class="cn">${c.fr==="mlp"?`${EDBY[c.editions[0]].short} ${c.num.split("-").slice(1).join("-").replace(/L\d$/,"")}`:shortNum(c)}</span></button>`}).join("")}</div>
     </section>
     ${sel?`<div class="guessbar"><span>Guess <b>${esc(label(sel))}</b> · ${sel.num}?</span><span class="qrow"><button class="ghost" data-spcancel>Cancel</button><button class="primary" data-spguess${spBusy?" disabled":""}>Guess this card</button></span></div>`:""}
     ${user?"":`<div class="banner"><span>Playing without an account. Sign in to save your Sparkles and keep a streak.</span><button class="primary" id="openSignin">Sign in</button></div>`}
@@ -3759,7 +3767,7 @@ async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!l
     GAME=GBYSLUG[ver]; document.documentElement.dataset.brand=GAME; delete document.documentElement.dataset.sparkle;
     if(g==="trivia"){ document.title=`${TR_TITLE[GAME]} · My Pretty Pulls`;
       tr=null; renderTrivia(); if(!sessionChecked)return; await trLoad(); renderTrivia(); return; }
-    document.title=`Guess the Secret Pull${GAME==="kpdh"?" · KPop Demon Hunters":""} · My Pretty Pulls`;
+    document.title=`Guess the Secret Pull${GAME==="winx"?"":" · "+GNAME[GAME]} · My Pretty Pulls`;
     if(!sessionChecked){sp=null;renderPlay();return}
     sp=null; spSel=null; spMsg=""; renderPlay(); await spLoad(); renderPlay(); return;
   }
