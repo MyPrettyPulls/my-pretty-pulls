@@ -681,6 +681,9 @@ details.bcat[open]>.bdg-list{margin-bottom:14px}
 .gchoice:hover{transform:translateY(-2px);border-color:var(--accent)}
 .gchoice.winx{background:linear-gradient(160deg,#fff0f8,#f3e8ff)}
 .gchoice.kpdh{background:linear-gradient(160deg,#efe9ff,#e3f1ff)}
+.gchoice.mlp{background:linear-gradient(160deg,#eaf4ff,#fdeaf6)}
+.gchoices.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
+@media (max-width:900px){.gchoices.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gchoice .gart{display:flex;justify-content:center;gap:10px;height:170px}
 .gchoice .gart img{height:100%;border-radius:10px;box-shadow:0 6px 16px rgb(0 0 0 / .18)}
 .gchoice .gart img:nth-child(1){transform:rotate(-5deg)}.gchoice .gart img:nth-child(2){transform:rotate(5deg)}
@@ -689,8 +692,8 @@ details.bcat[open]>.bdg-list{margin-bottom:14px}
 .gchoice .gtxt>span{color:var(--muted);font-size:.9rem}
 .gchoice .gstat{margin-top:6px;font-weight:700;color:var(--fg)!important}.gchoice .gstat.done{color:#2e8b57!important}
 .gchoice .gplay{align-self:center;font-weight:800;padding:9px 28px;border-radius:999px;background:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.gchoice.winx,.gchoice.kpdh{background:var(--surface)}}
-@media (max-width:600px){.gchoices{grid-template-columns:1fr}.gchoice .gart{height:130px}}
+@media (prefers-color-scheme:dark){.gchoice.winx,.gchoice.kpdh,.gchoice.mlp{background:var(--surface)}}
+@media (max-width:600px){.gchoices,.gchoices.three{grid-template-columns:1fr}.gchoice .gart{height:130px}}
 .game-head{text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 .game-head h1{font-size:clamp(1.9rem,5vw,2.8rem)}
 .howto{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
@@ -2932,16 +2935,20 @@ async function fetchCounts(uid){
 })();
 // ---------- The games come in a Winx Club and a KPop Demon Hunters version ----------
 let GAME="winx";
-const GSLUG={winx:"winx",kpdh:"kpop-demon-hunters"}, GBYSLUG={winx:"winx","kpop-demon-hunters":"kpdh"};
-const GNAME={winx:"Winx Club",kpdh:"KPop Demon Hunters"};
-const gCards=()=>GAME==="kpdh"?KCARDS.filter(c=>imgKey(c)):CARDS;      // KPop puzzles only use cards with pictures
-const gGroups=()=>GAME==="kpdh"?K_GROUPS:GROUPS;
+const GSLUG={winx:"winx",kpdh:"kpop-demon-hunters",mlp:"my-little-pony"}, GBYSLUG={winx:"winx","kpop-demon-hunters":"kpdh","my-little-pony":"mlp"};
+const GNAME={winx:"Winx Club",kpdh:"KPop Demon Hunters",mlp:"My Little Pony"};
+// Which versions each game has (My Little Pony Secret Pull is still being built)
+const GVERS={play:["winx","kpdh"],trivia:["winx","kpdh","mlp"]};
+const TR_TITLE={winx:"Daily Trivia",kpdh:"KPop Demon Hunters Trivia",mlp:"My Little Pony Trivia"};
+const TR_SHARE={winx:"Winx",kpdh:"KPop Demon Hunters",mlp:"My Little Pony"};
+const gCards=()=>GAME==="kpdh"?KCARDS.filter(c=>imgKey(c)):GAME==="mlp"?MCARDS.filter(c=>imgKey(c)):CARDS;      // KPop puzzles only use cards with pictures
+const gGroups=()=>GAME==="kpdh"?K_GROUPS:GAME==="mlp"?M_GROUPS:GROUPS;
 const gEds=()=>GAME==="kpdh"?[["c1","Classic Edition · Series 1"],["e1","Energy Edition · Series 1"],["m1","Special Mini Edition"],["c2","Classic Edition · Series 2"],["e2","Energy Edition · Series 2"]]
   :[["daily","Daily Edition"],["magic","Magic Edition"],["promo","Promo"]];
 // Winx keeps the original function names (they work before and after the KPop database update)
-const gRpc=(name,args={})=>GAME==="winx"?sb.rpc(name,args):sb.rpc(name+"_for",{...args,f:"kpdh"});
-const gKey=(k,d)=>GAME==="winx"?`mpp.${k}.${d}`:`mpp.${k}.kpdh.${d}`;
-const VERSION_TABS=g=>`<div class="vtabs" role="group" aria-label="Version">${["winx","kpdh"].map(v=>`<button data-nav="/${g}/${GSLUG[v]}" aria-pressed="${GAME===v}">${GNAME[v]}</button>`).join("")}</div>`;
+const gRpc=(name,args={})=>GAME==="winx"?sb.rpc(name,args):sb.rpc(name+"_for",{...args,f:GAME});
+const gKey=(k,d)=>GAME==="winx"?`mpp.${k}.${d}`:`mpp.${k}.${GAME}.${d}`;
+const VERSION_TABS=g=>`<div class="vtabs" role="group" aria-label="Version">${GVERS[g==="play"?"play":"trivia"].map(v=>`<button data-nav="/${g}/${GSLUG[v]}" aria-pressed="${GAME===v}">${GNAME[v]}</button>`).join("")}</div>`;
 // The page that opens first: pick the Winx Club or KPop Demon Hunters version
 let gToday=null;
 async function gLoadToday(){ gToday=null; if(!sb)return; try{const {data,error}=await sb.rpc("games_today");if(!error)gToday=data}catch(e){} }
@@ -2955,13 +2962,13 @@ function renderChoose(g){
     if(isSp)return st.finished?`<span class="gstat done">${st.solved?`Solved in ${st.used} · ✨ ${st.points}`:"Played today"}</span>`:`<span class="gstat">In progress · ${8-st.used} tries left</span>`;
     return st.finished?`<span class="gstat done">${st.score}/5 · ✨ ${st.sparkles}</span>`:`<span class="gstat">In progress · question ${st.answered+1} of 5</span>`;
   };
-  const art={winx:["wfd01-ur-001","wfd01-ssr-002"],kpdh:["kpdh01-ssr-001","kpdh01-ur-004"]};
+  const art={winx:["wfd01-ur-001","wfd01-ssr-002"],kpdh:["kpdh01-ssr-001","kpdh01-ur-004"],mlp:["mlpme01-ur-001","mlpme01-ur-003"]};
   const tile=v=>`<a class="gchoice ${v}" href="/${g}/${GSLUG[v]}" data-nav="/${g}/${GSLUG[v]}">
       <span class="gart">${art[v].filter(k=>IMGS.has(k)).map(k=>`<img src="cards/${k}-s.webp" alt="" loading="lazy">`).join("")}</span>
-      <span class="gtxt"><b>${GNAME[v]}</b><span>${v==="winx"?(isSp?"Fairy Diary cards":"Questions about the show and the cards"):(isSp?"World Tour cards":"Questions about the movie and the cards")}</span>${status(v)}</span>
+      <span class="gtxt"><b>${GNAME[v]}</b><span>${v==="kpdh"?(isSp?"World Tour cards":"Questions about the movie and the cards"):(isSp?"Fairy Diary cards":"Questions about the show and the cards")}</span>${status(v)}</span>
       <span class="gplay">Play</span></a>`;
-  el.innerHTML=`<section class="game">${GAME_TABS(isSp?"sp":"trivia",true)}<div class="game-head"><h1>${title}</h1><p class="hint" style="margin:0">${blurb} Pick a version. You can play both every day, and both count toward your Sparkles.</p></div>
-    <div class="gchoices">${tile("winx")}${tile("kpdh")}</div>
+  el.innerHTML=`<section class="game">${GAME_TABS(isSp?"sp":"trivia",true)}<div class="game-head"><h1>${title}</h1><p class="hint" style="margin:0">${blurb} Pick a version. You can play ${GVERS[isSp?"play":"trivia"].length>2?"all of them":"both"} every day, and they all count toward your Sparkles.</p></div>
+    <div class="gchoices${GVERS[isSp?"play":"trivia"].length>2?" three":""}">${GVERS[isSp?"play":"trivia"].map(tile).join("")}</div>
     ${user?(gToday?`<p class="hint" style="text-align:center;margin:0">✨ ${gToday.total||0} Sparkles · ${gToday.streak||0} day Secret Pull streak · New ${isSp?"cards":"questions"} in ${spCountdown()}</p>`:""):`<div class="banner"><span>Sign in to save your Sparkles and get on the leaderboard.</span><button class="primary" id="openSignin">Sign in</button></div>`}
   </section>`;
 }
@@ -3025,13 +3032,13 @@ function drawPeek(){
   for(let i=0;i<spPeek.w*spPeek.h;i++){const o=i*6;im.data[i*4]=parseInt(spPeek.px.substr(o,2),16);im.data[i*4+1]=parseInt(spPeek.px.substr(o+2,2),16);im.data[i*4+2]=parseInt(spPeek.px.substr(o+4,2),16);im.data[i*4+3]=255}
   g.putImageData(im,0,0);
 }
-const GAME_TABS=(on,choose)=>`<nav class="gametabs" aria-label="Games"><div class="tabs"><button data-nav="/play${choose?"":"/"+GSLUG[GAME]}" aria-selected="${on==="sp"}">Secret Pull</button><button data-nav="/trivia${choose?"":"/"+GSLUG[GAME]}" aria-selected="${on==="trivia"}">Daily Trivia</button><button data-nav="/leaderboard" aria-selected="false">Leaderboard</button></div></nav>`;
+const GAME_TABS=(on,choose)=>`<nav class="gametabs" aria-label="Games"><div class="tabs"><button data-nav="/play${choose||!GVERS.play.includes(GAME)?"":"/"+GSLUG[GAME]}" aria-selected="${on==="sp"}">Secret Pull</button><button data-nav="/trivia${choose?"":"/"+GSLUG[GAME]}" aria-selected="${on==="trivia"}">Daily Trivia</button><button data-nav="/leaderboard" aria-selected="false">Leaderboard</button></div></nav>`;
 // ---------- Daily Trivia ----------
 let tr=null, trQ=null, trRes=null, trBusy=false, trTimer=0, trLeft=20, trStarted=false;
 const trLocalKey=d=>gKey("tr",d);
 function trStop(){ if(trTimer){clearInterval(trTimer);trTimer=0} }
 function trSaveLocal(){ if(!user&&tr)ls.set(trLocalKey(tr.day),JSON.stringify({answers:tr.answers,finished:tr.finished,score:tr.score,sparkles:tr.sparkles})) }
-function trOpt(q,o){ if(q.kind==="zoom"){const c=BYUID[o];if(!c)return o;if(c.fr==="kpdh")return `${label(c)} · ${c.num}`;const dup=CARDS.some(x=>x!==c&&x.num===c.num);return `${label(c)} · ${c.num.replace("WFD01-","")}${dup?` · ${c.editions.includes("daily")?"Daily":"Magic"}`:""}`} return q.kind==="rar"?`${RINFO[o]?.name||o} (${RINFO[o]?.code||o})`:o }
+function trOpt(q,o){ if(q.kind==="zoom"){const c=BYUID[o];if(!c)return o;if(c.fr==="kpdh")return `${label(c)} · ${c.num}`;if(c.fr==="mlp"){const dup=MCARDS.some(x=>x!==c&&x.num===c.num);return `${label(c)} · ${c.num}${dup?` · ${EDBY[c.editions[0]].short}`:""}`}const dup=CARDS.some(x=>x!==c&&x.num===c.num);return `${label(c)} · ${c.num.replace("WFD01-","")}${dup?` · ${c.editions.includes("daily")?"Daily":"Magic"}`:""}`} return q.kind==="rar"?`${RINFO[o]?.name||o} (${RINFO[o]?.code||o})`:o }
 async function trLoad(){
   trStop(); trQ=null; trRes=null; trStarted=false;
   if(!sb){tr={error:true};return}
@@ -3063,11 +3070,11 @@ async function trAnswer(choice){
   trSaveLocal(); renderTrivia(); if(tr.finished)checkBadges(800);
 }
 function trShareText(){
-  return `${GAME==="kpdh"?"KPop Demon Hunters":"Winx"} Trivia #${tr.number} ✨\n${tr.answers.map(a=>a.ok?"🟩":"🟥").join("")} ${tr.score}/5${user?` · +${tr.sparkles} Sparkles`:""}\n${location.origin}/trivia/${GSLUG[GAME]}`;
+  return `${TR_SHARE[GAME]} Trivia #${tr.number} ✨\n${tr.answers.map(a=>a.ok?"🟩":"🟥").join("")} ${tr.score}/5${user?` · +${tr.sparkles} Sparkles`:""}\n${location.origin}/trivia/${GSLUG[GAME]}`;
 }
 function renderTrivia(){
   const el=$("#viewPlay");
-  const head=GAME_TABS("trivia")+`<div class="game-head">${VERSION_TABS("trivia")}<div class="label">${tr&&!tr.error?new Date(tr.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · #"+tr.number:"Daily Trivia"}</div><h1>${GAME==="kpdh"?"KPop Demon Hunters Trivia":"Daily Trivia"}</h1></div>`;
+  const head=GAME_TABS("trivia")+`<div class="game-head">${VERSION_TABS("trivia")}<div class="label">${tr&&!tr.error?new Date(tr.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · #"+tr.number:"Daily Trivia"}</div><h1>${TR_TITLE[GAME]}</h1></div>`;
   if(!tr){el.innerHTML=`<section class="game">${head}<div class="empty-state">Loading today's questions…</div></section>`;return}
   if(tr.error){el.innerHTML=`<section class="game">${head}<div class="empty-state"><h2 style="font-family:var(--font-display)">Couldn't load today's trivia</h2><p>Check your connection and refresh the page.</p></div></section>`;return}
   const dots=`<div class="trdots" aria-label="Progress">${Array.from({length:5},(_,i)=>{const a=tr.answers[i];return `<span class="trdot${a?(a.ok?" ok":" no"):""}${trQ&&trQ.i===i&&!trRes?" cur":""}"></span>`}).join("")}</div>`;
@@ -3078,7 +3085,7 @@ function renderTrivia(){
       <h2>${perfect?"Perfect score!":tr.score>=3?"Nice job!":"Thanks for playing!"}</h2>
       <p class="hint" style="margin:0">You got ${tr.score} of 5 right${perfect?", plus a 2 Sparkle bonus":""}.</p>
       <div class="nums"><div class="stat"><span class="label">Sparkles today</span><span class="v">✨ ${tr.sparkles}</span></div>${user?`<div class="stat"><span class="label">All-time Sparkles</span><span class="v">✨ ${tr.total||0}</span></div>`:""}</div>
-      <div class="qrow" style="justify-content:center"><button class="primary" data-trshare>Copy my result</button><button class="ghost" data-nav="/play/${GSLUG[GAME]}">Play Secret Pull</button><button class="ghost" data-nav="/trivia/${GSLUG[GAME==="kpdh"?"winx":"kpdh"]}">${GAME==="kpdh"?"Winx":"KPop"} Trivia</button><button class="ghost" data-nav="/leaderboard">Leaderboard</button></div>
+      <div class="qrow" style="justify-content:center"><button class="primary" data-trshare>Copy my result</button>${GVERS.play.includes(GAME)?`<button class="ghost" data-nav="/play/${GSLUG[GAME]}">Play Secret Pull</button>`:""}${GVERS.trivia.filter(v=>v!==GAME).map(v=>`<button class="ghost" data-nav="/trivia/${GSLUG[v]}">${TR_SHARE[v]==="Winx"?"Winx":TR_SHARE[v]==="KPop Demon Hunters"?"KPop":"My Little Pony"} Trivia</button>`).join("")}<button class="ghost" data-nav="/leaderboard">Leaderboard</button></div>
       <p class="hint">New questions in ${spCountdown()}.</p>
       ${user?STORE_BTN:`<div class="banner"><span>Sign in to save your Sparkles and get on the leaderboard.</span><button class="primary" id="openSignin">Sign in</button></div>`}
     </div></section>`;
@@ -3087,7 +3094,7 @@ function renderTrivia(){
   if(!trQ){
     const resume=tr.answers.length>0;
     el.innerHTML=`<section class="game">${head}<div class="trcard">
-      <p style="font-size:2.6rem;margin:0">${GAME==="kpdh"?"🎤":"🧚"}</p>
+      <p style="font-size:2.6rem;margin:0">${{kpdh:"🎤",mlp:"🦄"}[GAME]||"🧚"}</p>
       <h2>${resume?`You're on question ${tr.answers.length+1} of 5`:"5 questions. 20 seconds each."}</h2>
       <ul class="trrules"><li>Everyone gets the same 5 questions today: 2 about the ${GAME==="kpdh"?"movie":"show"} and 3 about the cards.</li><li>Each right answer wins ✨ 1 Sparkle. Get all 5 for 2 bonus Sparkles.</li><li>One try per day, and the clock starts when a question appears.</li></ul>
       ${resume?dots:""}
@@ -3743,13 +3750,14 @@ async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!l
     await lbLoad(); return;
   }
   // Game pages: /play and /trivia let you pick a version; /play/<version> and /trivia/<version> are the games
-  const gm=path.match(/^\/(play|trivia)(?:\/(winx|kpop-demon-hunters))?$/);
+  const gm=path.match(/^\/(play|trivia)(?:\/(winx|kpop-demon-hunters|my-little-pony))?$/);
   if(gm){
     setView("play"); const g=gm[1], ver=gm[2];
     if(!ver){ document.title=(g==="play"?"Guess the Secret Pull":"Daily Trivia")+" · My Pretty Pulls";
       renderChoose(g); if(!sessionChecked)return; await gLoadToday(); if(location.pathname.replace(/\/+$/,"")===path)renderChoose(g); return; }
+    if(!GVERS[g].includes(GBYSLUG[ver])){history.replaceState(null,"",`/${g}`);return route()}
     GAME=GBYSLUG[ver]; document.documentElement.dataset.brand=GAME; delete document.documentElement.dataset.sparkle;
-    if(g==="trivia"){ document.title=`${GAME==="kpdh"?"KPop Demon Hunters Trivia":"Daily Trivia"} · My Pretty Pulls`;
+    if(g==="trivia"){ document.title=`${TR_TITLE[GAME]} · My Pretty Pulls`;
       tr=null; renderTrivia(); if(!sessionChecked)return; await trLoad(); renderTrivia(); return; }
     document.title=`Guess the Secret Pull${GAME==="kpdh"?" · KPop Demon Hunters":""} · My Pretty Pulls`;
     if(!sessionChecked){sp=null;renderPlay();return}
