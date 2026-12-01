@@ -18,7 +18,7 @@
 - KAYOU products on the page: tiles (picture + name) for every card product and the merch line; tap one for details.
   Product photos live in products/<id>.webp (listed in PROD_IMGS); per-style photos are products/<id>-<n>.webp (STYLE_IMGS).
   Still drawn: Costco box, Laser Ticket, promo cards.
-- Winx Costume Party (WCP01, Nov 11 2026): real numbers and names in (CPCARDS), plus PR-001..003. Pictures still to add.
+- Winx Costume Party (WCP01, Nov 11 2026): real numbers and names in (CPCARDS), plus PR-001..003. Pictures (Dec 1): cut from the card chart image on KAYOU's online store product page (about 226 px wide; -l is 1.6x), FR keychain cards with the pink background removed; PR-001..003 straightened from the store's promo photo. Product window gallery: 4-pack box, 36-pack box, the 3 promos, online-store card frame gift (products/winx-mini-1-g1..g4).
 - To do: confirm Series 2 card numbers once collectors list them (marked "not confirmed" for now); add card pictures (none yet, cards show colour placeholders);
   KPDH on profiles shows in the card grid, but profile stats and the games are still Winx only.
 
@@ -145,8 +145,39 @@
 - Characters: groups Mane 6, Princesses & royals, Cutie Mark Crusaders, Friends & family, Wonderbolts, Student Six, Pillars of Equestria, Villains, Pets & creatures, Everypony else. "Princess Twilight Sparkle" counts as Twilight Sparkle. 100 scene cards (HR story cards, ZR/SGR/◇ZR scenes) have no characters tagged yet.
 - Products guide: Moon Edition 1–4 tiles + a "Trading Card Game · coming soon" group (Starter Decks, Boosters). The card list has a "My Little Pony Trading Card Game · Coming soon" block (Hide/Show) under the Moon Edition series.
 - Background: pastel sky, drifting puffy clouds, rainbow trails instead of shooting stars, sparkles on. Profiles: MLP only = MLP sky; KPop + anything = KPop day/night with sparkles.
-- To do: card pictures (from KAYOU's MLP series pages, same download routine as KPop); the 290th ME3 card (a Holo Rare: KAYOU lists 60 HR, the checklist has 59); more promo cards (KAYOU's pages show no box promos for Moon Edition; overseas-exclusive cards and the Hasbro sweepstakes card left out until Kinsey researches them); tag characters on scene cards; MLP merch; Rainbow, Fun Moments and Star Editions; the TCG; MLP badges (rerun dump_cards.py + make_badges.py + SQL); MLP games.
+- To do: more promo cards (KAYOU's pages show no box promos for Moon Edition; overseas-exclusive cards and the Hasbro sweepstakes card left out until Kinsey researches them); tag characters on scene cards; MLP merch; Rainbow, Fun Moments and Star Editions; the TCG; MLP badges (rerun dump_cards.py + make_badges.py + SQL); MLP games.
 - MLP promo cards (M_PROMOS): NYCC 2026 jumbo art card that came with the NYCC exclusive My Little Pony: Friendship Is Magic #1 comic. No number from KAYOU yet, so it's MLP-PR-NYCC26 and the card window says so (noNum). Photo of the comic: products/mlp-promos.webp.
 
 ## KPop background on phones (Nov 14 2026)
 - On phones and tablets (max-width 820px or no hover) the animated, blurred SVG lines stuttered. There, 4 still pictures of the lines (the 4 keyframes of the 28 s loop, colours included, with the day colour boost baked in) fade into each other (.bg-kf, kfade) while the layer drifts. No redrawing while it runs. Computers keep the original moving lines.
+
+## My Little Pony card pictures (Nov 15 2026)
+- All 827 Moon Edition pictures from KAYOU's series pages (ME1 series-7zzyc8zq, ME2 series-wusnjcxp, ME3 series-5r09mbdf, ME4 series-0m4ou242). Matched by page order within each rarity; numbers checked with OCR of the printed card numbers and the Mane 6 cards checked by eye.
+- Fixes from the pictures: ME3 HR-060 Trixie added (290 cards now); ME2 HR "045-052" are really HR-023 to 030; ME1 and ME2 SGR-004 is Rarity and SGR-005 Fluttershy (KAYOU's own labels have them swapped).
+- Download routine that worked: the built-in browser builds a zip of a series page's pictures (with manifest.json), Kinsey clicks the download button (the pane blocks downloads Claude starts), saves to OneDrive/Desktop/My Pretty Pulls; Claude stages the zip. Server HTML has full-size PNGs; swap .png for .webp to get the small versions.
+- ME1 pull rates from KAYOU's page: 20:24 packs 3R+1SR+1HR+1SSR+2 HR/SSR/UR/LSR; 4:24 3R+1SR+1HR+1SSR+2 LSR/SGR/SC. Released Sept 2025.
+
+## My Little Pony: Rainbow, Fun Moments and Star Editions (Nov 15 2026, preview)
+- Added RB1 (series-mjrrqnhj), RB2 (series-6j45wgxd), FM1 (uwn0xy7l), FM2 (bkh5xfg6), FM3 (rpfua4fi), FM4 (7nthr0lb, out Dec 2026), ST1 (nogr2a7b). Edition counts match KAYOU exactly (146/170/127/136/148/287/105). 1,669 MLP cards total.
+- Shared cards: one card per picture, keyed by its printed number; the card lists every box it comes in (editions) and counts once. Built by matching identical pictures across all 11 KAYOU pages plus OCR of the printed numbers (eyeballed where OCR failed).
+- Reprints: INT02-x-nnn = MLPME01-x-nnn and INT03 = MLPME02 (same picture, new number), and FME01-SR reprints of ME1 SRs: merged into the Moon card, shown as "Also printed as" and searchable. INT01 (shared by RB1 + FM1) is its own block "Shared cards (INT01)".
+- KAYOU's names on these pages are often shifted; names come from the Moon data or from the page where the card sits at its own number. Kinsey's research tab "MLP Cards to Check" in the card sheet is left as is.
+- New rarity keys: XR, USR, MTR, TGR, TPR (Transparent Rare, code TR), FUR (Fun Rare, code FR), ST, BASE, N, NP (◇N), SCR, ARP (◇AR), OR. Picture keys turn ◇X into Xp (fme04-crp-003). Pull rates per rarity come from KAYOU's pack lines (M_NEWODDS).
+
+## For later: MLP TCG promos
+- Kinsey's source: https://kayoumylittleponycardgame.miraheze.org/wiki/Promotional_cards (TCG only, not Friendship Eternal): FunTCG order promos PR01-06 (Wave 1) and BP02-CR01-06 (Wave 2); event promos MCM London (BP01-CR01-06), BiliBiliWorld (BP03-GR10, BP03-SR13), SDCC 2026 (BP01-CR07-12), NYCC/Pony Day 2026 (TK-01 Treat); Chinese PR07-15, Japanese SD01/BP02 promos; TR01 trial decks. Use when the TCG section is built.
+
+## MLP characters from the card sheet + Identify a pony (Dec 1 2026, preview)
+- Characters on every MLP card now come from Kinsey's "MLP All Cards" tab (column "Characters on it"), added to the name-based tagging (M_CAST, 316 cards changed). Spelling fixed on import: Twlight/Twighlight/Twilight Spakle → Twilight Sparkle, Shutterfly → Fluttershy, Scootalooo, Sliverstream, Muad Pie, Apple Jack, Lighting Dust, Glida → Gilda, Snail → Snails, Princess Celestina → Celestia, Spark → Spike, Derpy → Muffins (the site's name for her); "Apple Bloom Sweetie Belle" and "Rainbow Dash Spike" split. 41 new names added (Soarin to Wonderbolts, the rest to Everypony else).
+- M_IDHELP: cards Kinsey marked with unidentified ponies ("some": ME1 HR-005, HR-006, HR-016, FM1 N-018 and ◇N-018) get a highlighted "Some ponies on this card haven't been identified yet" box; RB2 BASE-001 to 018 are "none" (scenery cards, no ponies, not counted as untagged).
+- Every MLP card window has "🔍 Identify a pony": tap the pony on the card picture (pin, optional), type a name (suggests known characters) and/or describe it, optional email. Max 20 a day per person.
+- Database: run supabase/pony-ids.sql once. Tables pony_ids + site_admins (Kinsey's account added by email); functions submit_pony_id, pony_ids_added, pony_id_queue, review_pony_id, is_site_admin.
+- /pony-review (menu > Account > "Pony IDs to review", admins only): New / Added / Not added. "Add to card" (name editable first) shows the pony on that card for everyone right away (loaded at page start). To make it permanent, add it to the sheet tab and re-import.
+
+## MLP merchandise (Dec 1 2026, preview)
+- The 4 merch products on KAYOU's US My Little Pony page (all Oct 2026), 56 styles: Acrylic Stand Adventure Edition (series-8gse15td, 18 + secret Dawnlight Celestia), Acrylic Stand Fantasy Edition (ysh7t0mu, 16 + 2 secret Friendship), Gel Pen Fantasy Edition (qehxs6c6, 11 + 2 secret), Magic Garden Metal Enamel Magnetic Badge (3zamajbz, 6). Item ids MLP-M|<product>|n, style numbers MLP-M-ASA/ASF/GP/MGB-nn.
+- KAYOU names the Fantasy stands only by style type; names come from the art (Cutie Mark Candy, Rollin' with My Bestie, You Pancake My Day, Cutie Crunch Crew, Perfect Matcha). Gel pen secrets aren't named either: seapony Applejack/Rarity/Pinkie Pie (blue) and Twilight/Fluttershy/Rainbow Dash (purple). Princess Skystar added to Princesses & royals.
+- Master list: "My Little Pony" tab in the Kayou Merchandise List sheet.
+- Pictures: products/mlp-<product>.webp (display box) and products/mlp-<product>-<n>.webp (styles, 300 px tall), from mlp-merch.zip (built in the built-in browser from KAYOU's series pages, webp + manifest.json; Kinsey downloads it to Downloads, Claude stages it).
+- Not on KAYOU's US site yet, but US distributors list them for Nov 2026: Magic Garden Glitter Acrylic Card Frame (Art Edition), Acrylic Badge (Dream Seek Edition), Magic Garden Acrylic Charm (Art Edition). Add when KAYOU posts styles. Also the Fun Moments Card Album Collector Box-004 on KAYOU's shop.
+- Box pictures (Dec 1): Kinsey's screenshots of KAYOU's MLP page → products/moon-1..4, rainbow-1..2, fun-1..4, star-1 (white background made transparent from the edges). TCG: tcg-starter (3 decks combined) + gallery of the 6 starter decks and the Bonus Pack (tcg-starter-<pony>, tcg-bonus-pack); tcg-boosters (Fantasy Wonderland) + gallery of Fantasy Wonderland, Discord!!!, Nightmare Night, Hearth's Warming Eve (tcg-<name>). Discord!!! added to the boosters text.
