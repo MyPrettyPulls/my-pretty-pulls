@@ -166,3 +166,10 @@
 
 ## For later: MLP TCG promos
 - Kinsey's source: https://kayoumylittleponycardgame.miraheze.org/wiki/Promotional_cards (TCG only, not Friendship Eternal): FunTCG order promos PR01-06 (Wave 1) and BP02-CR01-06 (Wave 2); event promos MCM London (BP01-CR01-06), BiliBiliWorld (BP03-GR10, BP03-SR13), SDCC 2026 (BP01-CR07-12), NYCC/Pony Day 2026 (TK-01 Treat); Chinese PR07-15, Japanese SD01/BP02 promos; TR01 trial decks. Use when the TCG section is built.
+
+## MLP characters from the card sheet + Identify a pony (Dec 1 2026, preview)
+- Characters on every MLP card now come from Kinsey's "MLP All Cards" tab (column "Characters on it"), added to the name-based tagging (M_CAST, 316 cards changed). Spelling fixed on import: Twlight/Twighlight/Twilight Spakle → Twilight Sparkle, Shutterfly → Fluttershy, Scootalooo, Sliverstream, Muad Pie, Apple Jack, Lighting Dust, Glida → Gilda, Snail → Snails, Princess Celestina → Celestia, Spark → Spike, Derpy → Muffins (the site's name for her); "Apple Bloom Sweetie Belle" and "Rainbow Dash Spike" split. 41 new names added (Soarin to Wonderbolts, the rest to Everypony else).
+- M_IDHELP: cards Kinsey marked with unidentified ponies ("some": ME1 HR-005, HR-006, HR-016, FM1 N-018 and ◇N-018) get a highlighted "Some ponies on this card haven't been identified yet" box; RB2 BASE-001 to 018 are "none" (scenery cards, no ponies, not counted as untagged).
+- Every MLP card window has "🔍 Identify a pony": tap the pony on the card picture (pin, optional), type a name (suggests known characters) and/or describe it, optional email. Max 20 a day per person.
+- Database: run supabase/pony-ids.sql once. Tables pony_ids + site_admins (Kinsey's account added by email); functions submit_pony_id, pony_ids_added, pony_id_queue, review_pony_id, is_site_admin.
+- /pony-review (menu > Account > "Pony IDs to review", admins only): New / Added / Not added. "Add to card" (name editable first) shows the pony on that card for everyone right away (loaded at page start). To make it permanent, add it to the sheet tab and re-import.

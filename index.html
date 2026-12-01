@@ -927,6 +927,38 @@ input[type=search]{border:1px solid var(--line);background:var(--surface);color:
 .mini-seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg)}
 .hint{font-size:.78rem;color:var(--muted)}
 
+/* Identify a pony */
+.idbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:var(--surface)}
+.idbox>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 220px}
+.idbox b{font-size:.9rem}.idbox span{font-size:.8rem;color:var(--muted)}
+.idbox.need{border:1.5px solid #c9a6f0;background:linear-gradient(135deg,#f6eeff,#ffeef6);color:#2a2230}
+.idbox.need span{color:#5a4a6a}
+.idbox button{white-space:nowrap}
+.idp-sheet{max-width:860px}
+.idp-h{font-family:var(--font-display);font-size:1.6rem;margin:2px 0 0}
+.idp-sheet .form{margin-top:14px}
+.idp-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:700px){.idp-grid{grid-template-columns:1fr}}
+.idp-fields{display:flex;flex-direction:column;gap:14px;min-width:0}
+.idp-known{margin:0}
+.idp-sheet input[type=email]{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 12px;font:inherit}
+.idp-sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.idp-pic{position:relative;border-radius:12px;overflow:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.idp-pic img{display:block;width:100%;height:auto}
+.idp-pin,.pr-pic .idp-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:rgb(224 69 143 / .55);box-shadow:0 0 0 2px #e0458f,0 2px 8px rgb(0 0 0 / .4);pointer-events:none;animation:pinpop .25s ease-out}
+@keyframes pinpop{from{transform:scale(.3)}to{transform:scale(1)}}
+.pr-doc{max-width:980px}
+.pr-tabs{margin:10px 0 18px}
+.pr-list{display:flex;flex-direction:column;gap:16px}
+.pr-item{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+@media (max-width:600px){.pr-item{grid-template-columns:1fr}}
+.pr-pic{position:relative;border-radius:10px;overflow:hidden;align-self:start}
+.pr-pic img{display:block;width:100%;height:auto}
+.pr-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pr-body h3{margin:0;font-size:1.2rem}
+.pr-said{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--sunk)}
+.pr-said>div{display:flex;gap:10px;align-items:baseline}.pr-said .label{min-width:84px}
+.pr-name{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:7px 12px;font:inherit;flex:1 1 180px;min-width:0}
 /* Detail sheet */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -1145,6 +1177,7 @@ body>.wrap{flex:1;width:100%}
 </div>
 
 <div class="scrim" id="detail" hidden></div>
+<div class="scrim" id="idPony" hidden></div>
 <div class="scrim" id="prodSheet" hidden></div>
 <div class="scrim" id="tradeSheet" hidden></div>
 <div class="scrim" id="editProf" hidden></div>
@@ -1489,12 +1522,12 @@ const M_GROUPS=[
  {name:"Royals",label:"Princesses & royals",chars:["Princess Celestia","Princess Luna","Princess Cadance","Shining Armor","Flurry Heart","Prince Blueblood","Princess Amore"]},
  {name:"Crusaders",label:"Cutie Mark Crusaders",chars:["Apple Bloom","Sweetie Belle","Scootaloo","Babs Seed"]},
  {name:"Friends",label:"Friends & family",chars:["Spike","Starlight Glimmer","Trixie","Sunburst","Sunset Shimmer","Discord","Zecora","Maud Pie","Limestone Pie","Marble Pie","Igneous Rock Pie","Cloudy Quartz","Big McIntosh","Granny Smith","Pear Butter","Twilight Velvet","Night Light","Cheese Sandwich","Mrs. Cup Cake","Mr. Carrot Cake"]},
- {name:"Wonderbolts",chars:["Spitfire","Fleetfoot","Thunderlane","Vapor Trail","Sky Stinger"]},
+ {name:"Wonderbolts",chars:["Spitfire","Soarin","Fleetfoot","Thunderlane","Vapor Trail","Sky Stinger"]},
  {name:"Student Six",chars:["Sandbar","Gallus","Smolder","Yona","Ocellus","Silverstream"]},
  {name:"Pillars",label:"Pillars of Equestria",chars:["Star Swirl","Somnambula","Flash Magnus","Mage Meadowbrook","Mistmane","Rockhoof","Stygian"]},
  {name:"Villains",chars:["Nightmare Moon","Queen Chrysalis","King Sombra","Lord Tirek","Cozy Glow","Smooze"]},
  {name:"Pets",label:"Pets & creatures",chars:["Angel","Winona","Opalescence","Gummy","Tank","Owlowiscious","Breezies","Parasprite","Cockatrice","Jackalope","Manticore","Pigasus","Hydra","Sphinx","Tri-horned Bunyip","Bloofy","Puckwudgie","Fruit Bat","Orthros"]},
- {name:"Everypony",label:"Everypony else",chars:["DJ Pon-3","Octavia","Muffins","Lyra Heartstrings","Sweetie Drops","Doctor Whooves","Cheerilee","Nurse Redheart","Cherry Jubilee","Daring Do","Mayor Mare","Countess Coloratura","Songbird Serenade","Coco Pommel","Diamond Tiara","Silver Spoon","Moon Dancer","Twinkleshine","Lemon Hearts","Minuette","Sugar Belle","Bulk Biceps","Iron Will","Steven Magnet","Pizzelle","Ms. Harshwhinny","Peachbottom","Suri Polomare","Zipporwhill","Dr. Caballeron","Lily Valley","Daisy","Junebug","Toola Roola","Coconut Cream","Inky Rose","Sunny Daze","Peachy Pie","Randolph","Fleur de Lis","Trouble Shoes","Mr. Stripes","Plaid Stripes","Night Glider","Party Favor","Double Diamond","Snips","Snails","Gabriella","Prim Hemline","Hoity Toity","Photo Finish","Sapphire Shores","Fancy Pants","Svengallop","Tree Hugger","Sassy Saddles","Zephyr Breeze","Twist","Pipsqueak","Prince Rutherford","Little Strongheart","Calamity Mane","Ember","Garble","Snowfall Frost","Spoiled Rich","Lightning Dust","Bow Hothoof","Windy Whistles","Rose","Blossomforth","Angel Wings","Sheriff Silver Star","Quibble Pants","Auntie Applesauce","Bright Mac","Autumn Blaze","Aunt Orange","Uncle Orange","Pumpkin Cake","Pound Cake","Apple Strudel","Hayseed Turnip Truck","Matilda","Strawberry Sunrise","Golden Harvest","Saffron Masala","Coriander Cumin","Braeburn","Gladmane","Tender Taps","Leigh Stride"]}
+ {name:"Everypony",label:"Everypony else",chars:["DJ Pon-3","Octavia","Muffins","Lyra Heartstrings","Sweetie Drops","Doctor Whooves","Cheerilee","Nurse Redheart","Cherry Jubilee","Daring Do","Mayor Mare","Countess Coloratura","Songbird Serenade","Coco Pommel","Diamond Tiara","Silver Spoon","Moon Dancer","Twinkleshine","Lemon Hearts","Minuette","Sugar Belle","Bulk Biceps","Iron Will","Steven Magnet","Pizzelle","Ms. Harshwhinny","Peachbottom","Suri Polomare","Zipporwhill","Dr. Caballeron","Lily Valley","Daisy","Junebug","Toola Roola","Coconut Cream","Inky Rose","Sunny Daze","Peachy Pie","Randolph","Fleur de Lis","Trouble Shoes","Mr. Stripes","Plaid Stripes","Night Glider","Party Favor","Double Diamond","Snips","Snails","Gabriella","Prim Hemline","Hoity Toity","Photo Finish","Sapphire Shores","Fancy Pants","Svengallop","Tree Hugger","Sassy Saddles","Zephyr Breeze","Twist","Pipsqueak","Prince Rutherford","Little Strongheart","Calamity Mane","Ember","Garble","Snowfall Frost","Spoiled Rich","Lightning Dust","Bow Hothoof","Windy Whistles","Rose","Blossomforth","Angel Wings","Sheriff Silver Star","Quibble Pants","Auntie Applesauce","Bright Mac","Autumn Blaze","Aunt Orange","Uncle Orange","Pumpkin Cake","Pound Cake","Apple Strudel","Hayseed Turnip Truck","Matilda","Strawberry Sunrise","Golden Harvest","Saffron Masala","Coriander Cumin","Braeburn","Gladmane","Tender Taps","Leigh Stride","Bracer Britches","Charcoal","Chelsea Porcelain","Clump","Dinky Doo","Dusty Pages","Fizzle","Fume","Gary Coronet","Gilda","Goldie Delicious","Grampa Griff","Ice Mirror","Kyrippos II","Little Red","Lucy Clover","Ma Hooffield","Mr. Waddle","Peachy Sweet","Phantom Flitter","Piña Colada","Play Write","Pokey Pierce","Rainbowshine","Rolling Thunder","Rusty Tenure","Sans Smirk","Scalio","Seedsman Hooffield","Short Fuse","Silver Zoom","Snake","Sprig Hooffield","Sprinkle Medley","Sunshower","Tight Ship","Toe-Tapper","Torch Song","Tornado Bolt","Vex"]}
 ];
 const M_ALLCHARS=M_GROUPS.flatMap(g=>g.chars);
 // Card names that are a character under another name, or show more than one character
@@ -1579,6 +1612,12 @@ const M_PROMOS=[
 ];
 M_PROMOS.forEach(([num,name,note,how,numOk,ap],i)=>MCARDS.push({fr:"mlp",set:"PROMO",uid:`${num}|promo`,num,n:String(i+1).padStart(3,"0"),rar:"PR",name,editions:["promo"],
   confirmed:true,noNum:!numOk,promoNote:note,how,main:ap?ap[0]:null,appears:ap||[],variant:null}));
+// Who is on each card, from Kinsey's "MLP All Cards" tab (Characters on it). Only cards where it adds to the name-based tagging.
+// M_IDHELP: cards with ponies nobody has identified yet ("some") or no ponies at all ("none", building cards).
+const M_CAST={"MLPME01-HR-001L3|me1":["Rarity","Fluttershy","Applejack","Pinkie Pie","Twilight Sparkle","Rainbow Dash","Spike"],"MLPME01-HR-002L3|me1":["Rarity","Fluttershy","Applejack","Pinkie Pie","Twilight Sparkle","Rainbow Dash","Spike"],"MLPME01-HR-003L3|me1":["Twilight Sparkle","Pinkie Pie","Rainbow Dash"],"MLPME01-HR-004L3|me1":["Rarity","Fluttershy","Applejack","Pinkie Pie","Twilight Sparkle","Rainbow Dash"],"MLPME01-HR-005L3|me1":["Applejack","Spike","Apple Bloom","Play Write"],"MLPME01-HR-006L3|me1":["Twilight Sparkle"],"MLPME01-HR-007L3|me1":["Rarity"],"MLPME01-HR-008L3|me1":["Fluttershy"],"MLPME01-HR-009L3|me1":["Pinkie Pie"],"MLPME01-HR-010L3|me1":["Rainbow Dash"],"MLPME01-HR-011L3|me1":["Princess Luna","Princess Celestia"],"MLPME01-HR-012L3|me1":["Applejack","Spike","Apple Bloom","Sweetie Belle","Scootaloo"],"MLPME01-HR-013L3|me1":["Princess Luna","Applejack","Spike","Apple Bloom","Sweetie Belle","Scootaloo"],"MLPME01-HR-014L3|me1":["Princess Luna","Applejack"],"MLPME01-HR-015L3|me1":["Twilight Sparkle"],"MLPME01-HR-016L3|me1":["Twilight Sparkle"],"MLPME01-HR-017L3|me1":["Apple Bloom","Sweetie Belle","Scootaloo","Fluttershy"],"MLPME01-HR-018L3|me1":["Apple Bloom","Sweetie Belle","Scootaloo","Fluttershy","Zecora"],"MLPME01-HR-019L3|me1":["Princess Luna","Spike","Apple Bloom","Scootaloo","Sweetie Belle"],"MLPME01-HR-020L3|me1":["Twilight Sparkle","Princess Luna","Spike"],"MLPME01-HR-021L3|me1":["Twilight Sparkle","Princess Luna"],"MLPME01-HR-022L3|me1":["Pinkie Pie"],"MLPME01-HR-023L3|me1":["Fluttershy"],"MLPME01-HR-024L3|me1":["Pinkie Pie","Princess Luna","Scootaloo"],"MLPME01-HR-026L3|me1":["Pinkie Pie","Princess Luna","Sweetie Belle","Apple Bloom","Scootaloo"],"MLPME01-HR-027L3|me1":["Zecora","Pinkie Pie","Spike","Sweetie Belle","Apple Bloom","Scootaloo"],"MLPME01-HR-028L3|me1":["Applejack","Apple Bloom","Sweetie Belle","Scootaloo"],"MLPME01-HR-029L3|me1":["Rainbow Dash","Pinkie Pie"],"MLPME01-HR-030L3|me1":["Rainbow Dash","Apple Bloom"],"MLPME01-HR-031L3|me1":["Princess Luna","Twilight Sparkle","Rarity"],"MLPME01-HR-032L3|me1":["Princess Luna","Twilight Sparkle"],"MLPME01-HR-033L3|me1":["Twilight Sparkle","Princess Luna","Applejack","Apple Bloom","Sweetie Belle","Scootaloo","Rarity","Pinkie Pie","Spike","Zecora","Fluttershy"],"MLPME01-HR-034L3|me1":["Rainbow Dash","Fluttershy","Applejack","Rarity","Twilight Sparkle","Apple Bloom","Sweetie Belle","Scootaloo","Pinkie Pie"],"MLPME01-HR-035L3|me1":["Rainbow Dash","Pinkie Pie","Applejack","Rarity","Twilight Sparkle","Fluttershy","Princess Luna","Zecora"],"MLPME01-HR-036L3|me1":["Rainbow Dash","Pinkie Pie","Applejack","Rarity","Twilight Sparkle","Fluttershy","Princess Luna","Zecora","Spike"],"MLPME01-SC-007L5|me1":["Rainbow Dash","Pinkie Pie","Applejack","Rarity","Twilight Sparkle","Fluttershy"],"MLPME02-HR-010L3|me2":["Rainbow Dash","Pinkie Pie","Applejack","Rarity","Fluttershy"],"MLPME02-HR-011L3|me2":["Pinkie Pie","Maud Pie"],"MLPME02-HR-012L3|me2":["Rainbow Dash"],"MLPME02-HR-013L3|me2":["Applejack","Rarity"],"MLPME02-HR-014L3|me2":["Rarity","Twilight Sparkle"],"MLPME02-HR-015L3|me2":["Spike","Twilight Sparkle","Pinkie Pie"],"MLPME02-HR-016L3|me2":["Apple Bloom","Sweetie Belle","Scootaloo"],"MLPME02-HR-017L3|me2":["Apple Bloom","Scootaloo"],"MLPME02-HR-018L3|me2":["Rainbow Dash"],"MLPME02-HR-019L3|me2":["Fluttershy","Twilight Sparkle"],"MLPME02-HR-020L3|me2":["Rainbow Dash"],"MLPME02-HR-021L3|me2":["Twilight Sparkle","Trixie"],"MLPME02-HR-022L3|me2":["Pinkie Pie","Rarity","Twilight Sparkle"],"MLPME03-HR-009L3|me3":["Applejack","Rarity"],"MLPME03-HR-010L3|me3":["Scootaloo","Sweetie Belle"],"MLPME03-HR-011L3|me3":["Applejack","Apple Bloom","Discord"],"MLPME03-HR-012L3|me3":["Gilda","Grampa Griff"],"MLPME03-HR-013L3|me3":["Rainbow Dash","Gilda"],"MLPME03-HR-014L3|me3":["Lyra Heartstrings","Sweetie Drops"],"MLPME03-HR-015L3|me3":["Scootaloo","Sweetie Belle","Apple Bloom"],"MLPME03-HR-016L3|me3":["Rainbow Dash","Applejack"],"MLPME03-HR-018L3|me3":["Pinkie Pie","Rainbow Dash"],"MLPME03-HR-019L3|me3":["Spike","Twilight Sparkle"],"MLPME03-HR-020L3|me3":["Twilight Sparkle","Fluttershy"],"MLPME03-HR-022L3|me3":["Rarity","Rainbow Dash"],"MLPME03-HR-039L3|me3":["Pinkie Pie","Rarity"],"MLPME03-HR-040L3|me3":["Pinkie Pie"],"MLPME03-HR-041L3|me3":["Spike","Starlight Glimmer"],"MLPME03-HR-042L3|me3":["Twilight Sparkle"],"MLPME03-HR-043L3|me3":["Starlight Glimmer","Trixie"],"MLPME03-HR-044L3|me3":["Twilight Sparkle","Discord","Twinkleshine"],"MLPME03-HR-045L3|me3":["Applejack","Pinkie Pie","Fluttershy"],"MLPME03-HR-046L3|me3":["Princess Cadance","Shining Armor"],"MLPME03-HR-047L3|me3":["Nurse Redheart","Phantom Flitter"],"MLPME03-HR-048L3|me3":["Sweetie Belle","Apple Bloom"],"MLPME03-HR-049L3|me3":["Rarity","Sweetie Belle"],"MLPME03-HR-050L3|me3":["Rainbow Dash","Silver Zoom","Spitfire"],"MLPME03-HR-051L3|me3":["Windy Whistles","Bow Hothoof"],"MLPME03-HR-052L3|me3":["Princess Luna","Princess Celestia"],"MLPME03-UR-015L4|me3":["Pinkie Pie","Applejack"],"MLPME03-UR-016L4|me3":["Fluttershy","Rarity"],"MLPME03-UR-017L4|me3":["Twilight Sparkle","Rainbow Dash"],"MLPME03-SGR-015L5|me3":["Discord","Princess Luna","Princess Celestia"],"MLPME03-SGR-016L5|me3":["Lord Tirek","Queen Chrysalis","Cozy Glow"],"MLPME03-ZR-007L5|me3":["Apple Bloom","Scootaloo","Sweetie Belle","Diamond Tiara","Silver Spoon","Snips","Snails"],"MLPME03-ZR-014L5|me3":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"MLPME03-◇ZR-001L5|me3":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"MLPME03-◇ZR-002L5|me3":["Princess Celestia","Princess Luna","Applejack","Fluttershy","Pinkie Pie","Rainbow Dash","Rarity"],"MLPME03-◇ZR-003L5|me3":["Spike","Twilight Sparkle"],"MLPME04-HR-009L3|me4":["Twilight Sparkle","Flurry Heart"],"MLPME04-HR-010L3|me4":["Twilight Sparkle","Spike"],"MLPME04-HR-011L3|me4":["Pinkie Pie","Maud Pie"],"MLPME04-HR-012L3|me4":["Fluttershy","Pokey Pierce"],"MLPME04-HR-013L3|me4":["Fluttershy","Bracer Britches"],"MLPME04-HR-014L3|me4":["Fluttershy","Gallus","Silverstream","Smolder","Yona","Sandbar","Ocellus"],"MLPME04-HR-015L3|me4":["Rainbow Dash"],"MLPME04-HR-016L3|me4":["Rainbow Dash","Pinkie Pie"],"MLPME04-HR-017L3|me4":["Applejack","Apple Bloom","Goldie Delicious","Big McIntosh"],"MLPME04-HR-018L3|me4":["Cozy Glow","Scootaloo"],"MLPME04-HR-019L3|me4":["Trixie","Starlight Glimmer"],"MLPME04-HR-020L3|me4":["Discord"],"MLPME04-HR-021L3|me4":["Big McIntosh"],"MLPME04-HR-022L3|me4":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"MLPME04-ZR-007L5|me4":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"MLPME04-◇ZR-002L5|me4":["Pinkie Pie"],"FME01-CR-010L5|fm1":["Applejack","Rarity"],"FME01-CR-011L5|fm1":["Twilight Sparkle","Starlight Glimmer"],"FME01-CR-012L5|fm1":["Fluttershy","Discord"],"FME01-N-001L1|fm1":["Twilight Sparkle","Princess Cadance","Discord"],"FME01-N-002L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"FME01-N-003L1|fm1":["Rainbow Dash","Soarin"],"FME01-N-004L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack","Spike"],"FME01-N-005L1|fm1":["Big McIntosh","Granny Smith","Goldie Delicious","Applejack","Apple Bloom","Pinkie Pie"],"FME01-N-006L1|fm1":["Rainbow Dash","Twilight Sparkle"],"FME01-N-007L1|fm1":["Big McIntosh","Granny Smith","Goldie Delicious","Applejack","Apple Bloom","Pinkie Pie"],"FME01-N-008L1|fm1":["Pinkie Pie","Twilight Sparkle","Rarity"],"FME01-N-009L1|fm1":["Sweetie Belle","Apple Bloom"],"FME01-N-010L1|fm1":["Fluttershy"],"FME01-N-011L1|fm1":["Twilight Sparkle"],"FME01-N-012L1|fm1":["Twilight Sparkle","Kyrippos II","Ice Mirror"],"FME01-N-013L1|fm1":["Flurry Heart"],"FME01-N-014L1|fm1":["Rainbow Dash","Twilight Sparkle"],"FME01-N-015L1|fm1":["Pinkie Pie","Fluttershy","Applejack","Rarity","Spike"],"FME01-N-016L1|fm1":["Rarity","Toe-Tapper","Fluttershy","Big McIntosh","Torch Song"],"FME01-N-017L1|fm1":["Applejack","Apple Bloom"],"FME01-N-018L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack","Spike","Silverstream","Smolder","Gallus","Yona","Sandbar","Ocellus","Rockhoof"],"FME01-N-019L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"FME01-N-020L1|fm1":["Gary Coronet","Sunshower","Sprinkle Medley","Rainbowshine","Twilight Sparkle"],"FME01-◇N-001L1|fm1":["Twilight Sparkle","Princess Cadance","Discord"],"FME01-◇N-002L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"FME01-◇N-003L1|fm1":["Rainbow Dash","Soarin"],"FME01-◇N-004L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"FME01-◇N-005L1|fm1":["Big McIntosh","Granny Smith","Goldie Delicious","Applejack","Apple Bloom","Pinkie Pie"],"FME01-◇N-006L1|fm1":["Rainbow Dash","Twilight Sparkle"],"FME01-◇N-007L1|fm1":["Big McIntosh","Granny Smith","Goldie Delicious","Applejack","Apple Bloom","Pinkie Pie"],"FME01-◇N-008L1|fm1":["Pinkie Pie","Twilight Sparkle","Rarity"],"FME01-◇N-009L1|fm1":["Sweetie Belle","Apple Bloom"],"FME01-◇N-010L1|fm1":["Fluttershy"],"FME01-◇N-011L1|fm1":["Twilight Sparkle"],"FME01-◇N-012L1|fm1":["Twilight Sparkle","Kyrippos II","Ice Mirror"],"FME01-◇N-013L1|fm1":["Flurry Heart"],"FME01-◇N-014L1|fm1":["Rainbow Dash","Twilight Sparkle"],"FME01-◇N-015L1|fm1":["Pinkie Pie","Fluttershy","Applejack","Rarity","Spike"],"FME01-◇N-016L1|fm1":["Rarity","Toe-Tapper","Fluttershy","Big McIntosh","Torch Song"],"FME01-◇N-017L1|fm1":["Applejack","Apple Bloom"],"FME01-◇N-018L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack","Spike","Silverstream","Smolder","Gallus","Yona","Sandbar","Ocellus","Rockhoof"],"FME01-◇N-019L1|fm1":["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Rarity","Fluttershy","Applejack"],"FME01-◇N-020L1|fm1":["Gary Coronet","Sunshower","Sprinkle Medley","Rainbowshine","Twilight Sparkle"],"FME02-CR-010L5|fm2":["Apple Bloom","Sweetie Belle","Scootaloo"],"FME02-CR-011L5|fm2":["Pinkie Pie","Twilight Sparkle"],"FME02-CR-012L5|fm2":["Applejack","Rainbow Dash"],"FME02-N-001L1|fm2":["Fluttershy","Rarity","Applejack","Rainbow Dash","Pinkie Pie"],"FME02-N-002L1|fm2":["Pinkie Pie","Apple Bloom"],"FME02-N-003L1|fm2":["Twilight Sparkle"],"FME02-N-004L1|fm2":["Fluttershy"],"FME02-N-005L1|fm2":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Starlight Glimmer"],"FME02-N-006L1|fm2":["Granny Smith"],"FME02-N-007L1|fm2":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Spike","Rarity"],"FME02-N-008L1|fm2":["Gallus","Silverstream","Smolder","Yona","Sandbar","Ocellus"],"FME02-N-009L1|fm2":["Granny Smith","Big McIntosh","Applejack","Apple Bloom"],"FME02-N-010L1|fm2":["Spike","Applejack","Fluttershy","Rainbow Dash","Twilight Sparkle","Pinkie Pie","Rarity"],"FME02-N-011L1|fm2":["Rainbow Dash","Spitfire"],"FME02-N-012L1|fm2":["Discord"],"FME02-N-013L1|fm2":["Maud Pie"],"FME02-N-014L1|fm2":["Rarity","Spike"],"FME02-N-015L1|fm2":["Applejack","Fluttershy","Pinkie Pie","Snails","Rainbow Dash"],"FME02-N-016L1|fm2":["Trixie","Starlight Glimmer"],"FME02-N-017L1|fm2":["Twilight Sparkle","Spike","Flurry Heart","Little Red"],"FME02-N-018L1|fm2":["Windy Whistles","Bow Hothoof","Scootaloo"],"FME02-N-019L1|fm2":["Spike","Ember"],"FME02-N-020L1|fm2":["Gallus","Silverstream","Smolder","Yona","Sandbar","Ocellus","Twilight Sparkle","Pinkie Pie","Rainbow Dash","Spike","Applejack","Starlight Glimmer","Fluttershy","Rarity"],"FME02-◇N-001L1|fm2":["Fluttershy","Rarity","Applejack","Rainbow Dash","Pinkie Pie"],"FME02-◇N-002L1|fm2":["Pinkie Pie","Apple Bloom"],"FME02-◇N-003L1|fm2":["Twilight Sparkle"],"FME02-◇N-004L1|fm2":["Fluttershy"],"FME02-◇N-005L1|fm2":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Starlight Glimmer"],"FME02-◇N-006L1|fm2":["Granny Smith"],"FME02-◇N-007L1|fm2":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Spike","Rarity"],"FME02-◇N-008L1|fm2":["Gallus","Silverstream","Smolder","Yona","Sandbar","Ocellus"],"FME02-◇N-009L1|fm2":["Granny Smith","Big McIntosh","Applejack","Apple Bloom"],"FME02-◇N-010L1|fm2":["Spike","Applejack","Fluttershy","Rainbow Dash","Twilight Sparkle","Pinkie Pie","Rarity"],"FME02-◇N-011L1|fm2":["Rainbow Dash","Spitfire"],"FME02-◇N-012L1|fm2":["Discord"],"FME02-◇N-013L1|fm2":["Maud Pie"],"FME02-◇N-014L1|fm2":["Rarity","Spike"],"FME02-◇N-015L1|fm2":["Applejack","Fluttershy","Pinkie Pie","Snails","Rainbow Dash"],"FME02-◇N-016L1|fm2":["Trixie","Starlight Glimmer"],"FME02-◇N-017L1|fm2":["Twilight Sparkle","Spike","Flurry Heart","Little Red"],"FME02-◇N-018L1|fm2":["Windy Whistles","Bow Hothoof","Scootaloo"],"FME02-◇N-019L1|fm2":["Spike","Ember"],"FME02-◇N-020L1|fm2":["Gallus","Silverstream","Smolder","Yona","Sandbar","Ocellus","Twilight Sparkle","Pinkie Pie","Rainbow Dash","Spike","Applejack","Starlight Glimmer","Fluttershy","Rarity"],"FME03-CR-012L5|fm3":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity"],"FME03-N-001L1|fm3":["Fluttershy","Applejack","Twilight Sparkle","Rarity","Rainbow Dash","Pinkie Pie","Princess Luna","Princess Cadance","Flurry Heart","Princess Celestia","Shining Armor"],"FME03-N-002L1|fm3":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Spike"],"FME03-N-003L1|fm3":["Twilight Sparkle"],"FME03-N-004L1|fm3":["Starlight Glimmer","Spike","Princess Cadance","Flurry Heart"],"FME03-N-005L1|fm3":["Pinkie Pie"],"FME03-N-006L1|fm3":["Applejack","Apple Bloom"],"FME03-N-007L1|fm3":["Rainbow Dash","Silverstream"],"FME03-N-008L1|fm3":["Dusty Pages","Chelsea Porcelain","Mr. Waddle"],"FME03-N-009L1|fm3":["Lord Tirek","Queen Chrysalis","Cozy Glow"],"FME03-N-010L1|fm3":["Fluttershy"],"FME03-N-011L1|fm3":["Trixie","Starlight Glimmer"],"FME03-N-012L1|fm3":["Princess Celestia","Princess Luna"],"FME03-N-013L1|fm3":["Maud Pie","Rusty Tenure"],"FME03-N-014L1|fm3":["Sweetie Belle","Rarity"],"FME03-N-015L1|fm3":["Pinkie Pie","Fluttershy","Rainbow Dash","Rarity","Twilight Sparkle","Applejack"],"FME03-N-016L1|fm3":["Applejack","Rainbow Dash"],"FME03-N-017L1|fm3":["Apple Bloom","Scootaloo","Sweetie Belle"],"FME03-N-018L1|fm3":["Pinkie Pie","Cheese Sandwich","Sans Smirk"],"FME03-N-019L1|fm3":["Spike","Charcoal","Clump","Fizzle","Fume","Garble","Scalio","Snake","Vex"],"FME03-N-020L1|fm3":["Rarity","Toe-Tapper","Big McIntosh","Torch Song"],"FME03-◇N-001L1|fm3":["Fluttershy","Applejack","Twilight Sparkle","Rarity","Rainbow Dash","Pinkie Pie","Princess Luna","Princess Cadance","Flurry Heart","Princess Celestia","Shining Armor"],"FME03-◇N-002L1|fm3":["Fluttershy","Applejack","Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Spike"],"FME03-◇N-003L1|fm3":["Twilight Sparkle"],"FME03-◇N-004L1|fm3":["Starlight Glimmer","Spike","Princess Cadance","Flurry Heart"],"FME03-◇N-005L1|fm3":["Pinkie Pie"],"FME03-◇N-006L1|fm3":["Applejack","Apple Bloom"],"FME03-◇N-007L1|fm3":["Rainbow Dash","Silverstream"],"FME03-◇N-008L1|fm3":["Dusty Pages","Chelsea Porcelain","Mr. Waddle"],"FME03-◇N-009L1|fm3":["Lord Tirek","Queen Chrysalis","Cozy Glow"],"FME03-◇N-010L1|fm3":["Fluttershy"],"FME03-◇N-011L1|fm3":["Trixie","Starlight Glimmer"],"FME03-◇N-012L1|fm3":["Princess Celestia","Princess Luna"],"FME03-◇N-013L1|fm3":["Maud Pie","Rusty Tenure"],"FME03-◇N-014L1|fm3":["Sweetie Belle","Rarity"],"FME03-◇N-015L1|fm3":["Pinkie Pie","Fluttershy","Rainbow Dash","Rarity","Twilight Sparkle","Applejack"],"FME03-◇N-016L1|fm3":["Applejack","Rainbow Dash"],"FME03-◇N-017L1|fm3":["Apple Bloom","Scootaloo","Sweetie Belle"],"FME03-◇N-018L1|fm3":["Pinkie Pie","Cheese Sandwich","Sans Smirk"],"FME03-◇N-019L1|fm3":["Spike","Charcoal","Clump","Fizzle","Fume","Garble","Scalio","Snake","Vex"],"FME03-◇N-020L1|fm3":["Rarity","Toe-Tapper","Big McIntosh","Torch Song"],"FME04-CR-025L5|fm4":["Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Applejack","Fluttershy"],"FME04-N-001L1|fm4":["Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Applejack","Fluttershy","Starlight Glimmer"],"FME04-N-002L1|fm4":["Trixie","Starlight Glimmer","Spike"],"FME04-N-003L1|fm4":["Pinkie Pie","Scootaloo","Dinky Doo","Piña Colada","Tornado Bolt"],"FME04-N-004L1|fm4":["Fluttershy","Twilight Sparkle"],"FME04-N-005L1|fm4":["Shining Armor"],"FME04-N-006L1|fm4":["Rainbow Dash","Snails","Snips","Lucy Clover"],"FME04-N-007L1|fm4":["Rarity","Yona","Fluttershy"],"FME04-N-008L1|fm4":["Applejack","Big McIntosh","Goldie Delicious","Granny Smith","Apple Bloom"],"FME04-N-009L1|fm4":["Starlight Glimmer","Maud Pie","Trixie"],"FME04-N-010L1|fm4":["Auntie Applesauce","Applejack"],"FME04-N-011L1|fm4":["Rarity","Rainbow Dash"],"FME04-N-012L1|fm4":["Rolling Thunder","Short Fuse","Lightning Dust"],"FME04-N-013L1|fm4":["Autumn Blaze","Applejack"],"FME04-N-014L1|fm4":["Spike"],"FME04-N-015L1|fm4":["Applejack","Rainbow Dash","Fluttershy","Pinkie Pie","Twilight Sparkle","Rarity","Spike"],"FME04-N-016L1|fm4":["Rainbow Dash"],"FME04-N-017L1|fm4":["Discord"],"FME04-N-018L1|fm4":["Pinkie Pie","Queen Chrysalis"],"FME04-N-019L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy"],"FME04-N-020L1|fm4":["Suri Polomare","Rarity"],"FME04-N-021L1|fm4":["Rainbow Dash","Pinkie Pie","Fluttershy","Applejack","Rarity","Twilight Sparkle","Bulk Biceps","Tight Ship","Spitfire","Fleetfoot","Muffins","Peachy Sweet","Soarin"],"FME04-N-022L1|fm4":["Twilight Sparkle","Spike"],"FME04-N-023L1|fm4":["Pinkie Pie","Applejack","Apple Bloom","Granny Smith"],"FME04-N-024L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy","Spike"],"FME04-N-025L1|fm4":["Rarity","Applejack","Pinkie Pie"],"FME04-N-026L1|fm4":["Princess Cadance","Shining Armor","Flurry Heart"],"FME04-N-027L1|fm4":["Fluttershy"],"FME04-N-028L1|fm4":["Spike"],"FME04-N-029L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy","Spike"],"FME04-N-030L1|fm4":["Fluttershy","Pinkie Pie","Rainbow Dash"],"FME04-N-031L1|fm4":["Big McIntosh","Apple Bloom","Granny Smith","Applejack","Pinkie Pie","Maud Pie"],"FME04-N-032L1|fm4":["Twilight Sparkle","Zecora","Spike"],"FME04-N-033L1|fm4":["Discord"],"FME04-N-034L1|fm4":["Ma Hooffield","Seedsman Hooffield","Sprig Hooffield"],"FME04-N-035L1|fm4":["Apple Bloom","Sweetie Belle","Scootaloo"],"FME04-N-036L1|fm4":["Princess Luna","Twilight Sparkle","Starlight Glimmer","Princess Celestia"],"FME04-N-037L1|fm4":["Pinkie Pie"],"FME04-N-038L1|fm4":["Apple Bloom","Scootaloo","Sweetie Belle","Twist","Silver Spoon"],"FME04-N-039L1|fm4":["Fluttershy"],"FME04-N-040L1|fm4":["Twilight Sparkle","Starlight Glimmer","Spike"],"FME04-◇N-001L1|fm4":["Twilight Sparkle","Rainbow Dash","Pinkie Pie","Rarity","Applejack","Fluttershy","Starlight Glimmer"],"FME04-◇N-002L1|fm4":["Trixie","Starlight Glimmer","Spike"],"FME04-◇N-003L1|fm4":["Pinkie Pie","Scootaloo","Dinky Doo","Piña Colada","Tornado Bolt"],"FME04-◇N-004L1|fm4":["Fluttershy","Twilight Sparkle"],"FME04-◇N-005L1|fm4":["Shining Armor"],"FME04-◇N-006L1|fm4":["Rainbow Dash","Snails","Snips","Lucy Clover"],"FME04-◇N-007L1|fm4":["Rarity","Yona","Fluttershy"],"FME04-◇N-008L1|fm4":["Applejack","Big McIntosh","Goldie Delicious","Granny Smith","Apple Bloom"],"FME04-◇N-009L1|fm4":["Starlight Glimmer","Maud Pie","Trixie"],"FME04-◇N-010L1|fm4":["Auntie Applesauce","Applejack"],"FME04-◇N-011L1|fm4":["Rarity","Rainbow Dash"],"FME04-◇N-012L1|fm4":["Rolling Thunder","Short Fuse","Lightning Dust"],"FME04-◇N-013L1|fm4":["Autumn Blaze","Applejack"],"FME04-◇N-014L1|fm4":["Spike"],"FME04-◇N-015L1|fm4":["Applejack","Rainbow Dash","Fluttershy","Pinkie Pie","Twilight Sparkle","Rarity","Spike"],"FME04-◇N-016L1|fm4":["Rainbow Dash"],"FME04-◇N-017L1|fm4":["Discord"],"FME04-◇N-018L1|fm4":["Pinkie Pie","Queen Chrysalis"],"FME04-◇N-019L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy"],"FME04-◇N-020L1|fm4":["Suri Polomare","Rarity"],"FME04-◇N-021L1|fm4":["Rainbow Dash","Pinkie Pie","Fluttershy","Applejack","Rarity","Twilight Sparkle","Bulk Biceps","Tight Ship","Spitfire","Fleetfoot","Muffins","Peachy Sweet","Soarin"],"FME04-◇N-022L1|fm4":["Twilight Sparkle","Spike"],"FME04-◇N-023L1|fm4":["Pinkie Pie","Applejack","Apple Bloom","Granny Smith"],"FME04-◇N-024L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy","Spike"],"FME04-◇N-025L1|fm4":["Rarity","Applejack","Pinkie Pie"],"FME04-◇N-026L1|fm4":["Princess Cadance","Shining Armor","Flurry Heart"],"FME04-◇N-027L1|fm4":["Fluttershy"],"FME04-◇N-028L1|fm4":["Spike"],"FME04-◇N-029L1|fm4":["Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack","Fluttershy","Spike"],"FME04-◇N-030L1|fm4":["Fluttershy","Pinkie Pie","Rainbow Dash"],"FME04-◇N-031L1|fm4":["Big McIntosh","Apple Bloom","Granny Smith","Applejack","Pinkie Pie","Maud Pie"],"FME04-◇N-032L1|fm4":["Twilight Sparkle","Zecora","Spike"],"FME04-◇N-033L1|fm4":["Discord"],"FME04-◇N-034L1|fm4":["Ma Hooffield","Seedsman Hooffield","Sprig Hooffield"],"FME04-◇N-035L1|fm4":["Apple Bloom","Sweetie Belle","Scootaloo"],"FME04-◇N-036L1|fm4":["Princess Luna","Twilight Sparkle","Starlight Glimmer","Princess Celestia"],"FME04-◇N-037L1|fm4":["Pinkie Pie"],"FME04-◇N-038L1|fm4":["Apple Bloom","Scootaloo","Sweetie Belle","Twist","Silver Spoon"],"FME04-◇N-039L1|fm4":["Fluttershy"],"FME04-◇N-040L1|fm4":["Twilight Sparkle","Starlight Glimmer","Spike"],"MLPSE01-USR-001L4|st1":["Starlight Glimmer","Twilight Sparkle"],"MLPSE01-USR-003L4|st1":["Twilight Sparkle","Fluttershy","Rainbow Dash","Pinkie Pie","Applejack","Rarity"],"MLPSE01-USR-006L4|st1":["Princess Celestia","Princess Luna"],"MLPSE01-USR-013L4|st1":["Princess Celestia","Starlight Glimmer"],"MLPSE01-USR-014L4|st1":["Twilight Sparkle","Fluttershy","Rainbow Dash","Pinkie Pie","Applejack","Rarity"],"MLPSE01-USR-015L4|st1":["Twilight Sparkle"],"MLP-PR-NYCC26|promo":["Twilight Sparkle","Pinkie Pie","Rainbow Dash","Spike"]};
+const M_IDHELP={"MLPME01-HR-005L3|me1":"some","MLPME01-HR-006L3|me1":"some","MLPME01-HR-016L3|me1":"some","FME01-N-018L1|fm1":"some","FME01-◇N-018L1|fm1":"some","RBE02-BASE-001L1|rb2":"none","RBE02-BASE-002L1|rb2":"none","RBE02-BASE-003L1|rb2":"none","RBE02-BASE-004L1|rb2":"none","RBE02-BASE-005L1|rb2":"none","RBE02-BASE-006L1|rb2":"none","RBE02-BASE-007L1|rb2":"none","RBE02-BASE-008L1|rb2":"none","RBE02-BASE-009L1|rb2":"none","RBE02-BASE-010L1|rb2":"none","RBE02-BASE-011L1|rb2":"none","RBE02-BASE-012L1|rb2":"none","RBE02-BASE-013L1|rb2":"none","RBE02-BASE-014L1|rb2":"none","RBE02-BASE-015L1|rb2":"none","RBE02-BASE-016L1|rb2":"none","RBE02-BASE-017L1|rb2":"none","RBE02-BASE-018L1|rb2":"none"};
+MCARDS.forEach(c=>{const k=M_CAST[c.uid];if(k){const a=c.appears;c.appears=[...new Set([...a,...k])];c.main=a.length===1?a[0]:c.appears.length===1?c.appears[0]:null}
+ if(M_IDHELP[c.uid])c.idHelp=M_IDHELP[c.uid]});
 // Number repeats within a set + rarity (Rarity 1, Rarity 2...)
 MCARDS.forEach(c=>{if(c.set==="PROMO")return;const peers=MCARDS.filter(x=>x.set===c.set&&x.rar===c.rar&&x.name===c.name);c.variant=peers.length>1?peers.indexOf(c)+1:null});
 
@@ -1795,7 +1834,7 @@ function renderSide(){
   $("#charProg").innerHTML=F.groups.map(g=>{const rows=g.chars.map(n=>{const cs=scope.filter(c=>charMatch(c,n));
       return cs.length?prow("char",n,n,cs.filter(c=>has(c.uid)).length,cs.length,F.hue[n][0],charF===n):""}).join("");
     return rows?`<div class="grp">${g.label||g.name}</div>`+rows:""}).join("");
-  const untagged=scope.filter(c=>!c.main&&!c.appears.length).length;
+  const untagged=scope.filter(c=>!c.main&&!c.appears.length&&c.idHelp!=="none").length;
   $("#charHint").textContent=cmode==="solo"?"Cards where the character is the main subject.":`Every card the character shows up on.${untagged?` ${untagged} scene cards aren't tagged with characters yet.`:""}`;
 }
 // Every word must match something: name, card number, edition, or rarity
@@ -1984,13 +2023,14 @@ function renderDetail(){
       <div class="facts">
         <div class="fact"><span>Found in</span><span>${found}</span></div>
         ${c.alts&&c.alts.length?`<div class="fact"><span>Also printed as</span><span>${c.alts.join(", ")} <small>(same picture, counted as one card)</small></span></div>`:""}
-        <div class="fact"><span>Character</span><span>${who||(cast?"Group card":c.fr!=="winx"?"Scene card":"Group card")}</span></div>
+        <div class="fact"><span>Character</span><span>${who||(cast?"Group card":c.idHelp==="none"?"Scenery card (no ponies)":c.fr!=="winx"?"Scene card":"Group card")}</span></div>
         ${cast?`<div class="fact"><span>On the card</span><span>${esc(cast)}</span></div>`:""}
         ${style?`<div class="fact"><span>Card style</span><span>${style}</span></div>`:""}
         ${TRANSFORM[c.uid]?`<div class="fact"><span>Transformation</span><span>${TRANSFORM[c.uid]}</span></div>`:""}
         <div class="fact"><span>Rarity</span><span>${r.name===r.code?r.code+" (full name not announced yet)":`${r.name} (${r.code})`}</span></div>
         <div class="fact"><span>Pull rate</span><span>${odds}</span></div>
       </div>
+      ${idBoxHTML(c)}
       <div class="own">
         <div><div class="label">In your collection</div><div style="font-weight:700">${n?`${n} cop${n>1?"ies":"y"}${n>1?` · ${n-1} to trade`:""}`:"Not collected yet"}</div></div>
         ${stepHTML(c)}
@@ -2005,6 +2045,128 @@ function renderDetail(){
     </div></div>`;
   el.hidden=false;
 }
+// ================= Identify a pony (My Little Pony cards) =================
+// Anyone can name a pony on a card: tap where it is on the card picture, type its name and/or describe it.
+// Sends go to pony_ids (supabase/pony-ids.sql). Kinsey reviews them at /pony-review (admins only);
+// the ones she adds show on the card for everyone (loadAddedPonies), until they're copied into the card sheet.
+let idp=null, isAdmin=false;
+function idBoxHTML(c){
+  if(c.fr!=="mlp")return"";
+  const need=c.idHelp==="some";
+  const head=need?"Some ponies on this card haven't been identified yet":c.idHelp==="none"?"No ponies on this one, just the scenery":"Spot a pony we missed?";
+  const sub=need?"Know who they are? Point them out and we'll add them to the card.":c.idHelp==="none"?"See one hiding somewhere? Let us know.":"Tell us who they are and we'll add them to the card.";
+  return `<div class="idbox${need?" need":""}"><div><b>${head}</b><span>${sub}</span></div><button class="${need?"primary":"ghost"}" data-idpony="${c.uid}">🔍 Identify a pony</button></div>`;
+}
+function openIdPony(uid){idp={uid,x:null,y:null,sent:false};renderIdPony();setTimeout(()=>$("#ipName")?.focus(),0)}
+function closeIdPony(){const uid=idp&&idp.uid;idp=null;$("#idPony").hidden=true;$("#idPony").innerHTML="";if(uid)$(`#detail [data-idpony]`)?.focus()}
+function renderIdPony(){
+  const el=$("#idPony"); if(!idp){el.hidden=true;return}
+  const c=BYUID[idp.uid], k=imgKey(c), known=c.appears;
+  const names=[...new Set(M_ALLCHARS)].sort((a,b)=>a.localeCompare(b));
+  const keep={name:$("#ipName")?.value||"",feat:$("#ipFeat")?.value||"",email:$("#ipEmail")?.value??(user?.email||"")};
+  el.innerHTML=`<div class="sheet form-sheet idp-sheet" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
+    <button class="close" data-ipclose aria-label="Close">✕</button>
+    <div><div class="label">Identify a pony · ${esc(c.num)}</div><h2 id="ipTitle" class="idp-h">${esc(label(c))}</h2></div>
+    ${idp.sent?`<div class="okbox" role="status" style="margin-top:14px">Thank you! 💜 Your pony ID was sent. I'll check it and add it to the card once it's confirmed.</div>
+      <div class="qrow" style="justify-content:flex-end;margin-top:14px"><button class="ghost" data-ipagain>Identify another pony</button><button class="primary" data-ipclose>Done</button></div>`:`
+    <form class="form" id="ipForm" novalidate>
+      <div class="idp-grid">
+        <div class="field"><span class="lbl">1. Tap the pony on the card</span>
+          <div class="idp-pic${idp.x!=null?" pinned":""}" id="ipPic">${k?`<img src="cards/${k}-l.webp" alt="${esc(label(c))}, ${esc(c.num)}. Tap where the pony is." draggable="false">`:artHTML(c,true)}${idp.x!=null?`<span class="idp-pin" style="left:${idp.x}%;top:${idp.y}%" aria-hidden="true"></span>`:""}</div>
+          <span class="hint">${idp.x!=null?`Pin placed. Tap again to move it, or <button type="button" class="linkbtn" data-ipunpin>remove it</button>.`:k?"Optional, but it really helps on busy cards.":"This card's picture isn't up yet, so just describe where the pony is."}</span>
+        </div>
+        <div class="idp-fields">
+          ${known.length?`<p class="hint idp-known">Already tagged: <b>${esc(known.join(", "))}</b></p>`:""}
+          <div class="field"><label for="ipName">2. Who is it?</label><input type="text" id="ipName" maxlength="80" list="ipNames" placeholder="Pony name, if you know it" autocomplete="off" value="${esc(keep.name)}"><datalist id="ipNames">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></div>
+          <div class="field"><label for="ipFeat">3. What do they look like? <span class="hint" style="font-weight:400">(optional if you gave a name)</span></label><textarea id="ipFeat" maxlength="600" placeholder="Coat and mane colors, cutie mark, where they are on the card, the episode they're from…">${esc(keep.feat)}</textarea></div>
+          <div class="field"><label for="ipEmail">Your email <span class="hint" style="font-weight:400">(optional, if you'd like to hear back)</span></label><input type="email" id="ipEmail" maxlength="200" autocomplete="email" value="${esc(keep.email)}"></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input id="ipWeb" tabindex="-1" autocomplete="off"></label></div>
+          <div class="qrow" style="justify-content:space-between"><span class="hint" id="ipErr" role="alert"></span><button class="primary" type="submit" id="ipSend">Send pony ID</button></div>
+        </div>
+      </div>
+    </form>`}</div>`;
+  el.hidden=false;
+}
+async function sendIdPony(e){
+  e.preventDefault();
+  const c=BYUID[idp.uid], err=$("#ipErr"), btn=$("#ipSend");
+  const name=$("#ipName").value.trim(), feat=$("#ipFeat").value.trim(), email=$("#ipEmail").value.trim();
+  if($("#ipWeb").value){idp.sent=true;renderIdPony();return}
+  if(name.length<2&&feat.length<5){err.textContent="Add the pony's name, or describe what they look like.";return}
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="That email doesn't look right.";return}
+  if(!sb){err.textContent="Couldn't send right now. Please try again later.";return}
+  btn.disabled=true; err.textContent="Sending…";
+  const {data,error}=await sb.rpc("submit_pony_id",{card_uid:c.uid,card_num:c.num,card_name:c.name,pony_name:name||null,features:feat||null,
+    pin_x:idp.x,pin_y:idp.y,email:email||null});
+  btn.disabled=false;
+  if(error||data?.error){err.textContent=data?.error==="too_many"?"You've sent a lot of pony IDs today. Please try again tomorrow.":"Couldn't send right now. Please try again in a moment.";return}
+  idp.sent=true; renderIdPony();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-idpony]"); if(b){openIdPony(b.dataset.idpony);return}
+  if(!idp)return;
+  if(e.target.closest("[data-ipclose]")||e.target.id==="idPony"){closeIdPony();return}
+  if(e.target.closest("[data-ipagain]")){openIdPony(idp.uid);return}
+  if(e.target.closest("[data-ipunpin]")){idp.x=idp.y=null;renderIdPony();return}
+  const pic=e.target.closest("#ipPic"); if(pic){const img=pic.querySelector("img"); if(!img)return;
+    const r=img.getBoundingClientRect(); if(!r.width)return;
+    idp.x=Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))*10)/10;
+    idp.y=Math.round(Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100))*10)/10; renderIdPony();}
+});
+document.addEventListener("submit",e=>{if(e.target.id==="ipForm")sendIdPony(e)});
+// Escape closes the pony form first, not the card window behind it
+document.addEventListener("keydown",e=>{if(idp&&e.key==="Escape"){e.stopImmediatePropagation();closeIdPony()}},true);
+// Ponies Kinsey added from submissions: shown on the card for everyone
+function addPonyToCard(uid,name){const c=BYUID[uid]; if(!c||!name||c.appears.includes(name))return;
+  c.appears.push(name); if(c.appears.length===1)c.main=name;
+  if(c.fr==="mlp"&&!M_ALLCHARS.includes(name)){M_ALLCHARS.push(name);const ev=M_GROUPS.find(g=>g.name==="Everypony");ev.chars.push(name);M_HUE[name]=M_HUE[name]||["#ffe0ec","#b89be8"]}}
+async function loadAddedPonies(){if(!sb)return;try{const {data,error}=await sb.rpc("pony_ids_added");if(error||!data||!data.length)return;
+  data.forEach(r=>addPonyToCard(r.card_uid,r.pony_name)); render()}catch(e){}}
+// ---------- /pony-review: Kinsey's queue ----------
+let prTab="new";
+async function checkAdmin(){isAdmin=false;if(!sb||!user)return;try{const {data}=await sb.rpc("is_site_admin");isAdmin=data===true}catch(e){}}
+async function renderPonyReview(){
+  const v=$("#viewPage"), wrap=h=>`<article class="doc pr-doc"><h1>Pony IDs to review</h1>${h}</article>`;
+  if(!sessionChecked){v.innerHTML=wrap(`<p class="hint">Loading…</p>`);return}
+  if(!user||!isAdmin){v.innerHTML=wrap(`<p>This page is only for the site owner.</p>`);return}
+  v.innerHTML=wrap(`<p class="hint">Loading…</p>`);
+  const {data,error}=await sb.rpc("pony_id_queue",{st:prTab});
+  if(error){v.innerHTML=wrap(`<p>Couldn't load the pony IDs. Has supabase/pony-ids.sql been run?</p>`);return}
+  const rows=data||[], tabs=[["new","New"],["added","Added"],["rejected","Not added"]];
+  const card=r=>{const c=BYUID[r.card_uid], k=c&&imgKey(c);
+    return `<div class="pr-item" data-prid="${r.id}">
+      <div class="pr-pic">${k?`<img src="cards/${k}-l.webp" alt="" loading="lazy">`:c?artHTML(c,true):""}${r.pin_x!=null?`<span class="idp-pin" style="left:${r.pin_x}%;top:${r.pin_y}%"></span>`:""}</div>
+      <div class="pr-body">
+        <div class="label">${esc(r.card_num)} · ${new Date(r.created_at).toLocaleDateString()}</div>
+        <h3>${esc(c?label(c):r.card_name||"")}</h3>
+        <p class="hint" style="margin:0">On the card now: ${esc(c&&c.appears.length?c.appears.join(", "):"nobody tagged")}</p>
+        <div class="pr-said"><div><span class="label">Name given</span><b>${r.pony_name?esc(r.pony_name):"—"}</b></div>
+          ${r.features?`<div><span class="label">Looks like</span><span>${esc(r.features)}</span></div>`:""}
+          <div><span class="label">From</span><span>${r.username?`<a href="/u/${esc(r.username)}" data-nav="/u/${esc(r.username)}">@${esc(r.username)}</a>`:"A visitor"}${r.email?` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:""}</span></div>
+          ${r.pin_x==null?`<div><span class="label">Pin</span><span>No pin placed</span></div>`:""}</div>
+        ${prTab==="new"?`<div class="qrow"><input type="text" class="pr-name" maxlength="80" list="prNames" value="${esc(r.pony_name||"")}" placeholder="Name to add" aria-label="Name to add to the card">
+          <button class="primary" data-prdo="added">Add to card</button><button class="ghost" data-prdo="rejected">Not right</button></div>`
+        :`<div class="qrow">${prTab==="added"?`<span>Added as <b>${esc(r.final_name||"")}</b></span>`:""}<button class="ghost" data-prdo="new">Move back to New</button></div>`}
+        <span class="hint pr-msg" role="status"></span>
+      </div></div>`};
+  v.innerHTML=wrap(`<p class="updated">Pony IDs collectors sent from the card windows. “Add to card” shows the name on that card for everyone right away. Fix the spelling first if needed. To make it permanent, add it to the “MLP All Cards” tab too.</p>
+    <div class="seg pr-tabs">${tabs.map(([k,l])=>`<button aria-pressed="${k===prTab}" data-prtab="${k}">${l}</button>`).join("")}</div>
+    <datalist id="prNames">${[...new Set(M_ALLCHARS)].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+    ${rows.length?`<div class="pr-list">${rows.map(card).join("")}</div>`:`<p class="hint">${prTab==="new"?"No new pony IDs right now. 🎉":"Nothing here yet."}</p>`}`);
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-prtab]"); if(t){prTab=t.dataset.prtab;renderPonyReview();return}
+  const d=e.target.closest("[data-prdo]"); if(!d)return;
+  const item=d.closest("[data-prid]"), id=+item.dataset.prid, to=d.dataset.prdo, nm=item.querySelector(".pr-name")?.value.trim()||null, msg=item.querySelector(".pr-msg");
+  if(to==="added"&&(!nm||nm.length<2)){msg.textContent="Type the name to add first.";return}
+  item.querySelectorAll("button").forEach(b=>b.disabled=true); msg.textContent="Saving…";
+  const {data,error}=await sb.rpc("review_pony_id",{sub_id:id,decision:to,name:nm});
+  if(error||data?.error){msg.textContent="Couldn't save. Try again.";item.querySelectorAll("button").forEach(b=>b.disabled=false);return}
+  if(to==="added"&&data?.card_uid)addPonyToCard(data.card_uid,nm);
+  if(to!=="added"&&data?.card_uid&&data?.removed){const c=BYUID[data.card_uid];if(c){c.appears=c.appears.filter(x=>x!==data.removed||(M_CAST[c.uid]||[]).includes(x)||c.name===x);if(c.main===data.removed&&!c.appears.includes(data.removed))c.main=c.appears.length===1?c.appears[0]:null}}
+  toast(to==="added"?`Added ${nm} to the card`:to==="rejected"?"Marked as not right":"Moved back to New");
+  item.remove(); if(!$(".pr-item"))renderPonyReview();
+});
 // ================= Products guide: the standard for every collection page =================
 // Each franchise lists its KAYOU products. Card products link to their cards; merchandise has styles you can track.
 // Real product photos: put a file at products/<id>.webp and add the id to PROD_IMGS. Until then a drawn picture shows.
@@ -3089,7 +3251,7 @@ privacy:()=>`<article class="doc">
     <li><b>Your profile</b>: username, display name, about me, favorite character, profile card and showcase.</li>
     <li><b>Your collection</b>: which cards you own and how many copies.</li>
     <li><b>Your game results</b>: Secret Pull and trivia answers, Sparkles and streaks.</li>
-    <li><b>Messages you send us</b> through the contact form, and the email address you give if you'd like a reply.</li>
+    <li><b>Messages you send us</b> through the contact form or the “Identify a pony” form on card windows, and the email address you give if you'd like a reply.</li>
     <li><b>Basic technical information</b>, like your IP address, which our hosting and security providers handle to keep the site running and to stop spam and abuse.</li>
   </ul>
   <h2>What we don't collect</h2>
@@ -3516,6 +3678,7 @@ async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!l
     if(viewing.state==="ok"){const [g,bd]=await Promise.all([sb.rpc("sp_profile_stats",{uname:data.username}),sb.rpc("profile_badges",{uname:data.username}),loadBadgeCatalog()]);viewing.game=g.data||null;viewing.badges=bd.data||[]}
     renderProfile(); document.title=`${data.display_name||data.username} · My Pretty Pulls`; return;
   }
+  if(path==="/pony-review"){ setView("page"); document.title="Pony IDs to review · My Pretty Pulls"; await renderPonyReview(); return; }
   if(path==="/badges"){ setView("page"); document.title="Badges & Sparkles · My Pretty Pulls"; await renderBadgesPage(); return; }
   {const nm=path.match(/^\/(news|updates)(?:\/([a-z0-9-]+))?\/?$/);
    if(nm){ setView("page"); if(nm[1]==="news")await renderNews(nm[2]); else await renderUpdates(nm[2]); return; }}
@@ -3856,11 +4019,11 @@ async function onSignedIn(u){
   }catch(e){ setSave("error"); toast("Couldn't load your collection. Check your connection and refresh."); }
   if(amode!=="reset")$("#signin").hidden=true; render();
   if(new URLSearchParams(location.search).has("reset")&&amode!=="reset")setAuthMode("reset");
-  await loadMyProfile(); loadSerials(); sessionChecked=true; checkBadges(400);
+  await loadMyProfile(); loadSerials(); await checkAdmin(); sessionChecked=true; checkBadges(400);
   if(!myProfile&&ls.get(AGE_OK)==="1"&&location.pathname!=="/profile"&&!sessionStorage.getItem("mpp.setupShown")){try{sessionStorage.setItem("mpp.setupShown","1")}catch(e){}openEdit()}
   route();
 }
-function onSignedOut(){ user=null; myProfile=null; pending.clear(); setSave(""); loadLocal(); render(); route(); }
+function onSignedOut(){ user=null; myProfile=null; isAdmin=false; pending.clear(); setSave(""); loadLocal(); render(); route(); }
 
 // ---------- Reset my collection (from the menu): pick a collection or everything, type RESET to confirm ----------
 const resetItems=fid=>(fid==="all"?Object.keys(FRANCH):[fid]).flatMap(f=>[...FRANCH[f].cards,...merchOf(f)]).filter(c=>has(c.uid)>0).map(c=>c.uid);
@@ -3947,6 +4110,7 @@ function renderMenu(){
     <hr>
     <h3>Account</h3>
     ${user?`<a class="mi" href="/profile" data-nav="/profile"${mine?' aria-current="page"':""}><span class="ic">${avatarHTML(myProfile,"sm")}</span>${myProfile?"@"+esc(myProfile.username):"Make my profile"}</a>
+      ${isAdmin?`<a class="mi" href="/pony-review" data-nav="/pony-review"${cur("/pony-review")}><span class="ic">🔍</span>Pony IDs to review</a>`:""}
       <button class="mi" data-setpw><span class="ic">🔑</span>Change password</button>
       <button class="mi" data-reset><span class="ic">🧹</span>Reset my collection</button>
       <button class="mi" id="signOut"><span class="ic">👋</span>Sign out</button>`
@@ -4035,7 +4199,7 @@ if(sb){
     else if(event==="SIGNED_OUT")onSignedOut();
   });
 }
-renderAcct(); route();
+renderAcct(); route(); loadAddedPonies();
 
 // Light follows the pointer or finger across a card; the detail card also tilts
 function fxMove(e){
