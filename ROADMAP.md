@@ -173,3 +173,10 @@
 - Every MLP card window has "🔍 Identify a pony": tap the pony on the card picture (pin, optional), type a name (suggests known characters) and/or describe it, optional email. Max 20 a day per person.
 - Database: run supabase/pony-ids.sql once. Tables pony_ids + site_admins (Kinsey's account added by email); functions submit_pony_id, pony_ids_added, pony_id_queue, review_pony_id, is_site_admin.
 - /pony-review (menu > Account > "Pony IDs to review", admins only): New / Added / Not added. "Add to card" (name editable first) shows the pony on that card for everyone right away (loaded at page start). To make it permanent, add it to the sheet tab and re-import.
+
+## MLP merchandise (Dec 1 2026, preview)
+- The 4 merch products on KAYOU's US My Little Pony page (all Oct 2026), 56 styles: Acrylic Stand Adventure Edition (series-8gse15td, 18 + secret Dawnlight Celestia), Acrylic Stand Fantasy Edition (ysh7t0mu, 16 + 2 secret Friendship), Gel Pen Fantasy Edition (qehxs6c6, 11 + 2 secret), Magic Garden Metal Enamel Magnetic Badge (3zamajbz, 6). Item ids MLP-M|<product>|n, style numbers MLP-M-ASA/ASF/GP/MGB-nn.
+- KAYOU names the Fantasy stands only by style type; names come from the art (Cutie Mark Candy, Rollin' with My Bestie, You Pancake My Day, Cutie Crunch Crew, Perfect Matcha). Gel pen secrets aren't named either: seapony Applejack/Rarity/Pinkie Pie (blue) and Twilight/Fluttershy/Rainbow Dash (purple). Princess Skystar added to Princesses & royals.
+- Master list: "My Little Pony" tab in the Kayou Merchandise List sheet.
+- Pictures still to add (products/<id>.webp and products/<id>-<n>.webp, then PROD_IMGS/STYLE_IMGS): built-in browser makes mlp-merch.zip (webp from KAYOU's series pages + manifest.json); needs Kinsey to click download and connect the folder.
+- Not on KAYOU's US site yet, but US distributors list them for Nov 2026: Magic Garden Glitter Acrylic Card Frame (Art Edition), Acrylic Badge (Dream Seek Edition), Magic Garden Acrylic Charm (Art Edition). Add when KAYOU posts styles. Also the Fun Moments Card Album Collector Box-004 on KAYOU's shop.

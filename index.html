@@ -1519,7 +1519,7 @@ const M_STYLE={
 const M6=["Twilight Sparkle","Pinkie Pie","Rainbow Dash","Rarity","Fluttershy","Applejack"];
 const M_GROUPS=[
  {name:"Mane 6",chars:M6},
- {name:"Royals",label:"Princesses & royals",chars:["Princess Celestia","Princess Luna","Princess Cadance","Shining Armor","Flurry Heart","Prince Blueblood","Princess Amore"]},
+ {name:"Royals",label:"Princesses & royals",chars:["Princess Celestia","Princess Luna","Princess Cadance","Princess Skystar","Shining Armor","Flurry Heart","Prince Blueblood","Princess Amore"]},
  {name:"Crusaders",label:"Cutie Mark Crusaders",chars:["Apple Bloom","Sweetie Belle","Scootaloo","Babs Seed"]},
  {name:"Friends",label:"Friends & family",chars:["Spike","Starlight Glimmer","Trixie","Sunburst","Sunset Shimmer","Discord","Zecora","Maud Pie","Limestone Pie","Marble Pie","Igneous Rock Pie","Cloudy Quartz","Big McIntosh","Granny Smith","Pear Butter","Twilight Velvet","Night Light","Cheese Sandwich","Mrs. Cup Cake","Mr. Carrot Cake"]},
  {name:"Wonderbolts",chars:["Spitfire","Soarin","Fleetfoot","Thunderlane","Vapor Trail","Sky Stinger"]},
@@ -2388,13 +2388,52 @@ const M_PRODUCTS=[
    ["Good to know",["A playable card game, separate from the collect-only Friendship Eternal cards","In US stores since May 1, 2026: GameStop, Target, Best Buy, Barnes & Noble and hobby shops"]]]},
  {id:"tcg-boosters",group:"tcg",kind:"box",cardsSoon:true,brand:"My Little Pony",name:"Boosters",series:"TCG",when:"2026",code:"MLP TCG",col:["#ffd6e0","#b0457a"],
   intro:"Booster packs that add new cards to the starter decks: Series 1 Fantasy Wonderland, plus the seasonal Nightmare Night and Hearth's Warming Eve boosters. Tracking is coming soon.",
-  sections:[["Coming soon",["The TCG cards aren't tracked yet. They'll get their own section on this page"]]]}
+  sections:[["Coming soon",["The TCG cards aren't tracked yet. They'll get their own section on this page"]]]},
+ // ---- Merchandise (KAYOU's US My Little Pony merch, Oct 2026): "items" are the styles you can collect: [name, characters on it, secret?] ----
+ {id:"mlp-stand-adventure",group:"merch",kind:"merch",abbr:"ASA",icon:"🌟",brand:"My Little Pony",name:"Acrylic Stand · Adventure Edition",series:"Series 1",when:"Oct 2026",code:"Merchandise",col:["#e3dcff","#6a5fd0"],url:KAYOU_SERIES+"series-8gse15td",
+  items:[...["Rainbow Dash","Applejack","Fluttershy","Rarity","Twilight Sparkle","Pinkie Pie"].map(n=>[`${n} · Stellar`,[n]]),
+   ...["Rainbow Dash","Pinkie Pie","Twilight Sparkle","Fluttershy","Rarity"].map(n=>[`${n} · Grainy`,[n]]),
+   ...["Rainbow Dash","Applejack","Rarity","Twilight Sparkle"].map(n=>[`${n} · Luminous`,[n]]),
+   ...["Princess Luna","Princess Cadance","Princess Celestia"].map(n=>[`${n} · Starcrown`,[n]]),
+   ["Princess Celestia · Dawnlight",["Princess Celestia"],1]],
+  intro:"Blind-box acrylic stands of the Mane 6 and the princesses in five finishes, from everyday Stellar to the secret Dawnlight Celestia.",
+  sections:[["What it is",["Acrylic stand-up figure, sold as a blind box","18 styles + 1 secret style"]],
+   ["Styles and odds",["Stellar (Mane 6): 89 in 216","Grainy (5 styles): 3 in 12","Luminous (4 styles): 3 in 12","Starcrown (Luna, Cadance, Celestia): 1 in 12","Secret: Dawnlight Princess Celestia, 1 in 216"]],
+   ["Product specs",["KAYOU name: My Little Pony-Acrylic Stand-Adventure Edition-001","Model MLP-LP-QY-001","12 blind boxes per display, 18 displays per case","Box: 2.99 × 2.56 × 5.45 in","Released October 2026"]]]},
+ {id:"mlp-stand-fantasy",group:"merch",kind:"merch",abbr:"ASF",icon:"🧁",brand:"My Little Pony",name:"Acrylic Stand · Fantasy Edition",series:"Series 1",when:"Oct 2026",code:"Merchandise",col:["#ffe0ec","#e0679f"],url:KAYOU_SERIES+"series-ysh7t0mu",
+  items:[["Cutie Mark Candy · Delicious",["Fluttershy","Twilight Sparkle"]],["Rollin' with My Bestie · Delicious",["Twilight Sparkle","Pinkie Pie"]],
+   ["You Pancake My Day · Delicious",["Rainbow Dash","Twilight Sparkle"]],["Cutie Crunch Crew · Delicious",["Fluttershy","Twilight Sparkle","Rainbow Dash"]],
+   ["Perfect Matcha · Delicious",["Rainbow Dash","Fluttershy"]],
+   ...["Twilight Sparkle","Fluttershy","Rarity","Pinkie Pie","Applejack","Rainbow Dash"].map(n=>[`${n} · Vitality`,[n]]),
+   ["Rarity & Pinkie Pie · Energy",["Rarity","Pinkie Pie"]],["Rainbow Dash & Twilight Sparkle · Energy",["Rainbow Dash","Twilight Sparkle"]],
+   ["Applejack & Rainbow Dash · Energy",["Applejack","Rainbow Dash"]],["Fluttershy & Twilight Sparkle · Energy",["Fluttershy","Twilight Sparkle"]],
+   ["Rainbow Dash & Fluttershy · Special",["Rainbow Dash","Fluttershy"]],
+   ["Twilight Sparkle · Friendship",["Twilight Sparkle"],1],["Applejack · Friendship",["Applejack"],1]],
+  intro:"Sweet-treat blind-box acrylic stands: snack-box scenes, the Mane 6 with their favorite foods, and two secret badge-style stands.",
+  sections:[["What it is",["Acrylic stand-up figure, sold as a blind box","16 styles + 2 secret styles"]],
+   ["Styles",["Delicious (5): snack-box scenes like Cutie Mark Candy and Perfect Matcha","Vitality (6): one for each of the Mane 6","Energy (4): pairs of friends","Special (1): Rainbow Dash & Fluttershy","Secret, Friendship (2): Twilight Sparkle and Applejack"]],
+   ["Product specs",["KAYOU name: My Little Pony-Acrylic Stand-Fantasy Edition-001","Model MLP-LP-MH-001","12 blind boxes per display, 18 displays per case","Box: 2.99 × 2.56 × 5.45 in","Released October 2026"]],
+   ["Good to know",["KAYOU's page doesn't name these styles. The names here come from the art on each stand"]]]},
+ {id:"mlp-gel-pen",group:"merch",kind:"merch",abbr:"GP",icon:"🖊️",brand:"My Little Pony",name:"Gel Pen · Fantasy Edition",series:"Series 1",when:"Oct 2026",code:"Merchandise",col:["#d6e4ff","#4a5fc8"],url:KAYOU_SERIES+"series-qehxs6c6",
+  items:[...["Twilight Sparkle","Pinkie Pie","Fluttershy","Applejack","Spike","Rainbow Dash","Rarity"].map(n=>[`${n} · Regular`,[n]]),
+   ["Rarity & Applejack · Precious",["Rarity","Applejack"]],["Fluttershy & Rainbow Dash · Precious",["Fluttershy","Rainbow Dash"]],["Twilight Sparkle & Spike · Precious",["Twilight Sparkle","Spike"]],
+   ["Pinkie Pie & Princess Skystar · Unique",["Pinkie Pie","Princess Skystar"]],
+   ["Seaponies Applejack, Rarity & Pinkie Pie",["Applejack","Rarity","Pinkie Pie"],1],["Seaponies Twilight Sparkle, Fluttershy & Rainbow Dash",["Twilight Sparkle","Fluttershy","Rainbow Dash"],1]],
+  intro:"Clicky gel pens wrapped in pony art, sold as blind boxes, with two secret seapony pens.",
+  sections:[["What it is",["Retractable gel pen with a full-wrap printed barrel","11 styles + 2 secret styles"]],
+   ["Styles",["Regular (7): each of the Mane 6 and Spike","Precious (3): Rarity & Applejack, Fluttershy & Rainbow Dash, Twilight Sparkle & Spike","Unique (1): Pinkie Pie & Princess Skystar","Secret (2): the Mane 6 as seaponies, split across a blue and a purple pen"]],
+   ["Product specs",["KAYOU name: My Little Pony-Gel Pen-Fantasy Edition-001","Model MLP-ZXB-QH-001","12 pens per display box, 8 displays per case","Released October 2026"]],
+   ["Good to know",["KAYOU's page doesn't name the 2 secret pens. The names here come from the art"]]]},
+ {id:"mlp-magic-badge",group:"merch",kind:"merch",abbr:"MGB",icon:"🌸",brand:"My Little Pony",name:"Magic Garden · Metal Enamel Magnetic Badge",series:"Series 1",when:"Oct 2026",code:"Merchandise",col:["#e0f5d8","#5aa06a"],url:KAYOU_SERIES+"series-3zamajbz",
+  items:["Fluttershy","Pinkie Pie","Twilight Sparkle","Rarity","Rainbow Dash","Applejack"].map(n=>[n,[n]]),
+  intro:"Flower-garden enamel badges of the Mane 6 that hold on with a magnet instead of a pin.",
+  sections:[["What it is",["Metal enamel badge with a magnetic back (no pin holes)","6 styles, one for each of the Mane 6, no secret style"]],
+   ["Product specs",["KAYOU name: My Little Pony-Magic Garden-Metal Enamel Magnetic Badge","Model MLP-MG-BXT","6 per display box, 12 displays per case","Released October 2026"]]]}
 ];
 FRANCH.winx.products=W_PRODUCTS; FRANCH.winx.kayou="https://www.kayouofficial.com/en-US/ip-collections";
 FRANCH.winx.merchSoon="More Winx Club collectibles are on the way: KAYOU's shop lists a Winx Club Card Album, and shops list an Acrylic Card Frame and Mini Card Album for early 2027. They'll show up here once KAYOU posts the details.";
 FRANCH.kpdh.products=K_PRODUCTS; FRANCH.kpdh.kayou="https://www.kayouofficial.com/en-US/ip-collections";
 FRANCH.mlp.products=M_PRODUCTS; FRANCH.mlp.kayou=M_KAYOU;
-FRANCH.mlp.merchSoon="KAYOU's My Little Pony albums and card holders will be added here next.";
 // Merchandise you can track: one item per style
 const MERCH=[];
 Object.values(FRANCH).forEach(ff=>(ff.products||[]).forEach(pr=>{pr.fr=ff.id;(pr.items||[]).forEach((itm,i)=>{
