@@ -2170,10 +2170,11 @@ document.addEventListener("click",async e=>{
 // ================= Products guide: the standard for every collection page =================
 // Each franchise lists its KAYOU products. Card products link to their cards; merchandise has styles you can track.
 // Real product photos: put a file at products/<id>.webp and add the id to PROD_IMGS. Until then a drawn picture shows.
-const PROD_IMGS=new Set(["mlp-promos","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
+const PROD_IMGS=new Set(["mlp-promos","mlp-stand-adventure","mlp-stand-fantasy","mlp-gel-pen","mlp-magic-badge","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
  "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder"]);
 // Pictures of individual merch styles: products/<product id>-<style number>.webp
 const STYLE_IMGS=new Set([...["acrylic-holder","wear-mini","embroidered-holder","plush-holder"].flatMap(p=>[1,2,3,4,5,6,7].map(n=>`${p}-${n}`)),
+ ...[["mlp-stand-adventure",19],["mlp-stand-fantasy",18],["mlp-gel-pen",13],["mlp-magic-badge",6]].flatMap(([p,n])=>[...Array(n)].map((_,i)=>`${p}-${i+1}`)),
  "photo-frame-1","photo-frame-2","photo-frame-3",...[...Array(20)].map((_,i)=>`laser-ticket-${i+1}`),"mini-album-1","mini-album-2","lenticular-album-1","plush-album-1","costco-1","costco-2"]);
 const KAYOU_SERIES="https://www.kayouofficial.com/en-US/series/";
 const KAYOU_STORE="https://shop.kayouofficial.com/";
