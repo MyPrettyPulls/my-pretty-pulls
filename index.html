@@ -2956,7 +2956,7 @@ async function gLoadToday(){ gToday=null; if(!sb)return; try{const {data,error}=
 function renderChoose(g){
   const el=$("#viewPlay"), isSp=g==="play";
   const title=isSp?"Guess the Secret Pull":"Daily Trivia";
-  const blurb=isSp?"One hidden card a day. 8 questions to find it.":"5 questions a day. 20 seconds each.";
+  const blurb=isSp?"One hidden card a day. 8 questions to find it (10 for My Little Pony).":"5 questions a day. 20 seconds each.";
   const status=v=>{ if(!user)return "";
     const st=gToday&&(isSp?gToday.sp:gToday.tr)&&(isSp?gToday.sp:gToday.tr)[v];
     if(!st)return `<span class="gstat">Not played yet today</span>`;
@@ -3007,6 +3007,8 @@ function spLabel(q){
 let sp=null, spSel=null, spBusy=false, spMsg="", spPeek=null;
 const spLocalKey=d=>gKey("sp",d);
 function spPoints(used,solved){return solved?Math.max(2,10-used):0}
+// My Little Pony has far more cards, so it gets 10 tries and the picture clears later
+const spMax=()=>GAME==="mlp"?10:8, spPeekAt=()=>GAME==="mlp"?[3,6,8]:[2,4,6];
 function spCands(){
   let cs=gCards();
   for(const e of sp.log){ if(e.q)cs=cs.filter(c=>spCheck(c,e.q)===e.a); else if(e.g&&!e.a)cs=cs.filter(c=>c.uid!==e.g) }
@@ -3030,7 +3032,7 @@ function spCountdown(){
 }
 function spShareText(){
   const marks=sp.log.map(e=>e.q?"❔":e.a?"💖":"❌").join("");
-  return `Guess the Secret Pull${GAME==="winx"?"":" · "+GNAME[GAME]} #${sp.number} ✨\n${marks}${sp.solved?"":"💔"} ${sp.solved?`${sp.used}/8 · +${sp.points} Sparkles`:"X/8"}\n${location.origin}/play/${GSLUG[GAME]}`;
+  return `Guess the Secret Pull${GAME==="winx"?"":" · "+GNAME[GAME]} #${sp.number} ✨\n${marks}${sp.solved?"":"💔"} ${sp.solved?`${sp.used}/${spMax()} · +${sp.points} Sparkles`:`X/${spMax()}`}\n${location.origin}/play/${GSLUG[GAME]}`;
 }
 function drawPeek(){
   const cv=$("#peekCv"); if(!cv||!spPeek)return;
@@ -3142,13 +3144,13 @@ function renderPlay(){
   const el=$("#viewPlay");
   if(!sp){el.innerHTML=`<div class="empty-state">Loading today's card…</div>`;return}
   if(sp.error){el.innerHTML=`<div class="empty-state"><h1 style="font-size:2rem">Couldn't load today's card</h1><p>Check your connection and refresh the page.</p></div>`;return}
-  const left=8-sp.used, cands=spCands();
-  const head=GAME_TABS("sp")+`<div class="game-head">${VERSION_TABS("play")}<div class="label">${new Date(sp.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · #${sp.number}</div><h1>Guess the Secret Pull${GAME==="winx"?"":`<span class="gsub">${GNAME[GAME]}</span>`}</h1><p class="hint" style="margin:0">One hidden ${{kpdh:"World Tour",mlp:"Friendship Eternal"}[GAME]||"Fairy Diary"} card. Everyone gets the same one. 8 questions to find it.</p></div>`;
+  const left=spMax()-sp.used, cands=spCands();
+  const head=GAME_TABS("sp")+`<div class="game-head">${VERSION_TABS("play")}<div class="label">${new Date(sp.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · #${sp.number}</div><h1>Guess the Secret Pull${GAME==="winx"?"":`<span class="gsub">${GNAME[GAME]}</span>`}</h1><p class="hint" style="margin:0">One hidden ${{kpdh:"World Tour",mlp:"Friendship Eternal"}[GAME]||"Fairy Diary"} card. Everyone gets the same one. ${spMax()} questions to find it.</p></div>`;
   const howto=`<details class="howto"${sp.used||sp.finished?"":" open"}><summary>How to play</summary><ul>
-    <li>Tap a question to ask it. Each question uses one of your 8 tries.</li>
+    <li>Tap a question to ask it. Each question uses one of your ${spMax()} tries.</li>
     <li>Every answer narrows down the binder below automatically.</li>
     <li>Tap a card and press <b>Guess</b>. A wrong guess uses a try. With no tries left you still get one final guess.</li>
-    <li>The mystery card gets clearer after 2, 4 and 6 tries.</li>
+    <li>The mystery card gets clearer after ${spPeekAt().join(", ").replace(/, (\d+)$/," and $1")} tries.</li>
     <li>Questions you already know the answer to are free.</li>
     <li>Win ✨ Sparkles: 10 if you find it with no tries used, then one less per try (at least 2). ${user?"Your Sparkles and streak are saved to your profile.":"<b>Sign in</b> to save your Sparkles and keep a daily streak."}</li></ul></details>`;
   if(sp.finished){
@@ -3178,8 +3180,8 @@ function renderPlay(){
   el.innerHTML=`<section class="game">${head}${howto}
     <div class="game-main">
       <div class="mystery-col">
-        <div class="mystery${spPeek&&spPeek.w>spPeek.h?" land":""}">${spPeek?`<canvas id="peekCv" aria-label="Blurry preview of the mystery card"></canvas><span class="lvl">Clearer at ${spPeek.level<3?(spPeek.level+1)*2+" tries":"max"}</span>`:`<span class="glit"></span><span class="q">?</span>`}</div>
-        <div class="pips" aria-hidden="true">${Array.from({length:8},(_,i)=>`<span class="pip${i<sp.used?" used":""}"></span>`).join("")}</div>
+        <div class="mystery${spPeek&&spPeek.w>spPeek.h?" land":""}">${spPeek?`<canvas id="peekCv" aria-label="Blurry preview of the mystery card"></canvas><span class="lvl">Clearer at ${spPeek.level<3?spPeekAt()[spPeek.level]+" tries":"max"}</span>`:`<span class="glit"></span><span class="q">?</span>`}</div>
+        <div class="pips" aria-hidden="true">${Array.from({length:spMax()},(_,i)=>`<span class="pip${i<sp.used?" used":""}"></span>`).join("")}</div>
         <div class="tries">${left>0?`${left} ${left===1?"try":"tries"} left`:"No tries left. Make your final guess!"}</div>
       </div>
       <div class="qpanel">
@@ -3210,14 +3212,14 @@ async function spAsk(q){
   if(spBusy||!sp||sp.finished)return;
   const cands=spCands(), ans=cands.map(c=>spCheck(c,q));
   if(ans.every(a=>a)||ans.every(a=>!a)){spMsg=`You already know that one: ${ans[0]?"Yes":"No"}. No try used.`;renderPlay();return}
-  if(sp.used>=8){spMsg="No tries left. Make your final guess.";renderPlay();return}
+  if(sp.used>=spMax()){spMsg="No tries left. Make your final guess.";renderPlay();return}
   spBusy=true; spMsg="Asking…"; renderPlay();
   const {data,error}=await gRpc("sp_ask",{q});
   spBusy=false;
   if(error||data?.error){spMsg=data?.error==="finished"?"You've already finished today's card.":"Couldn't ask that. Try again.";await spLoad();renderPlay();return}
   sp.log.push({q,a:data.answer}); sp.used++; spSaveLocal();
   spMsg=`${spLabel(q)} <b>${data.answer?"Yes!":"No."}</b>`;
-  if([2,4,6].includes(sp.used))await spLoadPeek();
+  if(spPeekAt().includes(sp.used))await spLoadPeek();
   if(spSel&&!spCands().some(c=>c.uid===spSel))spSel=null;
   renderPlay();
 }
@@ -3227,11 +3229,11 @@ async function spGuess(){
   const g=spSel, {data,error}=await gRpc("sp_guess",{guess:g});
   spBusy=false;
   if(error||data?.error){spMsg="Couldn't send that guess. Try again.";await spLoad();renderPlay();return}
-  const last=sp.used>=8;
+  const last=sp.used>=spMax();
   sp.log.push({g,a:data.correct}); spSel=null;
   if(data.correct){sp.finished=true;sp.solved=true;sp.card=data.card||g;sp.points=user?data.points:spPoints(sp.used,true)}
   else if(last){sp.finished=true;sp.card=data.card||(user?null:(await gRpc("sp_reveal")).data)}
-  else{sp.used++;spMsg="Not that one. Keep going!"; if([2,4,6].includes(sp.used))await spLoadPeek()}
+  else{sp.used++;spMsg="Not that one. Keep going!"; if(spPeekAt().includes(sp.used))await spLoadPeek()}
   spSaveLocal();
   if(sp.finished&&user){await spLoad();checkBadges(800)}
   renderPlay(); if(sp.finished)window.scrollTo(0,0);
@@ -3523,7 +3525,7 @@ async function renderHome(){ setHomeBackground();
       <div class="qrow"><a class="primary btnlink" href="/collection" data-nav="/collection">Start collecting</a><button class="ghost" id="openSignup">Create account</button></div></div>`;
   const games=`<section class="hcard"><div class="hhead"><h2>Play today</h2><a href="/leaderboard" data-nav="/leaderboard">Leaderboard</a></div>
       <div class="hgames">
-        <a class="hgame" href="/play" data-nav="/play"><span class="hgi" aria-hidden="true">🃏</span><span><b>Guess the Secret Pull</b><span>One hidden card a day. 8 questions to find it.</span>${gStatus("sp")}</span></a>
+        <a class="hgame" href="/play" data-nav="/play"><span class="hgi" aria-hidden="true">🃏</span><span><b>Guess the Secret Pull</b><span>One hidden card a day. Ask questions to find it.</span>${gStatus("sp")}</span></a>
         <a class="hgame" href="/trivia" data-nav="/trivia"><span class="hgi" aria-hidden="true">💡</span><span><b>Daily Trivia</b><span>5 questions a day, 20 seconds each.</span>${gStatus("tr")}</span></a>
       </div>
       <div id="homeLb" class="hlb">${lbMini()}</div></section>`;
