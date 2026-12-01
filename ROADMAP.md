@@ -181,3 +181,10 @@
 - Pictures: products/mlp-<product>.webp (display box) and products/mlp-<product>-<n>.webp (styles, 300 px tall), from mlp-merch.zip (built in the built-in browser from KAYOU's series pages, webp + manifest.json; Kinsey downloads it to Downloads, Claude stages it).
 - Not on KAYOU's US site yet, but US distributors list them for Nov 2026: Magic Garden Glitter Acrylic Card Frame (Art Edition), Acrylic Badge (Dream Seek Edition), Magic Garden Acrylic Charm (Art Edition). Add when KAYOU posts styles. Also the Fun Moments Card Album Collector Box-004 on KAYOU's shop.
 - Box pictures (Dec 1): Kinsey's screenshots of KAYOU's MLP page → products/moon-1..4, rainbow-1..2, fun-1..4, star-1 (white background made transparent from the edges). TCG: tcg-starter (3 decks combined) + gallery of the 6 starter decks and the Bonus Pack (tcg-starter-<pony>, tcg-bonus-pack); tcg-boosters (Fantasy Wonderland) + gallery of Fantasy Wonderland, Discord!!!, Nightmare Night, Hearth's Warming Eve (tcg-<name>). Discord!!! added to the boosters text.
+
+## My Little Pony Daily Trivia (Dec 1 2026, preview)
+- /trivia/my-little-pony. 100 written questions from Kinsey's "My Little Pony Trivia" spreadsheet (difficulty set by Claude: Easy/Medium/Hard; Q45 reworded, Q58 "younger" → "older brother"). Card questions: rarity, who's on it (blurry), which kind of box (Moon / Rainbow / Fun Moments / Star, only cards found in one kind of box), close-up, what's wrong.
+- Puzzle #1 is Dec 1, 2026 (sp_number base 2026-11-30).
+- Database: supabase/mlp-games/mlp-games-part01..17.sql in order: functions (mlp_line, tr_* accept 'mlp'), card list (game_cards fr='mlp', 1,675 cards), blurry previews (game_mosaics, all 3 levels, ready for Secret Pull), trivia questions. Tested on a local Postgres copy.
+- Front end: GVERS lists which versions each game has. MLP Secret Pull isn't in GVERS.play yet (/play/my-little-pony sends you to /play).
+- Next: MLP Secret Pull (sp_check groups and questions for MLP, GVERS.play, picker groups/editions).
