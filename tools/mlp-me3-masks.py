@@ -5,6 +5,7 @@
 #   SC:  rose-gold picture frame (-m), the picture inside (-m2)
 #   SGR: gold frame / trim (-m)   (same finish as Moon Edition 2)
 #   LSR: thin gold outlines (-m)  (same as Moon Edition 2)
+#   SSR: the gold outline around the pony + gold signature (-m)
 import numpy as np, glob, os
 from PIL import Image, ImageFilter
 from scipy import ndimage
@@ -60,4 +61,13 @@ for k in keys('lsr'):
     a,h,s,v,l=load(k); f=a.shape[1]/733
     g=(h>32)&(h<60)&(s>.35)&(v>.6)
     save(k,ndimage.binary_opening(thin(g,int(3*f)+1),iterations=1),'m',.8)
+for k in keys('ssr'):
+    a,h,s,v,l=load(k); f=a.shape[1]/733
+    g=(h>34)&(h<62)&(s>.25)&(v>.68)
+    g=ndimage.binary_closing(g,iterations=1)
+    lab,cnt=ndimage.label(g); keep=[]
+    for n,sl in enumerate(ndimage.find_objects(lab),1):
+        hh=sl[0].stop-sl[0].start; ww=sl[1].stop-sl[1].start; area=(lab[sl]==n).sum()
+        if max(hh,ww)>120*f and area/(hh*ww)<.3: keep.append(n)     # long, thin loops = the outline (not yellow fur)
+    m=np.isin(lab,keep); save(k,m&~ndimage.binary_opening(m,iterations=int(5*f)+1),'m',.8)   # drop wide yellow fills
 print('ok')
