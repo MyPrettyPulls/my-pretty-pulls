@@ -2180,11 +2180,11 @@ document.addEventListener("click",async e=>{
 // Each franchise lists its KAYOU products. Card products link to their cards; merchandise has styles you can track.
 // Real product photos: put a file at products/<id>.webp and add the id to PROD_IMGS. Until then a drawn picture shows.
 const PROD_IMGS=new Set(["mlp-promos","moon-1","moon-2","moon-3","moon-4","rainbow-1","rainbow-2","fun-1","fun-2","fun-3","fun-4","star-1","tcg-starter","tcg-boosters","mlp-stand-adventure","mlp-stand-fantasy","mlp-gel-pen","mlp-magic-badge","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
- "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder"]);
+ "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder","winx-album"]);
 // Pictures of individual merch styles: products/<product id>-<style number>.webp
 const STYLE_IMGS=new Set([...["acrylic-holder","wear-mini","embroidered-holder","plush-holder"].flatMap(p=>[1,2,3,4,5,6,7].map(n=>`${p}-${n}`)),
  ...[["mlp-stand-adventure",19],["mlp-stand-fantasy",18],["mlp-gel-pen",13],["mlp-magic-badge",6]].flatMap(([p,n])=>[...Array(n)].map((_,i)=>`${p}-${i+1}`)),
- "photo-frame-1","photo-frame-2","photo-frame-3",...[...Array(20)].map((_,i)=>`laser-ticket-${i+1}`),"mini-album-1","mini-album-2","lenticular-album-1","plush-album-1","costco-1","costco-2"]);
+ "photo-frame-1","photo-frame-2","photo-frame-3",...[...Array(20)].map((_,i)=>`laser-ticket-${i+1}`),"mini-album-1","mini-album-2","lenticular-album-1","plush-album-1","costco-1","costco-2","winx-album-1"]);
 const KAYOU_SERIES="https://www.kayouofficial.com/en-US/series/";
 const KAYOU_STORE="https://shop.kayouofficial.com/";
 const styles=(n,secret=1,word="Style")=>[...Array(n)].map((_,i)=>`${word} ${i+1}`).concat(secret>1?[...Array(secret)].map((_,i)=>`Secret style ${i+1}`):secret?["Secret style"]:[]);
@@ -2213,7 +2213,14 @@ const W_PRODUCTS=[
    ["The cards",["45 types of cards in 8 rarities, numbered WCP01","ZR, GP, AR, UGR, UR and SR: one of each Winx fairy","FR: each fairy with her Specialist","SSR: the Trix (Stormy, Icy, Darcy)","3 promo cards (PR-001 to 003), each with two fairies. You get 1 of them with a 36-pack display box"]],
    ["Good to know",["Mini-size cards, smaller than the Fairy Diary cards","Card pictures come from the card chart on KAYOU's online store, so they're smaller than other cards on the site","Shops also list a “Midnight Sun Version” 4-pack collector box for January 2027"]]]},
  {id:"promos",ed:"promo",kind:"promo",brand:"Winx Club",name:"Promo cards",series:"Not in packs",when:"2026",code:"PR",col:["#ffe7a6","#c98a2a"],
-  intro:"Box bonus cards, the San Diego Comic-Con Bloom, the Zara Larsson collab and the Costume Party promos.",sections:[]}
+  intro:"Box bonus cards, the San Diego Comic-Con Bloom, the Zara Larsson collab and the Costume Party promos.",sections:[]},
+ {id:"winx-album",group:"merch",kind:"merch",abbr:"CA",icon:"📔",brand:"Winx Club",name:"Card Album",series:"Series 1",when:"Nov 2026",code:"Merchandise",col:["#ffd6ea","#d9559a"],url:KAYOU_SERIES+"series-bc4pslgr",
+  items:[["We Are the Winx",W6]],
+  intro:"The first Winx Club collectible from KAYOU: a card album with all six Winx on a glittery pink \"We are the Winx\" cover.",
+  sections:[["What it is",["Card album (KAYOU calls it the PP Card Album, PP is the plastic it's made from)","Cover art: Bloom, Stella, Flora, Musa, Tecna and Aisha","1 style"]],
+   ["Product specs",["KAYOU name: Winx Club-Card Album-001","Model WX-KC-PP-001","Released November 2026"]],
+   ["Good to know",["KAYOU hasn't posted the number of pages or pockets, the size or the box details yet. They'll go here once they do"]]],
+  gallery:[["winx-album-g2","The album"],["winx-album-g1","In its packaging"]]}
 ];
 const K_PRODUCTS=[
  {id:"classic-1",ed:"c1",kind:"box",name:"Classic Edition",series:"Series 1",when:"June 2026",code:"KPDH01",col:["#ffe08a","#e08a2c"],url:KAYOU_SERIES+"series-zg0wzuko",
@@ -2444,7 +2451,7 @@ const M_PRODUCTS=[
    ["Product specs",["KAYOU name: My Little Pony-Magic Garden-Metal Enamel Magnetic Badge","Model MLP-MG-BXT","6 per display box, 12 displays per case","Released October 2026"]]]}
 ];
 FRANCH.winx.products=W_PRODUCTS; FRANCH.winx.kayou="https://www.kayouofficial.com/en-US/ip-collections";
-FRANCH.winx.merchSoon="More Winx Club collectibles are on the way: KAYOU's shop lists a Winx Club Card Album, and shops list an Acrylic Card Frame and Mini Card Album for early 2027. They'll show up here once KAYOU posts the details.";
+FRANCH.winx.merchSoon="More Winx Club collectibles are on the way: shops list an Acrylic Card Frame and Mini Card Album for early 2027. They'll show up here once KAYOU posts the details.";
 FRANCH.kpdh.products=K_PRODUCTS; FRANCH.kpdh.kayou="https://www.kayouofficial.com/en-US/ip-collections";
 FRANCH.mlp.products=M_PRODUCTS; FRANCH.mlp.kayou=M_KAYOU;
 // Merchandise you can track: one item per style
@@ -2483,7 +2490,7 @@ function guideHTML(){
     <div class="gbody">
       <h3 class="pgh">Cards</h3><div class="ptiles">${cardsP.map(tile).join("")}</div>
       <h3 class="pgh">Merchandise <span>· albums, holders and display pieces${mi.length?` · ${mh} / ${mi.length} styles owned`:""}</span></h3>
-      ${merchP.length?`<div class="ptiles">${merchP.map(tile).join("")}</div>`:`<p class="hint" style="margin:0">${F.merchSoon||"No merchandise yet."}</p>`}
+      ${merchP.length?`<div class="ptiles">${merchP.map(tile).join("")}</div>${F.merchSoon?`<p class="hint" style="margin:.6rem 0 0">${F.merchSoon}</p>`:""}`:`<p class="hint" style="margin:0">${F.merchSoon||"No merchandise yet."}</p>`}
       ${tcgP.length?`<h3 class="pgh">Trading Card Game <span>· coming soon</span></h3><div class="ptiles">${tcgP.map(tile).join("")}</div>`:""}
       <p class="credit">Product details come from <a href="${F.kayou}" target="_blank" rel="noopener">KAYOU's official website</a>, plus a few shops and collector reviews. Tap a product for its own KAYOU page. Shop KAYOU products at the <a href="${KAYOU_STORE}" target="_blank" rel="noopener">KAYOU US Official Store</a>.</p>
     </div></details>`;
