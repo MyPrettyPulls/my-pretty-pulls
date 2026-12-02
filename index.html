@@ -1780,6 +1780,14 @@ function fxFor(c){
       case "SGR":return [["glitter-gold","m"],["gold","m"],["shine","m"],["glitter-holo",0,.6],["finesheen",0,.6]]; // gold glitter bands and frame, holo sparkle all over
       case "LSR":return [["gold","m"],["shine","m"],["finesheen",0,.8]];                             // gold foil outlines, fine shimmer in the card's colours
     }
+    if(k.startsWith("mlpme03-"))switch(c.rar){
+      case "ZRP":return [["gold","m",.7],["shine","m",.6],["finesheen",0,.35]];
+      case "ZR": return +k.slice(-3)<=7?[["gold","m"],["shine","m"],["glitter-holo",0,.3],["finesheen",0,.4]]
+                                     :[["gold","m"],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.4]];
+      case "SC": return [["gold","m",.8],["shine","m"],["holo-strong","m2",.55],["shine","m2",.5]];
+      case "SGR":return [["glitter-gold","m"],["gold","m"],["shine","m"],["glitter-holo",0,.6],["finesheen",0,.6]];
+      case "LSR":return [["gold","m"],["shine","m"],["finesheen",0,.8]];
+    }
     if(k.startsWith("mlpme01-")||me2)switch(c.rar){
       case "SC": return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];      // gold frame + gold foil around the characters, light fine glitter
       case "SGR":return [["holo-screen","m"],["edge","m"],["finesheen",0,.8],["shine",0,.5]];         // silver holo outlines, shimmer in the card's own colours

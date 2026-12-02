@@ -209,4 +209,9 @@
   SC: holo + stars on the textured crystal background only (-m, pony's smooth shapes left clean), holo-screen + shine on edges/gold (-m2).
   SGR: gold glitter on top/bottom bands + gold (-m), holo glitter + fine sheen over the card. LSR: gold foil outlines (-m) + fine shimmer.
   UR, HR, SSR, SR, R: same as Moon Edition 1.
+- Moon Edition 3 (Kinsey's photos), masks by tools/mlp-me3-masks.py:
+  ◇ZR: matte storybook finish, soft gold on the frame (-m) + light sheen.
+  ZR 001-007 (Childhood Memory): gold foil frame/lettering (-m) + fine sparkle over the card. ZR 008-014 (crystal ponies, no photo yet): gold lines (-m) + holo on the crystal ponies (-m2).
+  SC: rose-gold frame (-m), rainbow holo over the picture (-m2). SGR: same finish as ME2 (gold frame/trim -m). LSR: same as ME2 (thin gold outlines).
+  UR, HR, SSR, SR, R not described yet for ME3.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.
