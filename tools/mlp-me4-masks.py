@@ -63,7 +63,9 @@ def sr4(k):
     pony=ndimage.binary_fill_holes(ndimage.binary_opening(pony,iterations=int(3*f)+1))
     lab,cnt=ndimage.label(pony)
     if cnt: pony=lab==1+np.argmax(ndimage.sum(pony,lab,range(1,cnt+1)))     # only the pony itself, not stray background bits
-    return panel&~ndimage.binary_dilation(pony,iterations=int(2*f)+1)
+    keep=panel&~band(H,W,.06)                                               # never the solid outer border (stars overlapping it confuse the colour match)
+    keep[int(.935*H):]=False                                                # nor the card number strip at the bottom
+    return keep&~ndimage.binary_dilation(pony,iterations=int(2*f)+1)
 for k in keys('sr','04'):
     save(k,sr4(k),'m',1.2)
 for k in keys('zrp'):
