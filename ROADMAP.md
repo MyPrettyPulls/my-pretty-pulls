@@ -194,3 +194,10 @@
 - Questions: Moon / Rainbow / Fun Moments / Star Edition, promo, exact box (11), rarer than SR, rarity, the 10 pony groups, solo, character, card number above.
 - 10 tries for My Little Pony (Winx and KPop keep 8); the picture clears at 3, 6 and 8 tries. Sparkles unchanged (10 minus tries, min 2). Needs mlp-games-part19-ten-tries.sql (sp_max_tries). Part 19 also clears the site admin's MLP Secret Pull for that day so Kinsey can retest.
 - Ponies added later from Identify a pony are only on the site's card list, not in game_cards; rerun the card part if a lot get added.
+
+## My Little Pony card shine (Dec 1 2026, preview)
+- Moon Edition 1 (Kinsey's descriptions), masks by tools/mlp-me1-masks.py (cards/mlpme01-<rar>-<n>-m.webp):
+  SC Secret Rare: gold picture frame + gold foil lines around the characters (the arch), light fine glitter all over.
+  SGR: silver holographic outlines (the drawn lines), shimmer in the card's own colours.
+  LSR: gold holographic glitter outlines (pony outline, stars, name banner), rainbow shimmer.
+- Other MLP rarities still use the old placeholder finishes until Kinsey describes them.
