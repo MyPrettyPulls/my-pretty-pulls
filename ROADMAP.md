@@ -225,5 +225,5 @@
 ## Winx Club merchandise (Dec 2 2026, preview only)
 - First Winx merch item: Card Album Series 1 (KAYOU WX-KC-PP-001, Nov 2026), 1 style "We Are the Winx" (all six Winx). Product id winx-album.
 - Pictures (products/winx-album*.webp) are screenshots of KAYOU's product images (the image server is blocked from the workspace), dark background cut out.
-- KAYOU hasn't posted pages/pockets/size yet: fill in when they do. The "more on the way" note (Acrylic Card Frame, Mini Card Album) now shows under the merch tiles too.
+- Specs from Kinsey's KAYOU screenshots: 10 pages, 9 pockets per side (180 cards), PP + non-woven fabric. Size/box details still unknown. The "more on the way" note (Acrylic Card Frame, Mini Card Album) now shows under the merch tiles too.
 - Not live: the Dec 4 go-live publishes the release-dec4 branch (card shine + post) only.
