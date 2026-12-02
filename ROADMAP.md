@@ -221,3 +221,9 @@
 - Rule (Kinsey): the same card in different collections gets the same shine everywhere. fxFor picks the MLP rarity from the picture's file name,
   and MLP_SAME_PIC links 11 Fun Moments SR cards whose files are copies of Moon Edition 1/2 SR pictures. Re-check for copies when new sets are described.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.
+
+## Winx Club merchandise (Dec 2 2026, preview only)
+- First Winx merch item: Card Album Series 1 (KAYOU WX-KC-PP-001, Nov 2026), 1 style "We Are the Winx" (all six Winx). Product id winx-album.
+- Pictures (products/winx-album*.webp) are screenshots of KAYOU's product images (the image server is blocked from the workspace), dark background cut out.
+- KAYOU hasn't posted pages/pockets/size yet: fill in when they do. The "more on the way" note (Acrylic Card Frame, Mini Card Album) now shows under the merch tiles too.
+- Not live: the Dec 4 go-live publishes the release-dec4 branch (card shine + post) only.
