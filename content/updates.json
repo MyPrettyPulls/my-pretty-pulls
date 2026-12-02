@@ -2,6 +2,14 @@
  "_how": "Updates page posts. Newest first is automatic. 'draft': true shows only on the preview site.",
  "posts": [
   {
+   "slug": "winx-card-album",
+   "date": "2026-12-03",
+   "draft": true,
+   "title": "The first Winx Club merch: the Card Album",
+   "summary": "KAYOU's Winx Club Card Album is now on the site, and you can track it in your collection.",
+   "body": "## New: Winx Club Card Album\nWinx Club has its first piece of merch on the site: KAYOU's **Card Album, Series 1.**\n\n- **A glittery pink \"We are the Winx\" cover** with all six Winx: Bloom, Stella, Flora, Musa, Tecna and Aisha.\n- **Holds 180 cards:** 10 pages, with 9 pockets on each side of every page.\n- **Made of polypropylene (PP) and non-woven fabric.**\n- **Track it in your collection** like any other merch: find it under Merchandise on the [Winx Club page](/winx-club) and tap **+ Add**.\n\n## Coming next\n- **More Winx Club collectibles are on the way.** Shops list an Acrylic Card Frame and a Mini Card Album for early 2027, and they'll show up on the site once KAYOU posts the details.\n\nHave the album already? Show it off and [tell me](/contact) what you think!"
+  },
+  {
    "slug": "my-little-pony-games",
    "date": "2026-12-02",
    "title": "My Little Pony games, plus more collections to explore",
