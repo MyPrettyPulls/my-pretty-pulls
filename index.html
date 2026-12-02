@@ -864,6 +864,7 @@ input[type=search]{border:1px solid var(--line);background:var(--surface);color:
 .fx-silverfoil{background:repeating-linear-gradient(100deg,#aab0bc 0%,#ffffff 7%,#8f96a3 14%,#eef1f6 21%,#aab0bc 28%) var(--mx) var(--my)/300% 300%;mix-blend-mode:multiply;--fxo:.85;--fxi:.45}
 .fx-iris{background:repeating-linear-gradient(110deg,#ffc2dc 0%,#ffe2b0 7%,#fff7b5 14%,#c4f7d6 21%,#bfe6ff 28%,#d8ccff 35%,#ffc2dc 42%) var(--mx) var(--my)/360% 360%;mix-blend-mode:multiply;--fxo:.8;--fxi:.35}
 .fx-holo-screen{background:repeating-linear-gradient(110deg,#ffd1e6 0%,#fff0c2 7%,#ffffff 12%,#c9f7e0 19%,#c6e8ff 26%,#e2d6ff 33%,#ffd1e6 40%) var(--mx) var(--my)/360% 360%;mix-blend-mode:screen;--fxo:.85;--fxi:.45}
+.fx-holo-stars{background-image:url(fx/star-shapes.webp),repeating-linear-gradient(110deg,#ff5f9e 0%,#ffb35c 7%,#fff27a 14%,#7dffb0 21%,#6fd7ff 28%,#9a8cff 35%,#ff5f9e 42%);background-size:300px 300px,420% 420%;background-position:calc(var(--mx) * .08) calc(var(--my) * .08),var(--mx) var(--my);background-blend-mode:multiply;mix-blend-mode:color-dodge;--fxo:.6;--fxi:.3}
 .fx-edge{background:linear-gradient(115deg,transparent 35%,rgb(255 255 255 / .55) 48%,rgb(200 220 255 / .2) 55%,transparent 66%) var(--mx) 50%/300% 300% no-repeat;mix-blend-mode:screen;--fxo:.9;--fxi:.25}
 .fx-glitter-holo{background-image:url(fx/glitter-gray.webp),repeating-linear-gradient(110deg,#ff5f9e 0%,#ffb35c 7%,#fff27a 14%,#7dffb0 21%,#6fd7ff 28%,#9a8cff 35%,#ff5f9e 42%);background-size:60px 60px,400% 400%;background-position:calc(var(--mx) * .2) calc(var(--my) * .2),var(--mx) var(--my);background-blend-mode:multiply;mix-blend-mode:color-dodge;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:.9;--fxi:.4}
 .fx-foil-bright{background:repeating-linear-gradient(105deg,#3a3a3a 0%,#ffffff 6%,#7a7a7a 12%,#f0f0f0 18%,#3a3a3a 24%) var(--mx) var(--my)/280% 280%,radial-gradient(circle at var(--mx) var(--my),#fff,transparent 45%);mix-blend-mode:color-dodge;--fxo:.75;--fxi:.35}
@@ -1774,6 +1775,11 @@ function fxFor(c){
       case "SC": return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];      // gold frame + gold foil around the characters, light fine glitter
       case "SGR":return [["holo-screen","m"],["edge","m"],["finesheen",0,.8],["shine",0,.5]];         // silver holo outlines, shimmer in the card's own colours
       case "LSR":return [["gold","m"],["glitter-holo","m"],["shine","m"],["rainbow",0,.5]];           // gold holo glitter outlines, rainbow shimmer
+      case "R":  return [["holo-stars",0],["shine",0,.5]];                                            // holographic star shapes over the whole card
+      case "SPR":return [["holo-strong","m"],["glitter-holo","m"],["shine","m"]];                     // (prints "SR") the small sparkle stars are holographic
+      case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];                         // same as Winx Club Holo Rare
+      case "SSR":return [["holo-strong","m"],["silver","m"],["shine","m"],["finesheen","m2"],["holo","m2",.8]]; // holo line work, fine holo shimmer inside the dark border
+      case "UR": return [["finesheen",0],["shine",0,.5]];                                             // fine shimmer in the card's own colours (eyes included)
     }}
   const k=imgKey(c)||"", daily=c.editions.includes("daily"), magic=c.editions.includes("magic");
   if(c.num.startsWith("WFD02-PR")||c.num==="WFD01-PRX-001")return [["finesheen",0],["sheen",0]];

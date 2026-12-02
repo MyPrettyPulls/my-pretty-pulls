@@ -50,3 +50,39 @@ for k in keys('lsr'):
     m=ndimage.binary_opening(m,iterations=1)
     save(k,m,blur=.8)
 print('ok')
+
+# ---- Dec 1 2026, round 2 ----
+#   SPR (prints "SR"): the small sparkle stars (holographic)  -> -m
+#   SSR: the line work (gold/silver ornaments and outlines)   -> -m ; everything inside the solid outer border -> -m2
+for k in keys('sr'):
+    a,h,s,v,l=load(k); W=a.shape[1]; f=W/733
+    loc=ndimage.uniform_filter(l,int(31*f)+1)
+    ray=(h>38)&(h<64)&(v>.72)&(s>.12)&(s<.8)&(l>loc+.08)      # the thin golden rays of the sparkles
+    ray=thin(ray,int(2*f)+1)
+    lab,n=ndimage.label(ndimage.binary_dilation(ray,iterations=int(3*f)+1)); keep=[]
+    for i,sl in enumerate(ndimage.find_objects(lab),1):
+        comp=lab[sl]==i; bh=sl[0].stop-sl[0].start; bwid=sl[1].stop-sl[1].start
+        rays=(ray[sl]&comp).sum()
+        core=(comp&(v[sl]>.93)&(s[sl]<.4)).sum()                     # a sparkle has a bright white centre
+        if not(rays>8*f*f and core>=3*f*f and 10*f<max(bh,bwid)<160*f and min(bh,bwid)>.45*max(bh,bwid) and comp.mean()<.6): continue
+        # a sparkle's rays point out from its white centre in every direction (an outline only runs one way)
+        cy,cx=np.argwhere(comp&(v[sl]>.93)&(s[sl]<.4)).mean(0)
+        yy,xx=np.nonzero(ray[sl]&comp); ang=np.arctan2(yy-cy,xx-cx); far=np.hypot(yy-cy,xx-cx)>3*f
+        sec=np.unique(((ang[far]+np.pi)/(np.pi/4)).astype(int)%8)
+        if len(sec)>=6: keep.append(i)
+    m=np.isin(lab,keep)&ndimage.binary_dilation(ray,iterations=int(2*f)+1)
+    save(k,m,blur=1)
+for k in keys('ssr'):
+    a,h,s,v,l=load(k); H,W=a.shape[:2]; f=W/733
+    darkgray=(l<.45)&(s<.18)
+    lab,n=ndimage.label(darkgray); edge=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    border=np.isin(lab,list(edge)); border=ndimage.binary_closing(border,iterations=3)
+    inner=~ndimage.binary_dilation(border,iterations=int(3*f)+1)
+    gold=(h>30)&(h<62)&(s>.28)&(v>.5)
+    silver=(s<.12)&(l>.45)&(l<.8)
+    loc=ndimage.uniform_filter(l,int(9*f)+1)
+    lines=((gold|(silver&(l<loc-.05)))&inner)
+    lines=thin(lines,int(2*f)+1)|thin(gold&inner,int(3*f)+1)
+    lines=ndimage.binary_opening(lines,iterations=1)
+    save(k,lines,'m',.8); save(k,inner,'m2',1.5)
+print('ok2')

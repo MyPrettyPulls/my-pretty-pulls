@@ -200,4 +200,7 @@
   SC Secret Rare: gold picture frame + gold foil lines around the characters (the arch), light fine glitter all over.
   SGR: silver holographic outlines (the drawn lines), shimmer in the card's own colours.
   LSR: gold holographic glitter outlines (pony outline, stars, name banner), rainbow shimmer.
-- Other MLP rarities still use the old placeholder finishes until Kinsey describes them.
+  R: holographic star shapes over the whole card (fx/star-shapes.webp, fx-holo-stars). SPR (prints "SR"): the small sparkle stars holographic (-m, found by their white centre and rays).
+  HR: same as Winx Club Holo Rare. SSR: holo line work (-m), fine holo shimmer inside the solid dark border (-m2). UR: fine shimmer in the card's own colours over the whole card (eyes included).
+- Moon Edition 1 is fully described. The same pictures are reused by shared cards (Fun Moments etc.), so they get the same finish.
+- Other MLP sets still use the old placeholder finishes until Kinsey describes them.
