@@ -49,17 +49,20 @@ def sr4(k):
     panel=~ndimage.binary_dilation(frame,iterations=int(2*f)+1)
     sc=.5; img=cv2.resize((a*255).astype('uint8')[...,::-1],None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)
     hh,ww=img.shape[:2]; m=np.full((hh,ww),cv2.GC_PR_BGD,np.uint8)
-    m[int(.25*hh):int(.97*hh),int(.12*ww):int(.88*ww)]=cv2.GC_PR_FGD
+    yy,xx=np.mgrid[0:hh,0:ww]; ell=((xx-.5*ww)/(.33*ww))**2+((yy-.6*hh)/(.33*hh))**2<1
+    m[ell]=cv2.GC_PR_FGD                                                    # likely pony: an oval in the middle
     w=int(5*f)|1; sd=np.sqrt(np.maximum(ndimage.uniform_filter(l*l,w)-ndimage.uniform_filter(l,w)**2,0))
     dots=ndimage.uniform_filter((sd>.06).astype(float),int(21*f)|1)>.55          # dense halftone dots = background
     white=big(ndimage.binary_opening((l>.92)&(s<.07),iterations=int(4*f)+1),5000*f*f)   # the white starburst
     sure_bg=frame|white
     fr=cv2.resize(sure_bg.astype('uint8'),(ww,hh),interpolation=cv2.INTER_NEAREST)>0; m[fr]=cv2.GC_BGD; m[:int(.18*hh)]=cv2.GC_BGD
     bgd=np.zeros((1,65)); fgd=np.zeros((1,65))
-    cv2.grabCut(img,m,None,bgd,fgd,6,cv2.GC_INIT_WITH_MASK)
+    cv2.grabCut(img,m,None,bgd,fgd,8,cv2.GC_INIT_WITH_MASK)
     pony=(m==cv2.GC_FGD)|(m==cv2.GC_PR_FGD)
     pony=cv2.resize(pony.astype('uint8'),(W,H),interpolation=cv2.INTER_NEAREST)>0
-    pony=big(ndimage.binary_fill_holes(ndimage.binary_opening(pony,iterations=int(3*f)+1)),8000*f*f)
+    pony=ndimage.binary_fill_holes(ndimage.binary_opening(pony,iterations=int(3*f)+1))
+    lab,cnt=ndimage.label(pony)
+    if cnt: pony=lab==1+np.argmax(ndimage.sum(pony,lab,range(1,cnt+1)))     # only the pony itself, not stray background bits
     return panel&~ndimage.binary_dilation(pony,iterations=int(2*f)+1)
 for k in keys('sr','04'):
     save(k,sr4(k),'m',1.2)
