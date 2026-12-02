@@ -3533,6 +3533,8 @@ async function renderHome(){ setHomeBackground();
     ${hero}
     <section class="hcard"><div class="hhead"><h2>${mine.length?"My collections":"Collections"}</h2><a href="/collection" data-nav="/collection">See all</a></div>
       <div class="frgrid">${(mine.length?mine:Object.values(FRANCH)).map(f=>frTile(f)).join("")}${mine.length?"":FR_SOON}</div></section>
+    ${mine.length?`<section class="hcard"><div class="hhead"><h2>Explore more collections</h2></div>
+      <div class="frgrid">${Object.values(FRANCH).filter(f=>!mine.includes(f)).map(f=>frTile(f)).join("")}${FR_SOON}</div></section>`:""}
     <div class="hcols">
       <section class="hcard" id="homeNews"><div class="hhead"><h2>Latest news</h2><a href="/news" data-nav="/news">All news</a></div><p class="hint">Loading…</p></section>
       <section class="hcard" id="homePotw"><div class="hhead"><h2>Pretty Pull of the Week</h2></div><p class="hint">Loading…</p></section>
