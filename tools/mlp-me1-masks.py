@@ -52,26 +52,8 @@ for k in keys('lsr'):
 print('ok')
 
 # ---- Dec 1 2026, round 2 ----
-#   SPR (prints "SR"): the small sparkle stars (holographic)  -> -m
 #   SSR: the line work (gold/silver ornaments and outlines)   -> -m ; everything inside the solid outer border -> -m2
-for k in keys('sr'):
-    a,h,s,v,l=load(k); W=a.shape[1]; f=W/733
-    loc=ndimage.uniform_filter(l,int(31*f)+1)
-    ray=(h>38)&(h<64)&(v>.72)&(s>.12)&(s<.8)&(l>loc+.08)      # the thin golden rays of the sparkles
-    ray=thin(ray,int(2*f)+1)
-    lab,n=ndimage.label(ndimage.binary_dilation(ray,iterations=int(3*f)+1)); keep=[]
-    for i,sl in enumerate(ndimage.find_objects(lab),1):
-        comp=lab[sl]==i; bh=sl[0].stop-sl[0].start; bwid=sl[1].stop-sl[1].start
-        rays=(ray[sl]&comp).sum()
-        core=(comp&(v[sl]>.93)&(s[sl]<.4)).sum()                     # a sparkle has a bright white centre
-        if not(rays>8*f*f and core>=3*f*f and 10*f<max(bh,bwid)<160*f and min(bh,bwid)>.45*max(bh,bwid) and comp.mean()<.6): continue
-        # a sparkle's rays point out from its white centre in every direction (an outline only runs one way)
-        cy,cx=np.argwhere(comp&(v[sl]>.93)&(s[sl]<.4)).mean(0)
-        yy,xx=np.nonzero(ray[sl]&comp); ang=np.arctan2(yy-cy,xx-cx); far=np.hypot(yy-cy,xx-cx)>3*f
-        sec=np.unique(((ang[far]+np.pi)/(np.pi/4)).astype(int)%8)
-        if len(sec)>=6: keep.append(i)
-    m=np.isin(lab,keep)&ndimage.binary_dilation(ray,iterations=int(2*f)+1)
-    save(k,m,blur=1)
+# (SR sparkle-star masks were dropped: the stars were hit or miss, so SR uses a starburst overlay instead)
 for k in keys('ssr'):
     a,h,s,v,l=load(k); H,W=a.shape[:2]; f=W/733
     darkgray=(l<.45)&(s<.18)

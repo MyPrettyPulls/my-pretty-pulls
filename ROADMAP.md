@@ -200,7 +200,13 @@
   SC Secret Rare: gold picture frame + gold foil lines around the characters (the arch), light fine glitter all over.
   SGR: silver holographic outlines (the drawn lines), shimmer in the card's own colours.
   LSR: gold holographic glitter outlines (pony outline, stars, name banner), rainbow shimmer.
-  R: holographic star shapes over the whole card (fx/star-shapes.webp, fx-holo-stars). SPR (prints "SR"): the small sparkle stars holographic (-m, found by their white centre and rays).
+  R: holographic star shapes over the whole card (fx/star-shapes.webp, fx-holo-stars). SPR (prints "SR"): star-mask was hit or miss, so now a twinkling holographic starburst overlay (fx/starbursts.webp, fx-holo-bursts).
   HR: same as Winx Club Holo Rare. SSR: holo line work (-m), fine holo shimmer inside the solid dark border (-m2). UR: fine shimmer in the card's own colours over the whole card (eyes included).
 - Moon Edition 1 is fully described. The same pictures are reused by shared cards (Fun Moments etc.), so they get the same finish.
+- Moon Edition 2 (Kinsey's photos), masks by tools/mlp-me2-masks.py:
+  ZRP (Diamond ZR): same as ME1 SC (gold frame + gold lines + light glitter).
+  ZR: gold panels/letters (-m), soft holo glitter on the scene (-m2), dark sparkle + stars on the black panels (-m3).
+  SC: holo + stars on the textured crystal background only (-m, pony's smooth shapes left clean), holo-screen + shine on edges/gold (-m2).
+  SGR: gold glitter on top/bottom bands + gold (-m), holo glitter + fine sheen over the card. LSR: gold foil outlines (-m) + fine shimmer.
+  UR, HR, SSR, SR, R: same as Moon Edition 1.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.
