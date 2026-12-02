@@ -857,6 +857,7 @@ input[type=search]{border:1px solid var(--line);background:var(--surface);color:
 .fx-tint{background:linear-gradient(115deg,var(--c) 30%,#fff 47%,var(--c) 62%) var(--mx) 50%/300% 300%;mix-blend-mode:multiply;--fxo:.9;--fxi:.7}
 .fx-holo-strong{background:repeating-linear-gradient(110deg,#ff2f86 0%,#ff9a2f 7%,#ffe94a 14%,#3dff9a 21%,#2fc4ff 28%,#7a5cff 35%,#ff2f86 42%) var(--mx) var(--my)/360% 360%,radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .55),transparent 40%);mix-blend-mode:overlay;--fxo:.75;--fxi:.3}
 .fx-disco{background:radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .7),rgb(255 255 255 / .1) 38%,transparent 60%),url(fx/disco.webp) calc(var(--mx) * .25) calc(var(--my) * .25)/96px 96px;mix-blend-mode:normal;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:1;--fxi:1}
+.fx-disco-soft{background:radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .9),rgb(255 255 255 / .25) 40%,rgb(255 255 255 / .05) 70%),url(fx/disco.webp) calc(var(--mx) * .25) calc(var(--my) * .25)/80px 80px;background-blend-mode:multiply;mix-blend-mode:overlay;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:.95;--fxi:.6}
 /* clear acetate window: faint glass tint, a soft edge, and reflections gliding across */
 .fx-glass{background:linear-gradient(105deg,transparent 38%,rgb(255 255 255 / .75) 46%,rgb(255 255 255 / .15) 50%,transparent 56%) var(--mx) 50%/300% 300% no-repeat,linear-gradient(105deg,transparent 58%,rgb(255 255 255 / .4) 61%,transparent 64%) calc(var(--mx) * .7) 50%/300% 300% no-repeat,linear-gradient(160deg,rgb(214 232 245 / .55),rgb(240 246 252 / .35) 45%,rgb(205 222 238 / .5));mix-blend-mode:normal;--fxo:1;--fxi:1}
 .fx-glitter-strong{background-image:radial-gradient(circle at var(--mx) var(--my),#fff,#d0d0d0 45%,#8a8a8a 90%),url(fx/glitter-gray.webp),url(fx/glitter-gray.webp);background-size:auto,140px 140px,95px 95px;background-position:0 0,calc(var(--mx) * .2) calc(var(--my) * .2),calc(var(--mx) * -.15 + 40px) calc(var(--my) * -.15 + 20px);background-blend-mode:multiply;mix-blend-mode:color-dodge;animation:twinkle 1.4s ease-in-out infinite alternate;--fxo:1;--fxi:.75}
@@ -1805,8 +1806,8 @@ function fxFor(c){
       case "LSR":return [["gold","m"],["holo-strong","m",.5],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.7],["glitter-holo",0,.25]]; // gold outline, rainbow sparkle space
       case "UR": return [["finesheen",0],["shine",0,.5]];
       case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];
-      case "SSR":return [["glitter-fine",0,.5],["finesheen",0,.6]];                                    // super fine shimmer
-      case "SPR":return [["pixel","m"],["holo","m",.7],["shine","m",.6]];                              // same as Moon Edition 3 SR
+      case "SSR":return [["gold","m"],["holo-strong","m",.5],["shine","m"],["holo-strong","m2",.8],["glitter-holo","m2",.6],["finesheen",0,.4]]; // gold foil outlines, holo treats/stars/gems
+      case "SPR":return [["disco-soft",0],["holo",0,.35],["shine",0,.5]];                                               // disco-ball mirror tiles (Kinsey)
       case "R":  return [["glitter-holo","m"],["finesheen","m"],["shine","m",.5]];                     // sparkly frame around the ID card
     }
     if(k.startsWith("mlpme01-")||me2)switch(rar){

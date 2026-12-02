@@ -217,7 +217,7 @@
 - Moon Edition 4 (Kinsey's photos), masks by tools/mlp-me4-masks.py:
   ◇ZR: gold outlines over everything (-m). ZR: rainbow holo + sparkle all over, gold lines (-m). SC: shattered-glass holo all over + gold foil (-m).
   SGR: heavy gold foil (-m) + silver sparkle on the pale background (-m2). LSR: gold outline (-m, the pale-yellow line) + rainbow sparkle on the dark space (-m2).
-  SSR: super fine shimmer. SR: same as new ME3 SR. R: sparkly glitter frame around the ID card (-m). UR, HR: same as ME1.
+  SSR: gold foil outlines (-m) + holo on the small outlined treats/stars/gems (-m2). SR: disco-ball mirror tiles over the card (fx-disco-soft, overlay blend so colours stay). R: sparkly glitter frame around the ID card (-m). UR, HR: same as ME1.
 - Rule (Kinsey): the same card in different collections gets the same shine everywhere. fxFor picks the MLP rarity from the picture's file name,
   and MLP_SAME_PIC links 11 Fun Moments SR cards whose files are copies of Moon Edition 1/2 SR pictures. Re-check for copies when new sets are described.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.

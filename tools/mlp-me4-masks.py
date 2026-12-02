@@ -5,6 +5,7 @@
 #   SC:  gold foil details (-m); shattered holo over the whole card
 #   SGR: heavy gold foil (-m), silver sparkle on the pale background (-m2)
 #   LSR: gold outline around the pony (-m), rainbow sparkle on the dark space background (-m2)
+#   SSR: gold foil outlines (-m), holo on the small outlined treats/stars/gems (-m2)
 #   R:   sparkly glitter on the outer frame around the ID card (-m)
 import numpy as np, glob, os
 from PIL import Image, ImageFilter
@@ -64,6 +65,16 @@ for k in keys('lsr'):
     loop=np.isin(lab,keep)
     save(k,loop,'m',.8)
     save(k,ndimage.binary_opening((l<.42)&(s>.25),iterations=1),'m2',1.5)   # the dark purple space (pony fills are lighter)
+for k in keys('ssr'):
+    a,h,s,v,l=load(k); H,W=a.shape[:2]; f=W/733
+    g=(h>36)&(h<70)&(s>.25)&(s<.85)&(v>.72)
+    line=g&~ndimage.binary_opening(g,iterations=int(5*f)+1)              # outlines, not big yellow fills
+    line=big(line,60*f*f)
+    closed=ndimage.binary_closing(line,iterations=int(2*f)+1)
+    holes=ndimage.binary_fill_holes(closed)&~closed
+    lab,cnt=ndimage.label(holes); sz=ndimage.sum(holes,lab,range(1,cnt+1))
+    elems=np.isin(lab,1+np.where((sz>250*f*f)&(sz<22000*f*f))[0])       # small outlined things: donuts, apples, gems, stars (the pony is bigger)
+    save(k,line,'m',.8); save(k,ndimage.binary_dilation(elems,iterations=1),'m2',1.2)
 for k in keys('r'):
     a,h,s,v,l=load(k); H,W=a.shape[:2]
     # the outer frame: pixels in the edge band that share the frame colour (sampled near the corners)
