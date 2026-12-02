@@ -188,3 +188,9 @@
 - Database: supabase/mlp-games/mlp-games-part01..17.sql in order: functions (mlp_line, tr_* accept 'mlp'), card list (game_cards fr='mlp', 1,675 cards), blurry previews (game_mosaics, all 3 levels, ready for Secret Pull), trivia questions. Tested on a local Postgres copy.
 - Front end: GVERS lists which versions each game has. MLP Secret Pull isn't in GVERS.play yet (/play/my-little-pony sends you to /play).
 - Next: MLP Secret Pull (sp_check groups and questions for MLP, GVERS.play, picker groups/editions).
+
+## My Little Pony Secret Pull (Dec 1 2026, preview)
+- /play/my-little-pony. Uses the MLP game cards and blurry previews from mlp-games parts 2-16. Needs supabase/mlp-games/mlp-games-part18-secret-pull.sql (sp_check: mline:moon/rainbow/fun/star, MLP pony groups, MLP "hit" = rarer than R/SR/◇N/BASE/ST; sp_* functions accept 'mlp'; MLP question pattern allows names with digits/accents).
+- Questions: Moon / Rainbow / Fun Moments / Star Edition, promo, exact box (11), rarer than SR, rarity, the 10 pony groups, solo, character, card number above.
+- 10 tries for My Little Pony (Winx and KPop keep 8); the picture clears at 3, 6 and 8 tries. Sparkles unchanged (10 minus tries, min 2). Needs mlp-games-part19-ten-tries.sql (sp_max_tries). Part 19 also clears the site admin's MLP Secret Pull for that day so Kinsey can retest.
+- Ponies added later from Identify a pony are only on the site's card list, not in game_cards; rerun the card part if a lot get added.
