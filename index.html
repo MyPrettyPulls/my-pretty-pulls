@@ -1794,8 +1794,20 @@ function fxFor(c){
       case "SSR":return [["gold","m",.8],["holo-strong","m",.9],["shine","m"]];
       case "UR": return [["finesheen",0],["shine",0,.5]];
       case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];
-      case "SPR":return [["silver",0],["shine",0],["glitter-holo",0]];      // like Winx Club QR: foil in the card's own colours + holo glitter
+      case "SPR":return [["pixel","m"],["holo","m",.7],["shine","m",.6]];      // silver dotted holo on the starburst and title (Kinsey's photo)
       case "R":  return [["holo-stars",0],["shine",0,.5]];
+    }
+    if(k.startsWith("mlpme04-"))switch(rar){                                                          // Moon Edition 4 (masks: tools/mlp-me4-masks.py)
+      case "ZRP":return [["gold","m"],["shine","m"],["glitter-gold","m",.5]];                          // gold outlines over everything
+      case "ZR": return [["holo-strong",0,.5],["glitter-holo",0,.5],["gold","m"],["shine","m"]];      // rainbow holo + sparkle, gold lines
+      case "SC": return [["shatter",0,.5],["holo-screen",0,.4],["gold","m"],["shine","m"]];            // shattered-glass holo, gold foil details
+      case "SGR":return [["gold","m"],["glitter-gold","m",.6],["shine","m"],["silver","m2",.6],["glitter-holo","m2",.5]]; // heavy gold foil, silver sparkle on the pale background
+      case "LSR":return [["gold","m"],["holo-strong","m",.5],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.7],["glitter-holo",0,.25]]; // gold outline, rainbow sparkle space
+      case "UR": return [["finesheen",0],["shine",0,.5]];
+      case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];
+      case "SSR":return [["glitter-fine",0,.5],["finesheen",0,.6]];                                    // super fine shimmer
+      case "SPR":return [["pixel","m"],["holo","m",.7],["shine","m",.6]];                              // same as Moon Edition 3 SR
+      case "R":  return [["glitter-holo","m"],["finesheen","m"],["shine","m",.5]];                     // sparkly frame around the ID card
     }
     if(k.startsWith("mlpme01-")||me2)switch(rar){
       case "SC": return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];      // gold frame + gold foil around the characters, light fine glitter

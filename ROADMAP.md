@@ -213,7 +213,11 @@
   ◇ZR: matte storybook finish, soft gold on the frame (-m) + light sheen.
   ZR 001-007 (Childhood Memory): gold foil frame/lettering (-m) + fine sparkle over the card. ZR 008-014 (crystal ponies, no photo yet): gold lines (-m) + holo on the crystal ponies (-m2).
   SC: rose-gold frame (-m), rainbow holo over the picture (-m2). SGR: same finish as ME2 (gold frame/trim -m). LSR: same as ME2 (thin gold outlines).
-  SSR: gold shifting holographic outline around the pony + signature (-m, long thin gold loops). UR, HR: same as ME1. SR: like Winx Club QR (foil in the card's own colours + holo glitter). R: same as ME1.
+  SSR: gold shifting holographic outline around the pony + signature (-m, long thin gold loops). UR, HR: same as ME1. SR: silver dotted holo (fx-pixel) on the white starburst + gold title (-m, tools/mlp-me4-masks.py) - Kinsey's photo. R: same as ME1.
+- Moon Edition 4 (Kinsey's photos), masks by tools/mlp-me4-masks.py:
+  ◇ZR: gold outlines over everything (-m). ZR: rainbow holo + sparkle all over, gold lines (-m). SC: shattered-glass holo all over + gold foil (-m).
+  SGR: heavy gold foil (-m) + silver sparkle on the pale background (-m2). LSR: gold outline (-m, the pale-yellow line) + rainbow sparkle on the dark space (-m2).
+  SSR: super fine shimmer. SR: same as new ME3 SR. R: sparkly glitter frame around the ID card (-m). UR, HR: same as ME1.
 - Rule (Kinsey): the same card in different collections gets the same shine everywhere. fxFor picks the MLP rarity from the picture's file name,
   and MLP_SAME_PIC links 11 Fun Moments SR cards whose files are copies of Moon Edition 1/2 SR pictures. Re-check for copies when new sets are described.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.
