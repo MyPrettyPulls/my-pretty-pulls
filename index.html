@@ -1736,6 +1736,8 @@ const REGION=new Set(["wfd01-ar-001-magic", "wfd01-ar-002-magic", "wfd01-ar-003-
 ["kpdh01-r-001", "kpdh01-r-002", "kpdh01-r-003", "kpdh01-r-004", "kpdh01-r-005", "kpdh01-r-006", "kpdh01-r-007", "kpdh01-r-008", "kpdh01-r-009", "kpdh01-r-010", "kpdh01-r-011", "kpdh01-r-012", "kpdh01-r-013", "kpdh01-r-014", "kpdh01-r-015", "kpdh01-r-016", "kpdh01-r-017", "kpdh01-r-018", "kpdh01-r-019", "kpdh01-r-020", "kpdh01-r-021", "kpdh01-r-022", "kpdh01-r-023", "kpdh01-r-024"].forEach(k=>REGION.add(k));
 const TINT={"wfd01-ur-001": "#f2883c", "wfd01-ur-002": "#f2e33c", "wfd01-ur-003": "#f23c88", "wfd01-ur-004": "#f2883c", "wfd01-ur-005": "#e3f23c", "wfd01-ur-006": "#f23ca6"};
 // Each entry: [finish, only in the card's highlighted areas?]
+// Fun Moments cards that reprint a Moon Edition picture (saved as their own file) get that card's shine
+const MLP_SAME_PIC={"fme01-sr-010":"mlpme01-sr-015","fme02-sr-010":"mlpme02-sr-015","fme02-sr-003":"mlpme02-sr-003","fme02-sr-008":"mlpme02-sr-013","fme02-sr-002":"mlpme02-sr-002","fme02-sr-001":"mlpme02-sr-001","fme02-sr-007":"mlpme02-sr-007","fme01-sr-013":"mlpme01-sr-018","fme01-sr-002":"mlpme01-sr-002","fme01-sr-009":"mlpme01-sr-014","fme01-sr-011":"mlpme01-sr-016"};
 function fxFor(c){
   if(c.fr==="kpdh"){const k=imgKey(c); if(K_ANIM.has(k))return [];
     // Series 1 finishes, Classic and Energy Edition (Kinsey's descriptions). Masks: -m, -m2, -m3 picture files per card.
@@ -1771,16 +1773,18 @@ function fxFor(c){
     }
     return [["shine",0,["R","SR"].includes(c.rar)?.6:1]]}
   // My Little Pony, Moon Edition 1 (Kinsey's descriptions). Masks (-m) by tools/mlp-me1-masks.py
-  if(c.fr==="mlp"){const k=imgKey(c)||"";
+  if(c.fr==="mlp"){const k0=imgKey(c)||"", k=MLP_SAME_PIC[k0]||k0;
+    // the shine follows the picture: a card reused in another collection (Fun Moments, Rainbow...) gets the same finish everywhere
+    const seg=(k.match(/^mlpme0\d-([a-z]+)-/)||[])[1], rar=seg?({sr:"SPR"}[seg]||seg.toUpperCase()):c.rar;
     const me2=k.startsWith("mlpme02-");
-    if(me2)switch(c.rar){                                                                             // Moon Edition 2 (masks: tools/mlp-me2-masks.py)
+    if(me2)switch(rar){                                                                             // Moon Edition 2 (masks: tools/mlp-me2-masks.py)
       case "ZRP":return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];  // like Moon Edition 1 Secret Rare
       case "ZR": return [["gold","m"],["shine","m"],["glitter-holo","m2",.55],["holo","m2",.5],["glitter-dark","m3"],["stars","m3",.6]]; // gold PONIES panels, holo sparkle scene, sparkly black panels
       case "SC": return [["holo","m",.45],["stars","m",.25],["holo-screen","m2",.5],["shine","m2",.6]];  // shattered-crystal holo background and mane, holo outlines
       case "SGR":return [["glitter-gold","m"],["gold","m"],["shine","m"],["glitter-holo",0,.6],["finesheen",0,.6]]; // gold glitter bands and frame, holo sparkle all over
       case "LSR":return [["gold","m"],["shine","m"],["finesheen",0,.8]];                             // gold foil outlines, fine shimmer in the card's colours
     }
-    if(k.startsWith("mlpme03-"))switch(c.rar){
+    if(k.startsWith("mlpme03-"))switch(rar){
       case "ZRP":return [["gold","m",.7],["shine","m",.6],["finesheen",0,.35]];
       case "ZR": return +k.slice(-3)<=7?[["gold","m"],["shine","m"],["glitter-holo",0,.3],["finesheen",0,.4]]
                                      :[["gold","m"],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.4]];
@@ -1793,7 +1797,7 @@ function fxFor(c){
       case "SPR":return [["silver",0],["shine",0],["glitter-holo",0]];      // like Winx Club QR: foil in the card's own colours + holo glitter
       case "R":  return [["holo-stars",0],["shine",0,.5]];
     }
-    if(k.startsWith("mlpme01-")||me2)switch(c.rar){
+    if(k.startsWith("mlpme01-")||me2)switch(rar){
       case "SC": return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];      // gold frame + gold foil around the characters, light fine glitter
       case "SGR":return [["holo-screen","m"],["edge","m"],["finesheen",0,.8],["shine",0,.5]];         // silver holo outlines, shimmer in the card's own colours
       case "LSR":return [["gold","m"],["glitter-holo","m"],["shine","m"],["rainbow",0,.5]];           // gold holo glitter outlines, rainbow shimmer

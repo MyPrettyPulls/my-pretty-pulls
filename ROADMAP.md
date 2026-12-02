@@ -214,4 +214,6 @@
   ZR 001-007 (Childhood Memory): gold foil frame/lettering (-m) + fine sparkle over the card. ZR 008-014 (crystal ponies, no photo yet): gold lines (-m) + holo on the crystal ponies (-m2).
   SC: rose-gold frame (-m), rainbow holo over the picture (-m2). SGR: same finish as ME2 (gold frame/trim -m). LSR: same as ME2 (thin gold outlines).
   SSR: gold shifting holographic outline around the pony + signature (-m, long thin gold loops). UR, HR: same as ME1. SR: like Winx Club QR (foil in the card's own colours + holo glitter). R: same as ME1.
+- Rule (Kinsey): the same card in different collections gets the same shine everywhere. fxFor picks the MLP rarity from the picture's file name,
+  and MLP_SAME_PIC links 11 Fun Moments SR cards whose files are copies of Moon Edition 1/2 SR pictures. Re-check for copies when new sets are described.
 - Other MLP sets still use the old placeholder finishes until Kinsey describes them.
