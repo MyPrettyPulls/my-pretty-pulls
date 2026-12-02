@@ -1,5 +1,5 @@
 # My Little Pony Moon Edition 4 card-shine masks (Kinsey's photos, Dec 1 2026), plus the new Moon Edition 3 SR.
-#   SR (ME3 + ME4 comic cards): silver/gold dotted holo on the starburst, the title letters and stars (-m)
+#   SR ME3: silver dotted holo on the white starburst + gold title (-m); ME4: dotted holo on the whole panel except the pony (-m)
 #   ◇ZR (zrp): gold outlines over everything (-m)
 #   ZR:  gold lines (-m); the holo goes over the whole card
 #   SC:  gold foil details (-m); shattered holo over the whole card
@@ -7,7 +7,7 @@
 #   LSR: gold outline around the pony (-m), rainbow sparkle on the dark space background (-m2)
 #   SSR: gold foil outlines (-m), holo on the small outlined treats/stars/gems (-m2)
 #   R:   sparkly glitter on the outer frame around the ID card (-m)
-import numpy as np, glob, os
+import numpy as np, glob, os, cv2
 from PIL import Image, ImageFilter
 from scipy import ndimage
 OUT=os.path.join(os.path.dirname(__file__),'..','cards')
@@ -31,13 +31,38 @@ def big(m,n):
 def band(H,W,frac):
     b=np.zeros((H,W),bool); w=int(frac*min(H,W)); b[:w]=b[-w:]=True; b[:,:w]=b[:,-w:]=True; return b
 # SR comic cards: the halftone-dotted light areas (starburst, title letters, stars); flat white pony fills stay matte
-for k in keys('sr','03')+keys('sr','04'):
+for k in keys('sr','03'):
     a,h,s,v,l=load(k); f=a.shape[1]/733
     white=(l>.9)&(s<.08)
     white=big(ndimage.binary_opening(white,iterations=int(4*f)+1),6000*f*f)     # the big white starburst (thin white outlines drop out)
     title=gold(h,s,v)&(l>.5); title[int(.3*a.shape[0]):]=False                  # gold title letters at the top
     title=big(ndimage.binary_opening(title,iterations=1),40*f*f)
     save(k,white|title,'m',1.2)
+# ME4 SR (Kinsey's Applejack photo): dotted holo over the whole panel inside the wavy border - rays, stars, title -
+# but not the pony and not the solid outer border. The pony is cut out with OpenCV GrabCut.
+def sr4(k):
+    a,h,s,v,l=load(k); H,W=a.shape[:2]; f=W/733
+    c=np.median(np.concatenate([a[int(.01*H):int(.025*H),int(.3*W):int(.7*W)].reshape(-1,3),a[-int(.025*H):-int(.01*H),int(.3*W):int(.7*W)].reshape(-1,3)]),0)
+    near=np.abs(a-c).sum(2)<.18
+    lab,n=ndimage.label(near); edge=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    frame=ndimage.binary_closing(np.isin(lab,list(edge)),iterations=2)&band(H,W,.075)
+    panel=~ndimage.binary_dilation(frame,iterations=int(2*f)+1)
+    sc=.5; img=cv2.resize((a*255).astype('uint8')[...,::-1],None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)
+    hh,ww=img.shape[:2]; m=np.full((hh,ww),cv2.GC_PR_BGD,np.uint8)
+    m[int(.25*hh):int(.97*hh),int(.12*ww):int(.88*ww)]=cv2.GC_PR_FGD
+    w=int(5*f)|1; sd=np.sqrt(np.maximum(ndimage.uniform_filter(l*l,w)-ndimage.uniform_filter(l,w)**2,0))
+    dots=ndimage.uniform_filter((sd>.06).astype(float),int(21*f)|1)>.55          # dense halftone dots = background
+    white=big(ndimage.binary_opening((l>.92)&(s<.07),iterations=int(4*f)+1),5000*f*f)   # the white starburst
+    sure_bg=frame|white
+    fr=cv2.resize(sure_bg.astype('uint8'),(ww,hh),interpolation=cv2.INTER_NEAREST)>0; m[fr]=cv2.GC_BGD; m[:int(.18*hh)]=cv2.GC_BGD
+    bgd=np.zeros((1,65)); fgd=np.zeros((1,65))
+    cv2.grabCut(img,m,None,bgd,fgd,6,cv2.GC_INIT_WITH_MASK)
+    pony=(m==cv2.GC_FGD)|(m==cv2.GC_PR_FGD)
+    pony=cv2.resize(pony.astype('uint8'),(W,H),interpolation=cv2.INTER_NEAREST)>0
+    pony=big(ndimage.binary_fill_holes(ndimage.binary_opening(pony,iterations=int(3*f)+1)),8000*f*f)
+    return panel&~ndimage.binary_dilation(pony,iterations=int(2*f)+1)
+for k in keys('sr','04'):
+    save(k,sr4(k),'m',1.2)
 for k in keys('zrp'):
     a,h,s,v,l=load(k); f=min(a.shape[:2])/733
     g=gold(h,s,v)
