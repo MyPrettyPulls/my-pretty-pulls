@@ -3792,8 +3792,14 @@ async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!l
   const fr=Object.values(FRANCH).find(x=>x.path===path);
   if(fr){setView("collection"); setFranchise(fr.id); document.title=fr.title; return}
   if(path!=="/")history.replaceState(null,"","/");
-  setView("page"); document.title="My Pretty Pulls · Track your KAYOU cards"; await renderHome();
+  setView("page"); document.title="My Pretty Pulls · Track your KAYOU cards";
+  // Signed-in visitors: while their session loads, show a "welcome back" placeholder instead of the
+  // signed-out home page (which used to flash for a moment before switching to theirs)
+  if(!sessionChecked&&hasStoredSession()){setHomeBackground();$("#viewPage").innerHTML=`<div class="home"><div class="hhero"><div><div class="label">Welcome back</div><h1>Loading your binder…</h1></div></div></div>`;return}
+  await renderHome();
 }
+// Supabase keeps the sign-in in this browser's storage; if it's there, the visitor is probably signed in
+function hasStoredSession(){try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}}
 function go(path){if(location.pathname!==path)history.pushState(null,"",path);route();window.scrollTo(0,0)}
 window.addEventListener("popstate",route);
 if(new URLSearchParams(location.search).has("deleted")){history.replaceState(null,"","/");setTimeout(()=>toast("Your account was deleted. Thanks for collecting with us!"),600)}
