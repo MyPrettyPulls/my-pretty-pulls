@@ -12,6 +12,11 @@
 #   CR FM4 013-025 (graffiti): holo outlines                                              -> -m2
 #   ◇CR FM4 001-012 (gold): all the gold (-m), the black night background (-m2)
 #   ◇CR FM4 013-024 (ornate frame): gold line work (-m), outer border (-m2), name banner (-m3)
+# ---- Dec 3 2026, round 2 (Kinsey's photos) ----
+#   SSR FM4: everything but the pony (-m2): sparkly holo glitter on the striped background, pony stays matte
+#   UGR FM4: gold (-m), the pony (-m2, Maretropolis 001-009), the stadium/border around the pony and film strip (-m3, 010-017)
+#   UR FM4 011-026 (beach, Season Ticket): gold foil and gold lettering (-m)
+# The pony is cut out with OpenCV GrabCut, seeded with an oval in the middle of the card.
 import numpy as np, glob, os, cv2
 from PIL import Image, ImageFilter
 from scipy import ndimage
@@ -74,7 +79,7 @@ for k in keys('fme02-ugr-*'):
     grey=ndimage.binary_opening(grey,iterations=1); grey=ndimage.binary_closing(grey,iterations=int(2*f))
     lab,n=ndimage.label(grey); sz=ndimage.sum(grey,lab,range(1,n+1)); grey=np.isin(lab,1+np.where(sz>800*f*f)[0])
     save(k,grey,'m2',blur=1.2)
-for k in keys('fme03-ugr-*')+keys('fme04-ugr-*'):
+for k in keys('fme03-ugr-*'):
     a,h,s,v,l=load(k); f=a.shape[1]/733
     save(k,goldlines(h,s,v,f),blur=.8); save(k,lines(l,f),'m2',blur=.8)
 for k in keys('fme04-cr-*'):
@@ -97,4 +102,25 @@ for k in keys('fme04-crp-*'):
         save(k,ring(H,W,int(.04*W)),'m2',blur=1.5)
         b=np.zeros((H,W),bool); b[int(.745*H):int(.805*H),int(.26*W):int(.74*W)]=True
         save(k,b&(l>.45),'m3',blur=1.5)
+def pony(a,cx=.5,cy=.45,rx=.28,ry=.3,band=.12):
+    img=cv2.resize((a*255).astype('uint8')[...,::-1],None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)
+    hh,ww=img.shape[:2]; m=np.full((hh,ww),cv2.GC_PR_BGD,np.uint8); yy,xx=np.mgrid[0:hh,0:ww]
+    m[((xx-cx*ww)/(rx*ww))**2+((yy-cy*hh)/(ry*hh))**2<1]=cv2.GC_PR_FGD
+    m[((xx-cx*ww)/(rx*.35*ww))**2+((yy-cy*hh)/(ry*.35*hh))**2<1]=cv2.GC_FGD
+    b=int(band*ww); m[:b]=m[-b:]=cv2.GC_BGD; m[:,:b]=m[:,-b:]=cv2.GC_BGD
+    bg=np.zeros((1,65)); fg=np.zeros((1,65)); cv2.grabCut(img,m,None,bg,fg,6,cv2.GC_INIT_WITH_MASK)
+    p=biggest((m==cv2.GC_FGD)|(m==cv2.GC_PR_FGD)); p=ndimage.binary_fill_holes(p)
+    return cv2.resize(p.astype('uint8'),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_NEAREST)>0
+for k in keys('fme04-ssr-*'):
+    a,h,s,v,l=load(k); f=a.shape[1]/733
+    save(k,~ndimage.binary_dilation(pony(a),iterations=int(2*f)),'m2',blur=1.2)
+for k in keys('fme04-ugr-*'):
+    a,h,s,v,l=load(k); f=a.shape[1]/733; p=pony(a)
+    save(k,goldlines(h,s,v,f),blur=.8)
+    if num(k)<=9: save(k,p,'m2',blur=1)
+    else: save(k,~ndimage.binary_dilation(p,iterations=int(2*f))&(l>.24),'m3',blur=1.2)
+for k in keys('fme04-ur-*'):
+    if num(k)<=10: continue
+    a,h,s,v,l=load(k); f=a.shape[1]/733
+    save(k,goldlines(h,s,v,f),blur=.8)
 print('ok')

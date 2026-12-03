@@ -1804,13 +1804,18 @@ function fxFor(c){
                     :[["gold","m"],["holo-strong","m",.6],["shine","m"],["gold","m2"],["shine","m2"],["glitter-fine","m3"],["glitter-holo","m3",.5]]; // gold-to-holo line work, gold border, glitter banner
       case "SSR":
         if(fm===3)return [["finesheen",0],["glitter-fine",0,.6],["shine",0,.5]];                    // fine shimmer all over
+        if(fm===4)return [["shatter","m2",.5],["glitter-holo","m2",.7],["glitter-bright","m2",.4],["shine",0,.4]]; // sparkly holo glitter on the striped background, matte pony (Kinsey's photo)
         return [["shatter",0,.6],["glitter-holo",0,.5],["shine",0,.5]];                              // shattered holo with holo sparkle spots
       case "UGR":
         if(fm===2)return [["shatter","m2",.7],["glitter-holo","m2",.6],["holo","m2",.5],["gold","m"],["shine","m"],["shine",0,.4]]; // sparkly holo collage paper, gold outlines
         if(fm===3)return [["finesheen",0],["glitter-fine",0,.5],["holo","m2",.6],["gold","m"],["holo-strong","m",.6],["shine","m"],["shine",0,.4]]; // fine shimmer, holo outlines, holo-shifting name
-        return [["glitter-holo",0,.6],["glitter-strong",0,.4],["holo-strong",0,.35],["gold","m"],["shine","m"]];               // heavy holo glitter (stadium)
+        return n<=9?[["gold","m"],["holo","m",.5],["shine","m"],["glitter-holo","m2",.45],["glitter-holo",0,.2],["shine",0,.3]] // Maretropolis: gold outlines, light glitter on the pony's suit
+                   :[["glitter-holo","m3",.8],["glitter-strong","m3",.5],["holo-strong","m3",.4],["gold","m"],["holo","m",.5],["shine","m"],["shine",0,.3]]; // stadium: heavy holo glitter around the pony, pony and film strip matte
       case "UR":
-        if(fm===4&&n<=10)return [["rainbow",0,.6],["holo-strong",0,.4],["glitter-holo",0,.4],["shine",0,.5]];                  // rainbow holo all over, fine sparkle
+        if(fm!==4)break;
+        if(n<=10)return [["rainbow",0,.6],["holo-strong",0,.4],["glitter-holo",0,.4],["shine",0,.5]];                         // pastel: rainbow holo all over, fine sparkle
+        if(n<=13||n>=24)return [["glitter-fine",0,.8],["finesheen",0,.7],["holo",0,.3],["gold","m"],["holo","m",.5],["shine","m"]]; // beach: fine sparkle all over, holo gold outlines
+        return [["gold","m"],["holo-strong","m",.7],["shine","m"],["holo",0,.35],["finesheen",0,.5]];                              // Season Ticket: holo lettering, light holo over the ticket
       }}
     if(me2)switch(rar){                                                                             // Moon Edition 2 (masks: tools/mlp-me2-masks.py)
       case "ZRP":return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];  // like Moon Edition 1 Secret Rare
