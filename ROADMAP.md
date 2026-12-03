@@ -227,3 +227,9 @@
 - Pictures (products/winx-album*.webp) are screenshots of KAYOU's product images (the image server is blocked from the workspace), dark background cut out.
 - Specs from Kinsey's KAYOU screenshots: 10 pages, 9 pockets per side (180 cards), PP + non-woven fabric. Size/box details still unknown. The "more on the way" note (Acrylic Card Frame, Mini Card Album) now shows under the merch tiles too.
 - Not live: the Dec 4 go-live publishes the release-dec4 branch (card shine + post) only.
+
+## Profile collection: by collection and series (Dec 3 2026, preview only)
+- Kinsey: on someone's public profile every card was mixed together, so you couldn't see what they're missing or could trade.
+- Now: a tab per collection they've started (no mixed "All cards"), a series menu (All series / each series with have/total / Merchandise),
+  and Has / Missing / Extras to trade. Cards in set order, grouped by series, 12 per series with "Show all". Extras show a +N badge.
+- Favorite-character tabs kept (every card with that character, rarest first).

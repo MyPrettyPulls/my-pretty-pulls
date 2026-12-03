@@ -423,6 +423,15 @@ a.brand{color:var(--fg);text-decoration:none}
 .pcard .ph{background:var(--sunk);display:grid;place-items:center;font-size:.65rem;color:var(--muted);padding:4px}
 .pcard .cn{font-family:var(--font-mono);font-size:.6rem;color:var(--muted)}
 .pcard.miss img,.pcard.miss .ph{filter:grayscale(1);opacity:.35}
+.pcard .xtra{position:absolute;top:5px;right:5px;background:var(--accent);color:#fff;border-radius:999px;font-size:.66rem;font-weight:800;padding:1px 6px;box-shadow:var(--shadow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.pctrl select{max-width:100%}
+.pser{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.pser-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px}
+.pser-h .code{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.pser-h h3{margin:0;font-size:1rem}
+.pser-h .ct{margin-left:auto;font-size:.8rem;color:var(--muted)}
 .pcard .misslbl{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:.62rem;font-weight:800;padding:1px 7px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .gametabs{display:flex;justify-content:center}
 .trcard{max-width:620px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch;box-shadow:var(--shadow);text-align:left}
@@ -2790,29 +2799,53 @@ const favList=p=>{const m=favMap(p);return Object.keys(FRANCH).filter(k=>m[k]).m
 function miniCard(c){return `<div class="card"><div class="face${imgKey(c)?" has-img":""}${LAND.has(imgKey(c))?" land":""}" title="${esc(label(c))} · ${c.num}">${artHTML(c)}</div></div>`}
 
 
-let profTab="all", profOpen=false;
-function pcardHTML(c,miss){const k=imgKey(c);return `<button class="pcard${miss?" miss":""}" data-open="${c.uid}" aria-label="${esc(label(c))} ${c.num}${miss?", missing":""}">${k?`<img src="cards/${k}-s.webp" alt="" loading="lazy">`:`<span class="ph">${esc(label(c))}</span>`}${miss?`<span class="misslbl">Missing</span>`:""}<span class="cn">${shortNum(c)}</span></button>`}
+let profTab="all", profOpen=false, profEd="all", profShow="have", profMore=new Set();
+function pcardHTML(c,miss,extra){const k=c.kind==="merch"?null:imgKey(c), src=k?`cards/${k}-s.webp`:c.kind==="merch"&&c.img?`products/${c.img}.webp`:"";
+  return `<button class="pcard${miss?" miss":""}" data-open="${c.uid}" aria-label="${esc(label(c))} ${c.num}${miss?", missing":""}${extra?`, ${extra} extra`:""}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span class="ph">${esc(label(c))}</span>`}${miss?`<span class="misslbl">Missing</span>`:""}${extra?`<span class="xtra">+${extra}</span>`:""}<span class="cn">${c.kind==="merch"?esc(c.name):shortNum(c)}</span></button>`}
 function profCollectionHTML(v){
-  const p=v.prof, own=v.own, who=own?"You":esc(p.display_name||p.username);
+  // Someone's cards, by collection: pick a collection tab, then a series, then Has / Missing / Extras (for working out trades)
+  const p=v.prof, own=v.own, cnt=u=>v.counts[u]||0;
   const byRar=(a,b)=>RORDER.indexOf(a.rar)-RORDER.indexOf(b.rar)||(+a.n)-(+b.n)||a.uid.localeCompare(b.uid);
-  const owned=ALLCARDS.filter(c=>(v.counts[c.uid]||0)>0).sort(byRar);
   const favs=favList(p);
+  const frs=Object.values(FRANCH).filter(f=>f.cards.some(c=>cnt(c.uid)>0)||merchOf(f.id).some(m=>cnt(m.uid)>0));
   if(profTab==="fav")profTab=favs.length?"fav:"+favs[0][1]:"all";
   if(profTab.startsWith("fav:")&&!favs.some(([,n])=>"fav:"+n===profTab))profTab="all";
+  if(profTab==="all"||(profTab.startsWith("fr:")&&!frs.some(f=>"fr:"+f.id===profTab)))profTab=frs.length?"fr:"+frs[0].id:"all";
   const favName=profTab.startsWith("fav:")?profTab.slice(4):null;
-  const frs=Object.values(FRANCH).filter(f=>owned.some(c=>c.fr===f.id));
-  if(profTab.startsWith("fr:")&&!frs.some(f=>"fr:"+f.id===profTab))profTab="all";
-  const tabs=`<div class="tabs" role="tablist"><button role="tab" data-ptab="all" aria-selected="${profTab==="all"}">All cards · ${owned.length}</button>${frs.length>1?frs.map(f=>`<button role="tab" data-ptab="fr:${f.id}" aria-selected="${profTab==="fr:"+f.id}">${esc(f.name)} · ${owned.filter(c=>c.fr===f.id).length}</button>`).join(""):""}${favs.map(([f,n])=>`<button role="tab" data-ptab="fav:${esc(n)}" aria-selected="${profTab==="fav:"+n}">${esc(n)} · ${owned.filter(c=>c.fr===f&&c.appears.includes(n)).length}</button>`).join("")}</div>`;
-  const list=favName?owned.filter(c=>c.appears.includes(favName)):profTab.startsWith("fr:")?owned.filter(c=>"fr:"+c.fr===profTab):owned;
-  const PREVIEW=12, shown=profOpen?list:list.slice(0,PREVIEW);
-  let grid;
-  if(!list.length)grid=favName?`<p class="hint">${own?"You don't":"They don't"} have any ${esc(favName)} cards yet.</p>`:`<p class="hint">${own?"You haven't added any cards yet.":"No cards added yet."}</p>`;
-  else grid=`<p class="hint" style="margin:0">Rarest first.</p><div class="pcards">${shown.map(c=>pcardHTML(c,false)).join("")}</div>${list.length>PREVIEW?`<div style="display:flex;justify-content:center"><button class="ghost" data-popen>${profOpen?"Hide full collection":`Show full collection (${list.length})`}</button></div>`:""}`;
-  return `<section class="panel" id="profCards"><div class="panel-h" style="flex-wrap:wrap;gap:10px"><h2>${own?"Your":esc(p.display_name||p.username)+"'s"} collection</h2>${tabs}</div>${grid}</section>`;
+  const haveIn=f=>f.cards.filter(c=>cnt(c.uid)>0).length+merchOf(f.id).filter(m=>cnt(m.uid)>0).length;
+  const tabs=`<div class="tabs" role="tablist">${frs.map(f=>`<button role="tab" data-ptab="fr:${f.id}" aria-selected="${profTab==="fr:"+f.id}">${esc(f.name)} · ${haveIn(f)}</button>`).join("")}${favs.map(([f,n])=>`<button role="tab" data-ptab="fav:${esc(n)}" aria-selected="${profTab==="fav:"+n}">${esc(n)} · ${FRANCH[f].cards.filter(c=>cnt(c.uid)>0&&c.appears.includes(n)).length}</button>`).join("")}</div>`;
+  const head=`<div class="panel-h" style="flex-wrap:wrap;gap:10px"><h2>${own?"Your":esc(p.display_name||p.username)+"'s"} collection</h2>${tabs}</div>`;
+  if(!frs.length)return `<section class="panel" id="profCards">${head}<p class="hint">${own?"You haven't added any cards yet.":"No cards added yet."}</p></section>`;
+  if(favName){ // a favorite character: every card they're on, rarest first
+    const list=ALLCARDS.filter(c=>cnt(c.uid)>0&&c.appears.includes(favName)).sort(byRar);
+    return `<section class="panel" id="profCards">${head}${list.length?`<p class="hint" style="margin:0 0 8px">Every ${esc(favName)} card, rarest first.</p><div class="pcards">${list.map(c=>pcardHTML(c,false,cnt(c.uid)-1)).join("")}</div>`:`<p class="hint">${own?"You don't":"They don't"} have any ${esc(favName)} cards yet.</p>`}</section>`;
+  }
+  const F2=FRANCH[profTab.slice(3)], merch=merchOf(F2.id);
+  const eds=F2.editions.filter(e=>F2.cards.some(c=>c.editions.includes(e.id)));
+  const groups=[...eds.map(e=>({id:e.id,code:e.code,name:e.name,items:F2.cards.filter(c=>c.editions.includes(e.id))})),...(merch.length?[{id:"merch",code:"MERCH",name:"Merchandise",items:merch}]:[])];
+  if(profEd!=="all"&&!groups.some(g=>g.id===profEd))profEd="all";
+  const pick=it=>profShow==="missing"?cnt(it.uid)===0:profShow==="extras"?cnt(it.uid)>1:cnt(it.uid)>0;
+  const tally=k=>{const all=F2.cards.concat(merch);return k==="missing"?all.filter(it=>cnt(it.uid)===0).length:k==="extras"?all.reduce((a,it)=>a+Math.max(0,cnt(it.uid)-1),0):all.filter(it=>cnt(it.uid)>0).length};
+  const ctrl=`<div class="pctrl">
+    <label class="sr-only" for="pEd">Series</label>
+    <select id="pEd" data-ped><option value="all">All series</option>${groups.map(g=>`<option value="${g.id}"${profEd===g.id?" selected":""}>${esc(g.code)} · ${esc(g.name)} (${g.items.filter(it=>cnt(it.uid)>0).length}/${g.items.length})</option>`).join("")}</select>
+    <div class="seg" role="group" aria-label="Show">${[["have",own?"I have":"Has"],["missing","Missing"],["extras","Extras to trade"]].map(([k,t])=>`<button data-pshow="${k}" aria-pressed="${profShow===k}">${t} · ${tally(k)}</button>`).join("")}</div>
+  </div>`;
+  const shown=groups.filter(g=>profEd==="all"||g.id===profEd).map(g=>({...g,list:g.items.filter(pick)})).filter(g=>g.list.length);
+  const PREVIEW=12;
+  const body=!shown.length?`<p class="hint">${profShow==="missing"?(own?"You have every card here!":"They have every card here!"):profShow==="extras"?"No extra copies here yet.":"Nothing collected here yet."}</p>`
+    :shown.map(g=>{const all=profEd!=="all"||profMore.has(g.id), list=all?g.list:g.list.slice(0,PREVIEW);
+      return `<div class="pser"><div class="pser-h"><span class="code">${esc(g.code)}</span><h3>${esc(g.name)}</h3><span class="ct">${g.items.filter(it=>cnt(it.uid)>0).length}/${g.items.length} collected${profShow==="have"?"":` · ${g.list.length} ${profShow==="missing"?"missing":"with extras"}`}</span></div>
+        <div class="pcards">${list.map(it=>pcardHTML(it,profShow==="missing",profShow==="missing"?0:cnt(it.uid)-1)).join("")}</div>
+        ${g.list.length>PREVIEW&&profEd==="all"?`<div style="display:flex;justify-content:center"><button class="ghost" data-pmore="${g.id}">${all?"Show less":`Show all ${g.list.length}`}</button></div>`:""}</div>`}).join("");
+  return `<section class="panel" id="profCards">${head}${ctrl}${body}</section>`;
 }
+document.addEventListener("change",e=>{const s2=e.target.closest("[data-ped]");if(s2){profEd=s2.value;profMore.clear();const y=window.scrollY;renderProfile();window.scrollTo(0,y);$("#pEd")?.focus()}});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-popen]")){profOpen=!profOpen;renderProfile();if(!profOpen)$("#profCards")?.scrollIntoView({block:"start"});return}
-  const t=e.target.closest("[data-ptab]"); if(t){profTab=t.dataset.ptab;const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const t=e.target.closest("[data-ptab]"); if(t){if(profTab!==t.dataset.ptab){profEd="all";profMore.clear()}profTab=t.dataset.ptab;const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const sh=e.target.closest("[data-pshow]"); if(sh){profShow=sh.dataset.pshow;profMore.clear();const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const pm=e.target.closest("[data-pmore]"); if(pm){const id=pm.dataset.pmore;profMore.has(id)?profMore.delete(id):profMore.add(id);const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
   const fj=e.target.closest("[data-favjump]"); if(fj){profTab="fav:"+fj.dataset.favjump;renderProfile();$("#profCards")?.scrollIntoView({behavior:"smooth",block:"start"});return}
 });
 
@@ -3793,7 +3826,7 @@ function setView(which){
   $("#viewCollection").hidden=which!=="collection"; $("#viewProfile").hidden=which!=="profile"; $("#viewPlay").hidden=which!=="play"; $("#viewBoard").hidden=which!=="board"; $("#viewPage").hidden=which!=="page";
   renderAcct();
 }
-async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!location.pathname.startsWith("/u/")&&location.pathname!=="/profile")profTab="all"; trStop();
+async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!location.pathname.startsWith("/u/")&&location.pathname!=="/profile"){profTab="all";profEd="all";profShow="have";profMore.clear()} trStop();
   const path=location.pathname.replace(/\/+$/,"")||"/";
   const m=path.match(/^\/u\/([A-Za-z0-9_]{3,20})$/);
   if(m){
