@@ -423,6 +423,15 @@ a.brand{color:var(--fg);text-decoration:none}
 .pcard .ph{background:var(--sunk);display:grid;place-items:center;font-size:.65rem;color:var(--muted);padding:4px}
 .pcard .cn{font-family:var(--font-mono);font-size:.6rem;color:var(--muted)}
 .pcard.miss img,.pcard.miss .ph{filter:grayscale(1);opacity:.35}
+.pcard .xtra{position:absolute;top:5px;right:5px;background:var(--accent);color:#fff;border-radius:999px;font-size:.66rem;font-weight:800;padding:1px 6px;box-shadow:var(--shadow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.pctrl select{max-width:100%}
+.pser{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.pser-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px}
+.pser-h .code{font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.pser-h h3{margin:0;font-size:1rem}
+.pser-h .ct{margin-left:auto;font-size:.8rem;color:var(--muted)}
 .pcard .misslbl{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:.62rem;font-weight:800;padding:1px 7px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .gametabs{display:flex;justify-content:center}
 .trcard{max-width:620px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;align-items:stretch;box-shadow:var(--shadow);text-align:left}
@@ -857,12 +866,16 @@ input[type=search]{border:1px solid var(--line);background:var(--surface);color:
 .fx-tint{background:linear-gradient(115deg,var(--c) 30%,#fff 47%,var(--c) 62%) var(--mx) 50%/300% 300%;mix-blend-mode:multiply;--fxo:.9;--fxi:.7}
 .fx-holo-strong{background:repeating-linear-gradient(110deg,#ff2f86 0%,#ff9a2f 7%,#ffe94a 14%,#3dff9a 21%,#2fc4ff 28%,#7a5cff 35%,#ff2f86 42%) var(--mx) var(--my)/360% 360%,radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .55),transparent 40%);mix-blend-mode:overlay;--fxo:.75;--fxi:.3}
 .fx-disco{background:radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .7),rgb(255 255 255 / .1) 38%,transparent 60%),url(fx/disco.webp) calc(var(--mx) * .25) calc(var(--my) * .25)/96px 96px;mix-blend-mode:normal;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:1;--fxi:1}
+.fx-disco-soft{background:radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .9),rgb(255 255 255 / .25) 40%,rgb(255 255 255 / .05) 70%),url(fx/disco.webp) calc(var(--mx) * .25) calc(var(--my) * .25)/80px 80px;background-blend-mode:multiply;mix-blend-mode:overlay;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:.95;--fxi:.6}
 /* clear acetate window: faint glass tint, a soft edge, and reflections gliding across */
 .fx-glass{background:linear-gradient(105deg,transparent 38%,rgb(255 255 255 / .75) 46%,rgb(255 255 255 / .15) 50%,transparent 56%) var(--mx) 50%/300% 300% no-repeat,linear-gradient(105deg,transparent 58%,rgb(255 255 255 / .4) 61%,transparent 64%) calc(var(--mx) * .7) 50%/300% 300% no-repeat,linear-gradient(160deg,rgb(214 232 245 / .55),rgb(240 246 252 / .35) 45%,rgb(205 222 238 / .5));mix-blend-mode:normal;--fxo:1;--fxi:1}
 .fx-glitter-strong{background-image:radial-gradient(circle at var(--mx) var(--my),#fff,#d0d0d0 45%,#8a8a8a 90%),url(fx/glitter-gray.webp),url(fx/glitter-gray.webp);background-size:auto,140px 140px,95px 95px;background-position:0 0,calc(var(--mx) * .2) calc(var(--my) * .2),calc(var(--mx) * -.15 + 40px) calc(var(--my) * -.15 + 20px);background-blend-mode:multiply;mix-blend-mode:color-dodge;animation:twinkle 1.4s ease-in-out infinite alternate;--fxo:1;--fxi:.75}
 /* KPop finishes: silver foil and holo that show on white, a shine for black edges, and holographic glitter */
 .fx-silverfoil{background:repeating-linear-gradient(100deg,#aab0bc 0%,#ffffff 7%,#8f96a3 14%,#eef1f6 21%,#aab0bc 28%) var(--mx) var(--my)/300% 300%;mix-blend-mode:multiply;--fxo:.85;--fxi:.45}
 .fx-iris{background:repeating-linear-gradient(110deg,#ffc2dc 0%,#ffe2b0 7%,#fff7b5 14%,#c4f7d6 21%,#bfe6ff 28%,#d8ccff 35%,#ffc2dc 42%) var(--mx) var(--my)/360% 360%;mix-blend-mode:multiply;--fxo:.8;--fxi:.35}
+.fx-holo-screen{background:repeating-linear-gradient(110deg,#ffd1e6 0%,#fff0c2 7%,#ffffff 12%,#c9f7e0 19%,#c6e8ff 26%,#e2d6ff 33%,#ffd1e6 40%) var(--mx) var(--my)/360% 360%;mix-blend-mode:screen;--fxo:.85;--fxi:.45}
+.fx-holo-stars{background-image:url(fx/star-shapes.webp),repeating-linear-gradient(110deg,#ff5f9e 0%,#ffb35c 7%,#fff27a 14%,#7dffb0 21%,#6fd7ff 28%,#9a8cff 35%,#ff5f9e 42%);background-size:300px 300px,420% 420%;background-position:calc(var(--mx) * .08) calc(var(--my) * .08),var(--mx) var(--my);background-blend-mode:multiply;mix-blend-mode:color-dodge;--fxo:.6;--fxi:.3}
+.fx-holo-bursts{background-image:url(fx/starbursts.webp),repeating-linear-gradient(110deg,#ff5f9e 0%,#ffb35c 7%,#fff27a 14%,#7dffb0 21%,#6fd7ff 28%,#9a8cff 35%,#ff5f9e 42%);background-size:260px 260px,420% 420%;background-position:calc(var(--mx) * .1) calc(var(--my) * .1),var(--mx) var(--my);background-blend-mode:multiply;mix-blend-mode:color-dodge;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:.7;--fxi:.35}
 .fx-edge{background:linear-gradient(115deg,transparent 35%,rgb(255 255 255 / .55) 48%,rgb(200 220 255 / .2) 55%,transparent 66%) var(--mx) 50%/300% 300% no-repeat;mix-blend-mode:screen;--fxo:.9;--fxi:.25}
 .fx-glitter-holo{background-image:url(fx/glitter-gray.webp),repeating-linear-gradient(110deg,#ff5f9e 0%,#ffb35c 7%,#fff27a 14%,#7dffb0 21%,#6fd7ff 28%,#9a8cff 35%,#ff5f9e 42%);background-size:60px 60px,400% 400%;background-position:calc(var(--mx) * .2) calc(var(--my) * .2),var(--mx) var(--my);background-blend-mode:multiply;mix-blend-mode:color-dodge;animation:twinkle 1.6s ease-in-out infinite alternate;--fxo:.9;--fxi:.4}
 .fx-foil-bright{background:repeating-linear-gradient(105deg,#3a3a3a 0%,#ffffff 6%,#7a7a7a 12%,#f0f0f0 18%,#3a3a3a 24%) var(--mx) var(--my)/280% 280%,radial-gradient(circle at var(--mx) var(--my),#fff,transparent 45%);mix-blend-mode:color-dodge;--fxo:.75;--fxi:.35}
@@ -1733,6 +1746,8 @@ const REGION=new Set(["wfd01-ar-001-magic", "wfd01-ar-002-magic", "wfd01-ar-003-
 ["kpdh01-r-001", "kpdh01-r-002", "kpdh01-r-003", "kpdh01-r-004", "kpdh01-r-005", "kpdh01-r-006", "kpdh01-r-007", "kpdh01-r-008", "kpdh01-r-009", "kpdh01-r-010", "kpdh01-r-011", "kpdh01-r-012", "kpdh01-r-013", "kpdh01-r-014", "kpdh01-r-015", "kpdh01-r-016", "kpdh01-r-017", "kpdh01-r-018", "kpdh01-r-019", "kpdh01-r-020", "kpdh01-r-021", "kpdh01-r-022", "kpdh01-r-023", "kpdh01-r-024"].forEach(k=>REGION.add(k));
 const TINT={"wfd01-ur-001": "#f2883c", "wfd01-ur-002": "#f2e33c", "wfd01-ur-003": "#f23c88", "wfd01-ur-004": "#f2883c", "wfd01-ur-005": "#e3f23c", "wfd01-ur-006": "#f23ca6"};
 // Each entry: [finish, only in the card's highlighted areas?]
+// Fun Moments cards that reprint a Moon Edition picture (saved as their own file) get that card's shine
+const MLP_SAME_PIC={"fme01-sr-010":"mlpme01-sr-015","fme02-sr-010":"mlpme02-sr-015","fme02-sr-003":"mlpme02-sr-003","fme02-sr-008":"mlpme02-sr-013","fme02-sr-002":"mlpme02-sr-002","fme02-sr-001":"mlpme02-sr-001","fme02-sr-007":"mlpme02-sr-007","fme01-sr-013":"mlpme01-sr-018","fme01-sr-002":"mlpme01-sr-002","fme01-sr-009":"mlpme01-sr-014","fme01-sr-011":"mlpme01-sr-016"};
 function fxFor(c){
   if(c.fr==="kpdh"){const k=imgKey(c); if(K_ANIM.has(k))return [];
     // Series 1 finishes, Classic and Energy Edition (Kinsey's descriptions). Masks: -m, -m2, -m3 picture files per card.
@@ -1767,6 +1782,53 @@ function fxFor(c){
       // TR: plain shine, same as Series 1. HR: not described yet
     }
     return [["shine",0,["R","SR"].includes(c.rar)?.6:1]]}
+  // My Little Pony, Moon Edition 1 (Kinsey's descriptions). Masks (-m) by tools/mlp-me1-masks.py
+  if(c.fr==="mlp"){const k0=imgKey(c)||"", k=MLP_SAME_PIC[k0]||k0;
+    // the shine follows the picture: a card reused in another collection (Fun Moments, Rainbow...) gets the same finish everywhere
+    const seg=(k.match(/^mlpme0\d-([a-z]+)-/)||[])[1], rar=seg?({sr:"SPR"}[seg]||seg.toUpperCase()):c.rar;
+    const me2=k.startsWith("mlpme02-");
+    if(me2)switch(rar){                                                                             // Moon Edition 2 (masks: tools/mlp-me2-masks.py)
+      case "ZRP":return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];  // like Moon Edition 1 Secret Rare
+      case "ZR": return [["gold","m"],["shine","m"],["glitter-holo","m2",.55],["holo","m2",.5],["glitter-dark","m3"],["stars","m3",.6]]; // gold PONIES panels, holo sparkle scene, sparkly black panels
+      case "SC": return [["holo","m",.45],["stars","m",.25],["holo-screen","m2",.5],["shine","m2",.6]];  // shattered-crystal holo background and mane, holo outlines
+      case "SGR":return [["glitter-gold","m"],["gold","m"],["shine","m"],["glitter-holo",0,.6],["finesheen",0,.6]]; // gold glitter bands and frame, holo sparkle all over
+      case "LSR":return [["gold","m"],["shine","m"],["finesheen",0,.8]];                             // gold foil outlines, fine shimmer in the card's colours
+    }
+    if(k.startsWith("mlpme03-"))switch(rar){
+      case "ZRP":return [["gold","m",.7],["shine","m",.6],["finesheen",0,.35]];
+      case "ZR": return +k.slice(-3)<=7?[["gold","m"],["shine","m"],["glitter-holo",0,.3],["finesheen",0,.4]]
+                                     :[["gold","m"],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.4]];
+      case "SC": return [["gold","m",.8],["shine","m"],["holo-strong","m2",.55],["shine","m2",.5]];
+      case "SGR":return [["glitter-gold","m"],["gold","m"],["shine","m"],["glitter-holo",0,.6],["finesheen",0,.6]];
+      case "LSR":return [["gold","m"],["shine","m"],["finesheen",0,.8]];
+      case "SSR":return [["gold","m",.8],["holo-strong","m",.9],["shine","m"]];
+      case "UR": return [["finesheen",0],["shine",0,.5]];
+      case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];
+      case "SPR":return [["pixel","m"],["holo","m",.7],["shine","m",.6]];      // silver dotted holo on the starburst and title (Kinsey's photo)
+      case "R":  return [["holo-stars",0],["shine",0,.5]];
+    }
+    if(k.startsWith("mlpme04-"))switch(rar){                                                          // Moon Edition 4 (masks: tools/mlp-me4-masks.py)
+      case "ZRP":return [["gold","m"],["shine","m"],["glitter-gold","m",.5]];                          // gold outlines over everything
+      case "ZR": return [["holo-strong",0,.5],["glitter-holo",0,.5],["gold","m"],["shine","m"]];      // rainbow holo + sparkle, gold lines
+      case "SC": return [["shatter",0,.5],["holo-screen",0,.4],["gold","m"],["shine","m"]];            // shattered-glass holo, gold foil details
+      case "SGR":return [["gold","m"],["glitter-gold","m",.6],["shine","m"],["silver","m2",.6],["glitter-holo","m2",.5]]; // heavy gold foil, silver sparkle on the pale background
+      case "LSR":return [["gold","m"],["holo-strong","m",.5],["shine","m"],["holo","m2",.6],["glitter-holo","m2",.7],["glitter-holo",0,.25]]; // gold outline, rainbow sparkle space
+      case "UR": return [["finesheen",0],["shine",0,.5]];
+      case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];
+      case "SSR":return [["glitter-strong",0,.55],["glitter-holo",0,.8],["holo-screen",0,.55],["glitter-dark",0,.45],["gold","m"],["glitter-gold","m",.7],["shine","m"],["holo-strong","m2",.6]]; // heavy glitter all over (Kinsey's photo), gold foil outlines, holo treats/gems
+      case "SPR":return [["pixel","m"],["pixel","m",.7],["disco-soft","m"],["glitter-holo","m",.6],["holo","m",.6],["shine",0,.4]];                                               // disco-ball mirror tiles (Kinsey)
+      case "R":  return [["glitter-holo","m"],["finesheen","m"],["shine","m",.5]];                     // sparkly frame around the ID card
+    }
+    if(k.startsWith("mlpme01-")||me2)switch(rar){
+      case "SC": return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];      // gold frame + gold foil around the characters, light fine glitter
+      case "SGR":return [["holo-screen","m"],["edge","m"],["finesheen",0,.8],["shine",0,.5]];         // silver holo outlines, shimmer in the card's own colours
+      case "LSR":return [["gold","m"],["glitter-holo","m"],["shine","m"],["rainbow",0,.5]];           // gold holo glitter outlines, rainbow shimmer
+      case "R":  return [["holo-stars",0],["shine",0,.5]];                                            // holographic star shapes over the whole card
+      case "SPR":return [["holo-bursts",0],["shine",0,.5]];                                            // (prints "SR") holographic starbursts over the card
+      case "HR": return [["holo-strong",0,.5],["stars",0,.5],["shine",0,.5]];                         // same as Winx Club Holo Rare
+      case "SSR":return [["holo-strong","m"],["silver","m"],["shine","m"],["finesheen","m2"],["holo","m2",.8]]; // holo line work, fine holo shimmer inside the dark border
+      case "UR": return [["finesheen",0],["shine",0,.5]];                                             // fine shimmer in the card's own colours (eyes included)
+    }}
   const k=imgKey(c)||"", daily=c.editions.includes("daily"), magic=c.editions.includes("magic");
   if(c.num.startsWith("WFD02-PR")||c.num==="WFD01-PRX-001")return [["finesheen",0],["sheen",0]];
   if(c.num==="WFD01-PR-004")return [["foil-cc",1],["shine",1]];
@@ -2180,11 +2242,11 @@ document.addEventListener("click",async e=>{
 // Each franchise lists its KAYOU products. Card products link to their cards; merchandise has styles you can track.
 // Real product photos: put a file at products/<id>.webp and add the id to PROD_IMGS. Until then a drawn picture shows.
 const PROD_IMGS=new Set(["mlp-promos","moon-1","moon-2","moon-3","moon-4","rainbow-1","rainbow-2","fun-1","fun-2","fun-3","fun-4","star-1","tcg-starter","tcg-boosters","mlp-stand-adventure","mlp-stand-fantasy","mlp-gel-pen","mlp-magic-badge","daily-1","magic-1","winx-mini-1","classic-1","energy-1","mini-1","classic-2","energy-2",
- "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder"]);
+ "costco","acrylic-holder","photo-frame","wear-mini","embroidered-holder","laser-ticket","lenticular-album","mini-album","plush-album","plush-holder","winx-album"]);
 // Pictures of individual merch styles: products/<product id>-<style number>.webp
 const STYLE_IMGS=new Set([...["acrylic-holder","wear-mini","embroidered-holder","plush-holder"].flatMap(p=>[1,2,3,4,5,6,7].map(n=>`${p}-${n}`)),
  ...[["mlp-stand-adventure",19],["mlp-stand-fantasy",18],["mlp-gel-pen",13],["mlp-magic-badge",6]].flatMap(([p,n])=>[...Array(n)].map((_,i)=>`${p}-${i+1}`)),
- "photo-frame-1","photo-frame-2","photo-frame-3",...[...Array(20)].map((_,i)=>`laser-ticket-${i+1}`),"mini-album-1","mini-album-2","lenticular-album-1","plush-album-1","costco-1","costco-2"]);
+ "photo-frame-1","photo-frame-2","photo-frame-3",...[...Array(20)].map((_,i)=>`laser-ticket-${i+1}`),"mini-album-1","mini-album-2","lenticular-album-1","plush-album-1","costco-1","costco-2","winx-album-1"]);
 const KAYOU_SERIES="https://www.kayouofficial.com/en-US/series/";
 const KAYOU_STORE="https://shop.kayouofficial.com/";
 const styles=(n,secret=1,word="Style")=>[...Array(n)].map((_,i)=>`${word} ${i+1}`).concat(secret>1?[...Array(secret)].map((_,i)=>`Secret style ${i+1}`):secret?["Secret style"]:[]);
@@ -2213,7 +2275,14 @@ const W_PRODUCTS=[
    ["The cards",["45 types of cards in 8 rarities, numbered WCP01","ZR, GP, AR, UGR, UR and SR: one of each Winx fairy","FR: each fairy with her Specialist","SSR: the Trix (Stormy, Icy, Darcy)","3 promo cards (PR-001 to 003), each with two fairies. You get 1 of them with a 36-pack display box"]],
    ["Good to know",["Mini-size cards, smaller than the Fairy Diary cards","Card pictures come from the card chart on KAYOU's online store, so they're smaller than other cards on the site","Shops also list a “Midnight Sun Version” 4-pack collector box for January 2027"]]]},
  {id:"promos",ed:"promo",kind:"promo",brand:"Winx Club",name:"Promo cards",series:"Not in packs",when:"2026",code:"PR",col:["#ffe7a6","#c98a2a"],
-  intro:"Box bonus cards, the San Diego Comic-Con Bloom, the Zara Larsson collab and the Costume Party promos.",sections:[]}
+  intro:"Box bonus cards, the San Diego Comic-Con Bloom, the Zara Larsson collab and the Costume Party promos.",sections:[]},
+ {id:"winx-album",group:"merch",kind:"merch",abbr:"CA",icon:"📔",brand:"Winx Club",name:"Card Album",series:"Series 1",when:"Nov 2026",code:"Merchandise",col:["#ffd6ea","#d9559a"],url:KAYOU_SERIES+"series-bc4pslgr",
+  items:[["We Are the Winx",W6]],
+  intro:"The first Winx Club collectible from KAYOU: a card album with all six Winx on a glittery pink \"We are the Winx\" cover.",
+  sections:[["What it is",["Card album with 10 pages","9 pockets on each side of a page: 18 per page, 180 cards in all","Cover art: Bloom, Stella, Flora, Musa, Tecna and Aisha","1 style"]],
+   ["Product specs",["KAYOU name: Winx Club-Card Album-001","Model WX-KC-PP-001","Made of polypropylene (PP) and non-woven fabric","Released November 2026"]],
+   ["Good to know",["KAYOU hasn't posted the album's size or box details yet. They'll go here once they do"]]],
+  gallery:[["winx-album-g2","The album"]]}
 ];
 const K_PRODUCTS=[
  {id:"classic-1",ed:"c1",kind:"box",name:"Classic Edition",series:"Series 1",when:"June 2026",code:"KPDH01",col:["#ffe08a","#e08a2c"],url:KAYOU_SERIES+"series-zg0wzuko",
@@ -2444,7 +2513,7 @@ const M_PRODUCTS=[
    ["Product specs",["KAYOU name: My Little Pony-Magic Garden-Metal Enamel Magnetic Badge","Model MLP-MG-BXT","6 per display box, 12 displays per case","Released October 2026"]]]}
 ];
 FRANCH.winx.products=W_PRODUCTS; FRANCH.winx.kayou="https://www.kayouofficial.com/en-US/ip-collections";
-FRANCH.winx.merchSoon="More Winx Club collectibles are on the way: KAYOU's shop lists a Winx Club Card Album, and shops list an Acrylic Card Frame and Mini Card Album for early 2027. They'll show up here once KAYOU posts the details.";
+FRANCH.winx.merchSoon="More Winx Club collectibles are on the way: shops list an Acrylic Card Frame and Mini Card Album for early 2027. They'll show up here once KAYOU posts the details.";
 FRANCH.kpdh.products=K_PRODUCTS; FRANCH.kpdh.kayou="https://www.kayouofficial.com/en-US/ip-collections";
 FRANCH.mlp.products=M_PRODUCTS; FRANCH.mlp.kayou=M_KAYOU;
 // Merchandise you can track: one item per style
@@ -2483,7 +2552,7 @@ function guideHTML(){
     <div class="gbody">
       <h3 class="pgh">Cards</h3><div class="ptiles">${cardsP.map(tile).join("")}</div>
       <h3 class="pgh">Merchandise <span>· albums, holders and display pieces${mi.length?` · ${mh} / ${mi.length} styles owned`:""}</span></h3>
-      ${merchP.length?`<div class="ptiles">${merchP.map(tile).join("")}</div>`:`<p class="hint" style="margin:0">${F.merchSoon||"No merchandise yet."}</p>`}
+      ${merchP.length?`<div class="ptiles">${merchP.map(tile).join("")}</div>${F.merchSoon?`<p class="hint" style="margin:.6rem 0 0">${F.merchSoon}</p>`:""}`:`<p class="hint" style="margin:0">${F.merchSoon||"No merchandise yet."}</p>`}
       ${tcgP.length?`<h3 class="pgh">Trading Card Game <span>· coming soon</span></h3><div class="ptiles">${tcgP.map(tile).join("")}</div>`:""}
       <p class="credit">Product details come from <a href="${F.kayou}" target="_blank" rel="noopener">KAYOU's official website</a>, plus a few shops and collector reviews. Tap a product for its own KAYOU page. Shop KAYOU products at the <a href="${KAYOU_STORE}" target="_blank" rel="noopener">KAYOU US Official Store</a>.</p>
     </div></details>`;
@@ -2730,29 +2799,53 @@ const favList=p=>{const m=favMap(p);return Object.keys(FRANCH).filter(k=>m[k]).m
 function miniCard(c){return `<div class="card"><div class="face${imgKey(c)?" has-img":""}${LAND.has(imgKey(c))?" land":""}" title="${esc(label(c))} · ${c.num}">${artHTML(c)}</div></div>`}
 
 
-let profTab="all", profOpen=false;
-function pcardHTML(c,miss){const k=imgKey(c);return `<button class="pcard${miss?" miss":""}" data-open="${c.uid}" aria-label="${esc(label(c))} ${c.num}${miss?", missing":""}">${k?`<img src="cards/${k}-s.webp" alt="" loading="lazy">`:`<span class="ph">${esc(label(c))}</span>`}${miss?`<span class="misslbl">Missing</span>`:""}<span class="cn">${shortNum(c)}</span></button>`}
+let profTab="all", profOpen=false, profEd="all", profShow="have", profMore=new Set();
+function pcardHTML(c,miss,extra){const k=c.kind==="merch"?null:imgKey(c), src=k?`cards/${k}-s.webp`:c.kind==="merch"&&c.img?`products/${c.img}.webp`:"";
+  return `<button class="pcard${miss?" miss":""}" data-open="${c.uid}" aria-label="${esc(label(c))} ${c.num}${miss?", missing":""}${extra?`, ${extra} extra`:""}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span class="ph">${esc(label(c))}</span>`}${miss?`<span class="misslbl">Missing</span>`:""}${extra?`<span class="xtra">+${extra}</span>`:""}<span class="cn">${c.kind==="merch"?esc(c.name):shortNum(c)}</span></button>`}
 function profCollectionHTML(v){
-  const p=v.prof, own=v.own, who=own?"You":esc(p.display_name||p.username);
+  // Someone's cards, by collection: pick a collection tab, then a series, then Has / Missing / Extras (for working out trades)
+  const p=v.prof, own=v.own, cnt=u=>v.counts[u]||0;
   const byRar=(a,b)=>RORDER.indexOf(a.rar)-RORDER.indexOf(b.rar)||(+a.n)-(+b.n)||a.uid.localeCompare(b.uid);
-  const owned=ALLCARDS.filter(c=>(v.counts[c.uid]||0)>0).sort(byRar);
   const favs=favList(p);
+  const frs=Object.values(FRANCH).filter(f=>f.cards.some(c=>cnt(c.uid)>0)||merchOf(f.id).some(m=>cnt(m.uid)>0));
   if(profTab==="fav")profTab=favs.length?"fav:"+favs[0][1]:"all";
   if(profTab.startsWith("fav:")&&!favs.some(([,n])=>"fav:"+n===profTab))profTab="all";
+  if(profTab==="all"||(profTab.startsWith("fr:")&&!frs.some(f=>"fr:"+f.id===profTab)))profTab=frs.length?"fr:"+frs[0].id:"all";
   const favName=profTab.startsWith("fav:")?profTab.slice(4):null;
-  const frs=Object.values(FRANCH).filter(f=>owned.some(c=>c.fr===f.id));
-  if(profTab.startsWith("fr:")&&!frs.some(f=>"fr:"+f.id===profTab))profTab="all";
-  const tabs=`<div class="tabs" role="tablist"><button role="tab" data-ptab="all" aria-selected="${profTab==="all"}">All cards · ${owned.length}</button>${frs.length>1?frs.map(f=>`<button role="tab" data-ptab="fr:${f.id}" aria-selected="${profTab==="fr:"+f.id}">${esc(f.name)} · ${owned.filter(c=>c.fr===f.id).length}</button>`).join(""):""}${favs.map(([f,n])=>`<button role="tab" data-ptab="fav:${esc(n)}" aria-selected="${profTab==="fav:"+n}">${esc(n)} · ${owned.filter(c=>c.fr===f&&c.appears.includes(n)).length}</button>`).join("")}</div>`;
-  const list=favName?owned.filter(c=>c.appears.includes(favName)):profTab.startsWith("fr:")?owned.filter(c=>"fr:"+c.fr===profTab):owned;
-  const PREVIEW=12, shown=profOpen?list:list.slice(0,PREVIEW);
-  let grid;
-  if(!list.length)grid=favName?`<p class="hint">${own?"You don't":"They don't"} have any ${esc(favName)} cards yet.</p>`:`<p class="hint">${own?"You haven't added any cards yet.":"No cards added yet."}</p>`;
-  else grid=`<p class="hint" style="margin:0">Rarest first.</p><div class="pcards">${shown.map(c=>pcardHTML(c,false)).join("")}</div>${list.length>PREVIEW?`<div style="display:flex;justify-content:center"><button class="ghost" data-popen>${profOpen?"Hide full collection":`Show full collection (${list.length})`}</button></div>`:""}`;
-  return `<section class="panel" id="profCards"><div class="panel-h" style="flex-wrap:wrap;gap:10px"><h2>${own?"Your":esc(p.display_name||p.username)+"'s"} collection</h2>${tabs}</div>${grid}</section>`;
+  const haveIn=f=>f.cards.filter(c=>cnt(c.uid)>0).length+merchOf(f.id).filter(m=>cnt(m.uid)>0).length;
+  const tabs=`<div class="tabs" role="tablist">${frs.map(f=>`<button role="tab" data-ptab="fr:${f.id}" aria-selected="${profTab==="fr:"+f.id}">${esc(f.name)} · ${haveIn(f)}</button>`).join("")}${favs.map(([f,n])=>`<button role="tab" data-ptab="fav:${esc(n)}" aria-selected="${profTab==="fav:"+n}">${esc(n)} · ${FRANCH[f].cards.filter(c=>cnt(c.uid)>0&&c.appears.includes(n)).length}</button>`).join("")}</div>`;
+  const head=`<div class="panel-h" style="flex-wrap:wrap;gap:10px"><h2>${own?"Your":esc(p.display_name||p.username)+"'s"} collection</h2>${tabs}</div>`;
+  if(!frs.length)return `<section class="panel" id="profCards">${head}<p class="hint">${own?"You haven't added any cards yet.":"No cards added yet."}</p></section>`;
+  if(favName){ // a favorite character: every card they're on, rarest first
+    const list=ALLCARDS.filter(c=>cnt(c.uid)>0&&c.appears.includes(favName)).sort(byRar);
+    return `<section class="panel" id="profCards">${head}${list.length?`<p class="hint" style="margin:0 0 8px">Every ${esc(favName)} card, rarest first.</p><div class="pcards">${list.map(c=>pcardHTML(c,false,cnt(c.uid)-1)).join("")}</div>`:`<p class="hint">${own?"You don't":"They don't"} have any ${esc(favName)} cards yet.</p>`}</section>`;
+  }
+  const F2=FRANCH[profTab.slice(3)], merch=merchOf(F2.id);
+  const eds=F2.editions.filter(e=>F2.cards.some(c=>c.editions.includes(e.id)));
+  const groups=[...eds.map(e=>({id:e.id,code:e.code,name:e.name,items:F2.cards.filter(c=>c.editions.includes(e.id))})),...(merch.length?[{id:"merch",code:"MERCH",name:"Merchandise",items:merch}]:[])];
+  if(profEd!=="all"&&!groups.some(g=>g.id===profEd))profEd="all";
+  const pick=it=>profShow==="missing"?cnt(it.uid)===0:profShow==="extras"?cnt(it.uid)>1:cnt(it.uid)>0;
+  const tally=k=>{const all=F2.cards.concat(merch);return k==="missing"?all.filter(it=>cnt(it.uid)===0).length:k==="extras"?all.reduce((a,it)=>a+Math.max(0,cnt(it.uid)-1),0):all.filter(it=>cnt(it.uid)>0).length};
+  const ctrl=`<div class="pctrl">
+    <label class="sr-only" for="pEd">Series</label>
+    <select id="pEd" data-ped><option value="all">All series</option>${groups.map(g=>`<option value="${g.id}"${profEd===g.id?" selected":""}>${esc(g.code)} · ${esc(g.name)} (${g.items.filter(it=>cnt(it.uid)>0).length}/${g.items.length})</option>`).join("")}</select>
+    <div class="seg" role="group" aria-label="Show">${[["have",own?"I have":"Has"],["missing","Missing"],["extras","Extras to trade"]].map(([k,t])=>`<button data-pshow="${k}" aria-pressed="${profShow===k}">${t} · ${tally(k)}</button>`).join("")}</div>
+  </div>`;
+  const shown=groups.filter(g=>profEd==="all"||g.id===profEd).map(g=>({...g,list:g.items.filter(pick)})).filter(g=>g.list.length);
+  const PREVIEW=12;
+  const body=!shown.length?`<p class="hint">${profShow==="missing"?(own?"You have every card here!":"They have every card here!"):profShow==="extras"?"No extra copies here yet.":"Nothing collected here yet."}</p>`
+    :shown.map(g=>{const all=profEd!=="all"||profMore.has(g.id), list=all?g.list:g.list.slice(0,PREVIEW);
+      return `<div class="pser"><div class="pser-h"><span class="code">${esc(g.code)}</span><h3>${esc(g.name)}</h3><span class="ct">${g.items.filter(it=>cnt(it.uid)>0).length}/${g.items.length} collected${profShow==="have"?"":` · ${g.list.length} ${profShow==="missing"?"missing":"with extras"}`}</span></div>
+        <div class="pcards">${list.map(it=>pcardHTML(it,profShow==="missing",profShow==="missing"?0:cnt(it.uid)-1)).join("")}</div>
+        ${g.list.length>PREVIEW&&profEd==="all"?`<div style="display:flex;justify-content:center"><button class="ghost" data-pmore="${g.id}">${all?"Show less":`Show all ${g.list.length}`}</button></div>`:""}</div>`}).join("");
+  return `<section class="panel" id="profCards">${head}${ctrl}${body}</section>`;
 }
+document.addEventListener("change",e=>{const s2=e.target.closest("[data-ped]");if(s2){profEd=s2.value;profMore.clear();const y=window.scrollY;renderProfile();window.scrollTo(0,y);$("#pEd")?.focus()}});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-popen]")){profOpen=!profOpen;renderProfile();if(!profOpen)$("#profCards")?.scrollIntoView({block:"start"});return}
-  const t=e.target.closest("[data-ptab]"); if(t){profTab=t.dataset.ptab;const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const t=e.target.closest("[data-ptab]"); if(t){if(profTab!==t.dataset.ptab){profEd="all";profMore.clear()}profTab=t.dataset.ptab;const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const sh=e.target.closest("[data-pshow]"); if(sh){profShow=sh.dataset.pshow;profMore.clear();const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
+  const pm=e.target.closest("[data-pmore]"); if(pm){const id=pm.dataset.pmore;profMore.has(id)?profMore.delete(id):profMore.add(id);const y=window.scrollY;renderProfile();window.scrollTo(0,y);return}
   const fj=e.target.closest("[data-favjump]"); if(fj){profTab="fav:"+fj.dataset.favjump;renderProfile();$("#profCards")?.scrollIntoView({behavior:"smooth",block:"start"});return}
 });
 
@@ -3733,7 +3826,7 @@ function setView(which){
   $("#viewCollection").hidden=which!=="collection"; $("#viewProfile").hidden=which!=="profile"; $("#viewPlay").hidden=which!=="play"; $("#viewBoard").hidden=which!=="board"; $("#viewPage").hidden=which!=="page";
   renderAcct();
 }
-async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!location.pathname.startsWith("/u/")&&location.pathname!=="/profile")profTab="all"; trStop();
+async function route(){ arranging=false; profOpen=false; badgesOpen=false; if(!location.pathname.startsWith("/u/")&&location.pathname!=="/profile"){profTab="all";profEd="all";profShow="have";profMore.clear()} trStop();
   const path=location.pathname.replace(/\/+$/,"")||"/";
   const m=path.match(/^\/u\/([A-Za-z0-9_]{3,20})$/);
   if(m){

@@ -194,3 +194,42 @@
 - Questions: Moon / Rainbow / Fun Moments / Star Edition, promo, exact box (11), rarer than SR, rarity, the 10 pony groups, solo, character, card number above.
 - 10 tries for My Little Pony (Winx and KPop keep 8); the picture clears at 3, 6 and 8 tries. Sparkles unchanged (10 minus tries, min 2). Needs mlp-games-part19-ten-tries.sql (sp_max_tries). Part 19 also clears the site admin's MLP Secret Pull for that day so Kinsey can retest.
 - Ponies added later from Identify a pony are only on the site's card list, not in game_cards; rerun the card part if a lot get added.
+
+## My Little Pony card shine (Dec 1 2026, preview)
+- Moon Edition 1 (Kinsey's descriptions), masks by tools/mlp-me1-masks.py (cards/mlpme01-<rar>-<n>-m.webp):
+  SC Secret Rare: gold picture frame + gold foil lines around the characters (the arch), light fine glitter all over.
+  SGR: silver holographic outlines (the drawn lines), shimmer in the card's own colours.
+  LSR: gold holographic glitter outlines (pony outline, stars, name banner), rainbow shimmer.
+  R: holographic star shapes over the whole card (fx/star-shapes.webp, fx-holo-stars). SPR (prints "SR"): star-mask was hit or miss, so now a twinkling holographic starburst overlay (fx/starbursts.webp, fx-holo-bursts).
+  HR: same as Winx Club Holo Rare. SSR: holo line work (-m), fine holo shimmer inside the solid dark border (-m2). UR: fine shimmer in the card's own colours over the whole card (eyes included).
+- Moon Edition 1 is fully described. The same pictures are reused by shared cards (Fun Moments etc.), so they get the same finish.
+- Moon Edition 2 (Kinsey's photos), masks by tools/mlp-me2-masks.py:
+  ZRP (Diamond ZR): same as ME1 SC (gold frame + gold lines + light glitter).
+  ZR: gold panels/letters (-m), soft holo glitter on the scene (-m2), dark sparkle + stars on the black panels (-m3).
+  SC: holo + stars on the textured crystal background only (-m, pony's smooth shapes left clean), holo-screen + shine on edges/gold (-m2).
+  SGR: gold glitter on top/bottom bands + gold (-m), holo glitter + fine sheen over the card. LSR: gold foil outlines (-m) + fine shimmer.
+  UR, HR, SSR, SR, R: same as Moon Edition 1.
+- Moon Edition 3 (Kinsey's photos), masks by tools/mlp-me3-masks.py:
+  ◇ZR: matte storybook finish, soft gold on the frame (-m) + light sheen.
+  ZR 001-007 (Childhood Memory): gold foil frame/lettering (-m) + fine sparkle over the card. ZR 008-014 (crystal ponies, no photo yet): gold lines (-m) + holo on the crystal ponies (-m2).
+  SC: rose-gold frame (-m), rainbow holo over the picture (-m2). SGR: same finish as ME2 (gold frame/trim -m). LSR: same as ME2 (thin gold outlines).
+  SSR: gold shifting holographic outline around the pony + signature (-m, long thin gold loops). UR, HR: same as ME1. SR: silver dotted holo (fx-pixel) on the white starburst + gold title (-m, tools/mlp-me4-masks.py) - Kinsey's photo. R: same as ME1.
+- Moon Edition 4 (Kinsey's photos), masks by tools/mlp-me4-masks.py:
+  ◇ZR: gold outlines over everything (-m). ZR: rainbow holo + sparkle all over, gold lines (-m). SC: shattered-glass holo all over + gold foil (-m).
+  SGR: heavy gold foil (-m) + silver sparkle on the pale background (-m2). LSR: gold outline (-m, the pale-yellow line) + rainbow sparkle on the dark space (-m2).
+  SSR: heavy glitter over the whole card (silver on white) + gold foil outlines with glitter (-m) + holo on the small outlined treats/stars/gems (-m2). SR: silver dotted holo + disco tiles over the whole panel inside the wavy border, not on the pony or the solid outer border (-m; pony cut out with OpenCV GrabCut seeded with a centre oval; on a few cards part of a pony catches some sparkle). R: sparkly glitter frame around the ID card (-m). UR, HR: same as ME1.
+- Rule (Kinsey): the same card in different collections gets the same shine everywhere. fxFor picks the MLP rarity from the picture's file name,
+  and MLP_SAME_PIC links 11 Fun Moments SR cards whose files are copies of Moon Edition 1/2 SR pictures. Re-check for copies when new sets are described.
+- Other MLP sets still use the old placeholder finishes until Kinsey describes them.
+
+## Winx Club merchandise (Dec 2 2026, preview only)
+- First Winx merch item: Card Album Series 1 (KAYOU WX-KC-PP-001, Nov 2026), 1 style "We Are the Winx" (all six Winx). Product id winx-album.
+- Pictures (products/winx-album*.webp) are screenshots of KAYOU's product images (the image server is blocked from the workspace), dark background cut out.
+- Specs from Kinsey's KAYOU screenshots: 10 pages, 9 pockets per side (180 cards), PP + non-woven fabric. Size/box details still unknown. The "more on the way" note (Acrylic Card Frame, Mini Card Album) now shows under the merch tiles too.
+- Not live: the Dec 4 go-live publishes the release-dec4 branch (card shine + post) only.
+
+## Profile collection: by collection and series (Dec 3 2026, preview only)
+- Kinsey: on someone's public profile every card was mixed together, so you couldn't see what they're missing or could trade.
+- Now: a tab per collection they've started (no mixed "All cards"), a series menu (All series / each series with have/total / Merchandise),
+  and Has / Missing / Extras to trade. Cards in set order, grouped by series, 12 per series with "Show all". Extras show a +N badge.
+- Favorite-character tabs kept (every card with that character, rarest first).
