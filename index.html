@@ -1787,6 +1787,31 @@ function fxFor(c){
     // the shine follows the picture: a card reused in another collection (Fun Moments, Rainbow...) gets the same finish everywhere
     const seg=(k.match(/^mlpme0\d-([a-z]+)-/)||[])[1], rar=seg?({sr:"SPR"}[seg]||seg.toUpperCase()):c.rar;
     const me2=k.startsWith("mlpme02-");
+    if(k.startsWith("fme0")){const fm=+k[4], n=+k.slice(-3);                                       // Fun Moments 1-4 (Kinsey, Dec 3 2026; masks: tools/mlp-fm-masks.py)
+      switch(rar){
+      case "N": case "NP": {const holo=rar==="NP";
+        if(fm===4)return holo?[["gold","m",.7],["glitter-gold","m"],["shine","m"]]                   // ◇N: gold glitter on the book page
+                             :[["silver","m",.6],["glitter-bright","m",.7],["shine","m",.5]];        // N: silver shimmer on the book page
+        return [["finesheen","m"],["glitter-fine","m",.6],["shine","m",.5]].concat(holo?[["holo","m",.6],["holo",0,.2]]:[]);} // fine shimmer on the map background, ◇N adds holo
+      case "CR":
+        if(fm<=2)return [["finesheen",0],["holo",0,.35],["gold","m"],["glitter-gold","m",.5],["shine","m"],["shine",0,.5]];   // shimmer foil + gold foil all over
+        if(fm===3)return [["finesheen",0,.8],["glitter-fine",0,.5],["gold","m"],["shine","m"],["holo-strong","m2",.6]];        // fine shimmer background, gold foil, holo outlines
+        return n<=12?[["pixel",0,.3],["glitter-holo","m2",.7],["holo","m2",.5],["gold","m"],["shine","m"],["foil-cc","m3"],["shine","m3"]] // comic: dotted holo sparkle, gold outlines, red foil title
+                    :[["glitter-strong",0,.6],["glitter-cc",0,.6],["holo-strong","m2",.6],["shine",0,.5]];                       // graffiti: heavy glitter, holo outlines
+      case "CRP":
+        if(fm===3)return [["glitter-holo",0,.55],["holo-strong",0,.45],["gold","m"],["glitter-gold","m",.6],["shine","m"]];    // stained glass: holo sparkle panes, gold foil
+        return n<=12?[["gold","m",.8],["holo","m",.45],["shine","m"],["holo-dark","m2",.8],["holo-strong","m2",.5]]                // gold card: gold foil turning holo, holo on the black
+                    :[["gold","m"],["holo-strong","m",.6],["shine","m"],["gold","m2"],["shine","m2"],["glitter-fine","m3"],["glitter-holo","m3",.5]]; // gold-to-holo line work, gold border, glitter banner
+      case "SSR":
+        if(fm===3)return [["finesheen",0],["glitter-fine",0,.6],["shine",0,.5]];                    // fine shimmer all over
+        return [["shatter",0,.6],["glitter-holo",0,.5],["shine",0,.5]];                              // shattered holo with holo sparkle spots
+      case "UGR":
+        if(fm===2)return [["shatter","m2",.7],["glitter-holo","m2",.6],["holo","m2",.5],["gold","m"],["shine","m"],["shine",0,.4]]; // sparkly holo collage paper, gold outlines
+        if(fm===3)return [["finesheen",0],["glitter-fine",0,.5],["holo","m2",.6],["gold","m"],["holo-strong","m",.6],["shine","m"],["shine",0,.4]]; // fine shimmer, holo outlines, holo-shifting name
+        return [["glitter-holo",0,.6],["glitter-strong",0,.4],["holo-strong",0,.35],["gold","m"],["shine","m"]];               // heavy holo glitter (stadium)
+      case "UR":
+        if(fm===4&&n<=10)return [["rainbow",0,.6],["holo-strong",0,.4],["glitter-holo",0,.4],["shine",0,.5]];                  // rainbow holo all over, fine sparkle
+      }}
     if(me2)switch(rar){                                                                             // Moon Edition 2 (masks: tools/mlp-me2-masks.py)
       case "ZRP":return [["gold","m",.85],["shine","m"],["glitter-gold","m",.6],["glitter-cc",0,.4]];  // like Moon Edition 1 Secret Rare
       case "ZR": return [["gold","m"],["shine","m"],["glitter-holo","m2",.55],["holo","m2",.5],["glitter-dark","m3"],["stars","m3",.6]]; // gold PONIES panels, holo sparkle scene, sparkly black panels
