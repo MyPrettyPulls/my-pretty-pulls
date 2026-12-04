@@ -30,17 +30,14 @@ def big(m,n):
     sz=ndimage.sum(m,lab,range(1,cnt+1)); return np.isin(lab,1+np.where(sz>n)[0])
 def band(H,W,frac):
     b=np.zeros((H,W),bool); w=int(frac*min(H,W)); b[:w]=b[-w:]=True; b[:,:w]=b[:,-w:]=True; return b
-# SR comic cards: the halftone-dotted light areas (starburst, title letters, stars); flat white pony fills stay matte
-for k in keys('sr','03'):
-    a,h,s,v,l=load(k); f=a.shape[1]/733
-    white=(l>.9)&(s<.08)
-    white=big(ndimage.binary_opening(white,iterations=int(4*f)+1),6000*f*f)     # the big white starburst (thin white outlines drop out)
-    title=gold(h,s,v)&(l>.5); title[int(.3*a.shape[0]):]=False                  # gold title letters at the top
-    title=big(ndimage.binary_opening(title,iterations=1),40*f*f)
-    save(k,white|title,'m',1.2)
 # ME4 SR (Kinsey's Applejack photo): dotted holo over the whole panel inside the wavy border - rays, stars, title -
 # but not the pony and not the solid outer border. The pony is cut out with OpenCV GrabCut.
-def sr4(k):
+# White / pale ponies against the white starburst that GrabCut can't separate: rough pony outlines by hand (x,y as card fractions)
+SR_HAND={'mlpme03-sr-004':[(.03,.18),(.25,.15),(.38,.27),(.5,.33),(.6,.45),(.6,.62),(.45,.7),(.45,.95),(.2,.95),(.1,.75),(.02,.7)],
+ 'mlpme03-sr-016':[(.1,.27),(.3,.2),(.38,.17),(.5,.3),(.62,.38),(.58,.5),(.6,.62),(.66,.75),(.62,.95),(.25,.95),(.25,.75),(.2,.6),(.12,.45)],
+ 'mlpme03-sr-036':[(.2,.3),(.3,.23),(.5,.27),(.58,.33),(.65,.45),(.62,.58),(.68,.72),(.6,.75),(.55,.68),(.45,.72),(.25,.78),(.08,.75),(.06,.62),(.2,.55),(.22,.45)],
+ 'mlpme04-sr-005':[(.4,.25),(.55,.18),(.75,.12),(.95,.18),(.9,.35),(.85,.55),(.85,.75),(.95,.95),(.6,.95),(.55,.8),(.45,.65),(.42,.5),(.48,.42),(.38,.35)]}
+def sr4(k,white_sure=True):
     a,h,s,v,l=load(k); H,W=a.shape[:2]; f=W/733
     c=np.median(np.concatenate([a[int(.01*H):int(.025*H),int(.3*W):int(.7*W)].reshape(-1,3),a[-int(.025*H):-int(.01*H),int(.3*W):int(.7*W)].reshape(-1,3)]),0)
     near=np.abs(a-c).sum(2)<.18
@@ -54,7 +51,7 @@ def sr4(k):
     w=int(5*f)|1; sd=np.sqrt(np.maximum(ndimage.uniform_filter(l*l,w)-ndimage.uniform_filter(l,w)**2,0))
     dots=ndimage.uniform_filter((sd>.06).astype(float),int(21*f)|1)>.55          # dense halftone dots = background
     white=big(ndimage.binary_opening((l>.92)&(s<.07),iterations=int(4*f)+1),5000*f*f)   # the white starburst
-    sure_bg=frame|white
+    sure_bg=frame|white if white_sure else frame                             # a white pony (Sweetie Belle, Babs Seed) needs the starburst left unsure
     fr=cv2.resize(sure_bg.astype('uint8'),(ww,hh),interpolation=cv2.INTER_NEAREST)>0; m[fr]=cv2.GC_BGD; m[:int(.18*hh)]=cv2.GC_BGD
     bgd=np.zeros((1,65)); fgd=np.zeros((1,65))
     cv2.grabCut(img,m,None,bgd,fgd,8,cv2.GC_INIT_WITH_MASK)
@@ -62,11 +59,15 @@ def sr4(k):
     pony=cv2.resize(pony.astype('uint8'),(W,H),interpolation=cv2.INTER_NEAREST)>0
     pony=ndimage.binary_fill_holes(ndimage.binary_opening(pony,iterations=int(3*f)+1))
     lab,cnt=ndimage.label(pony)
-    if cnt: pony=lab==1+np.argmax(ndimage.sum(pony,lab,range(1,cnt+1)))     # only the pony itself, not stray background bits
+    if cnt:                                                                 # the pony (or two characters), not stray background bits
+        sz=ndimage.sum(pony,lab,range(1,cnt+1)); pony=np.isin(lab,1+np.where(sz>.2*sz.max())[0])
+    if k in SR_HAND:
+        hp=np.zeros((H,W),np.uint8); cv2.fillPoly(hp,[np.array([(x*W,y*H) for x,y in SR_HAND[k]],np.int32)],1); pony=pony|(hp>0)
+    elif white_sure and pony.mean()<.16: return sr4(k,False)                  # pony lost to the white starburst: try again
     keep=panel&~band(H,W,.06)                                               # never the solid outer border (stars overlapping it confuse the colour match)
     keep[int(.935*H):]=False                                                # nor the card number strip at the bottom
     return keep&~ndimage.binary_dilation(pony,iterations=int(2*f)+1)
-for k in keys('sr','04'):
+for k in keys('sr','03')+keys('sr','04'):                                   # ME3 SR is the same comic design: disco type too (Kinsey, Dec 4 2026)
     save(k,sr4(k),'m',1.2)
 for k in keys('zrp'):
     a,h,s,v,l=load(k); f=min(a.shape[:2])/733
